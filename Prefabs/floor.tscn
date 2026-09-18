@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://d4ljv0kqpqgq4"]
+
+[ext_resource type="Material" uid="uid://cmhix8xfmbiax" path="res://Materials/world_floor_material.tres" id="1_nvnu3"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_o5plq"]
+size = Vector3(1, 0.1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mmoe8"]
+size = Vector3(1, 0.1, 1)
+
+[node name="Floor" type="StaticBody3D" unique_id=1654059541]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=804837891]
+material_override = ExtResource("1_nvnu3")
+mesh = SubResource("BoxMesh_o5plq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2066801982]
+shape = SubResource("BoxShape3D_mmoe8")
