@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bf2oq6iwbjrs3"]
+
+[ext_resource type="Material" uid="uid://droec1jlkkusi" path="res://Materials/Lamp Outside/lamp_pole.tres" id="1_qsh1f"]
+[ext_resource type="Material" path="res://Materials/Lamp Outside/lamp_shade.tres" id="2_shade"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_mmoe8"]
+top_radius = 0.028808594
+bottom_radius = 0.028808594
+height = 2.1274414
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_o5plq"]
+top_radius = 0.1
+bottom_radius = 0.2
+height = 0.30155945
+
+[node name="Lamp" type="StaticBody3D" unique_id=1363624006]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2091784102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0637207, 0)
+material_override = ExtResource("1_qsh1f")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_mmoe8")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=172507817]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.229045, 0)
+material_override = ExtResource("2_shade")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_o5plq")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1735670933]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 2.5413063, 0)
+light_energy = 5.0
+light_size = 3.0
+light_specular = 1.0
+spot_angle = 62.207428

@@ -1,0 +1,419 @@
+[gd_scene format=3 uid="uid://0sfkbhdcolwx"]
+
+[ext_resource type="Material" path="res://Materials/House/facade_04.tres" id="mat_facade"]
+[ext_resource type="Material" path="res://Materials/House/interior_wall_04.tres" id="mat_interior"]
+[ext_resource type="Material" path="res://Materials/House/floor_04.tres" id="mat_floor"]
+[ext_resource type="Material" path="res://Materials/House/ceiling_04.tres" id="mat_ceiling"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor_main"]
+size = Vector3(5.9, 0.1, 2.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor_2x2"]
+size = Vector3(2, 0.1, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor_rect"]
+size = Vector3(3.9, 0.1, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_corridor"]
+size = Vector3(12, 0.1, 1.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ns_wall"]
+size = Vector3(12, 2.7, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ew_seg"]
+size = Vector3(0.1, 2.7, 4.45)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ew_lintel"]
+size = Vector3(0.1, 0.65, 0.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cor_seg_a"]
+size = Vector3(2.95, 2.7, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cor_seg_b"]
+size = Vector3(2.05, 2.7, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cor_lintel"]
+size = Vector3(0.9, 0.65, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_div_v"]
+size = Vector3(0.05, 2.7, 4.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bath_h"]
+size = Vector3(2, 2.7, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bath_v"]
+size = Vector3(0.1, 2.7, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bath_lintel"]
+size = Vector3(0.1, 0.65, 0.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ceiling"]
+size = Vector3(12, 0.1, 10)
+
+[node name="House" type="Node3D" unique_id=312741505]
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1737475533]
+
+[node name="A_Main1" type="MeshInstance3D" parent="Floor" unique_id=776274245]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.95, -0.05, 1.85)
+material_override = ExtResource("mat_floor")
+mesh = SubResource("BoxMesh_floor_main")
+
+[node name="A_Main2" type="MeshInstance3D" parent="Floor" unique_id=246110847]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.95, -0.05, 3.9)
+material_override = ExtResource("mat_floor")
+mesh = SubResource("BoxMesh_floor_rect")
+
+[node name="A_Bath" type="MeshInstance3D" parent="Floor" unique_id=255837963]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, -0.05, 3.9)
+material_override = ExtResource("mat_floor")
+mesh = SubResource("BoxMesh_floor_2x2")
+
+[node name="B_Main1" type="MeshInstance3D" parent="Floor" unique_id=1304588441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.95, -0.05, 1.85)
+material_override = ExtResource("mat_floor")
+mesh = SubResource("BoxMesh_floor_main")
+
+[node name="B_Main2" type="MeshInstance3D" parent="Floor" unique_id=1477904600]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.95, -0.05, 3.9)
+material_override = ExtResource("mat_floor")
+mesh = SubResource("BoxMesh_floor_rect")
+
+[node name="B_Bath" type="MeshInstance3D" parent="Floor" unique_id=496843226]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9, -0.05, 3.9)
+material_override = ExtResource("mat_floor")
+mesh = SubResource("BoxMesh_floor_2x2")
+
+[node name="C_Main1" type="MeshInstance3D" parent="Floor" unique_id=1850089590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.95, -0.05, -1.85)
+material_override = ExtResource("mat_floor")
+mesh = SubResource("BoxMesh_floor_main")
+
+[node name="C_Main2" type="MeshInstance3D" parent="Floor" unique_id=432985723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.95, -0.05, -3.9)
+material_override = ExtResource("mat_floor")
+mesh = SubResource("BoxMesh_floor_rect")
+
+[node name="C_Bath" type="MeshInstance3D" parent="Floor" unique_id=1190035752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, -0.05, -3.9)
+material_override = ExtResource("mat_floor")
+mesh = SubResource("BoxMesh_floor_2x2")
+
+[node name="D_Main1" type="MeshInstance3D" parent="Floor" unique_id=1337070405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.95, -0.05, -1.85)
+material_override = ExtResource("mat_floor")
+mesh = SubResource("BoxMesh_floor_main")
+
+[node name="D_Main2" type="MeshInstance3D" parent="Floor" unique_id=1825580122]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.95, -0.05, -3.9)
+material_override = ExtResource("mat_floor")
+mesh = SubResource("BoxMesh_floor_rect")
+
+[node name="D_Bath" type="MeshInstance3D" parent="Floor" unique_id=423472613]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9, -0.05, -3.9)
+material_override = ExtResource("mat_floor")
+mesh = SubResource("BoxMesh_floor_2x2")
+
+[node name="Corridor" type="MeshInstance3D" parent="Floor" unique_id=1705994255]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+material_override = ExtResource("mat_floor")
+mesh = SubResource("BoxMesh_corridor")
+
+[node name="Walls" type="Node3D" parent="." unique_id=1368468905]
+
+[node name="Wall2" type="StaticBody3D" parent="Walls" unique_id=1337243437]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.999999)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/Wall2" unique_id=314236944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, -0.05000019)
+material_override = ExtResource("mat_facade")
+mesh = SubResource("BoxMesh_ns_wall")
+
+[node name="Wall" type="StaticBody3D" parent="Walls" unique_id=1293466841]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.9000006)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/Wall" unique_id=297807827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, -0.05000019)
+material_override = ExtResource("mat_facade")
+mesh = SubResource("BoxMesh_ns_wall")
+
+[node name="Wall4" type="StaticBody3D" parent="Walls" unique_id=392462572]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/Wall4" unique_id=385891187]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05000019, 1.35, -2.675)
+material_override = ExtResource("mat_facade")
+mesh = SubResource("BoxMesh_ew_seg")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Walls/Wall4" unique_id=2143511296]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05000019, 1.35, 2.675)
+material_override = ExtResource("mat_facade")
+mesh = SubResource("BoxMesh_ew_seg")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Walls/Wall4" unique_id=277181875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05000019, 2.375, 0)
+material_override = ExtResource("mat_facade")
+mesh = SubResource("BoxMesh_ew_lintel")
+
+[node name="Wall3" type="StaticBody3D" parent="Walls" unique_id=1017245871]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/Wall3" unique_id=489299884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999714, 1.35, -2.675)
+material_override = ExtResource("mat_facade")
+mesh = SubResource("BoxMesh_ew_seg")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Walls/Wall3" unique_id=1216404841]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999714, 1.35, 2.675)
+material_override = ExtResource("mat_facade")
+mesh = SubResource("BoxMesh_ew_seg")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Walls/Wall3" unique_id=279725257]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999714, 2.375, 0)
+material_override = ExtResource("mat_facade")
+mesh = SubResource("BoxMesh_ew_lintel")
+
+[node name="Partitions" type="Node3D" parent="Walls" unique_id=1790319977]
+
+[node name="Apartment_A" type="StaticBody3D" parent="Walls/Partitions" unique_id=437756412]
+
+[node name="CorridorWallLeft" type="MeshInstance3D" parent="Walls/Partitions/Apartment_A" unique_id=1990617431]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.425, 1.35, 0.8)
+material_override = ExtResource("mat_interior")
+mesh = SubResource("BoxMesh_cor_seg_a")
+
+[node name="CorridorWallRight" type="MeshInstance3D" parent="Walls/Partitions/Apartment_A" unique_id=1238753832]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.025, 1.35, 0.8)
+material_override = ExtResource("mat_interior")
+mesh = SubResource("BoxMesh_cor_seg_b")
+
+[node name="CorridorLintel" type="MeshInstance3D" parent="Walls/Partitions/Apartment_A" unique_id=1921710311]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 2.375, 0.8)
+material_override = ExtResource("mat_interior")
+mesh = SubResource("BoxMesh_cor_lintel")
+
+[node name="DividerEast" type="MeshInstance3D" parent="Walls/Partitions/Apartment_A" unique_id=695489420]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.025, 1.35, 2.875)
+material_override = ExtResource("mat_interior")
+mesh = SubResource("BoxMesh_div_v")
+
+[node name="BathWallH" type="MeshInstance3D" parent="Walls/Partitions/Apartment_A" unique_id=2027100751]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 1.35, 2.9)
+material_override = ExtResource("mat_interior")
+mesh = SubResource("BoxMesh_bath_h")
+
+[node name="BathWallV1" type="MeshInstance3D" parent="Walls/Partitions/Apartment_A" unique_id=313707137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9, 1.35, 3.2)
+material_override = ExtResource("mat_interior")
+mesh = SubResource("BoxMesh_bath_v")
+
+[node name="BathWallV2" type="MeshInstance3D" parent="Walls/Partitions/Apartment_A" unique_id=906384712]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9, 1.35, 4.6)
+material_override = ExtResource("mat_interior")
+mesh = SubResource("BoxMesh_bath_v")
+
+[node name="BathLintel" type="MeshInstance3D" parent="Walls/Partitions/Apartment_A" unique_id=2010592582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9, 2.375, 3.9)
+material_override = ExtResource("mat_interior")
+mesh = SubResource("BoxMesh_bath_lintel")
+
+[node name="Apartment_B" type="StaticBody3D" parent="Walls/Partitions" unique_id=405307879]
+
+[node name="CorridorWallLeft" type="MeshInstance3D" parent="Walls/Partitions/Apartment_B" unique_id=1922714889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.025, 1.35, 0.8)
+material_override = ExtResource("mat_interior")
+mesh = SubResource("BoxMesh_cor_seg_b")
+
+[node name="CorridorWallRight" type="MeshInstance3D" parent="Walls/Partitions/Apartment_B" unique_id=1214243400]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.425, 1.35, 0.8)
+material_override = ExtResource("mat_interior")
+mesh = SubResource("BoxMesh_cor_seg_a")
+
+[node name="CorridorLintel" type="MeshInstance3D" parent="Walls/Partitions/Apartment_B" unique_id=2014764446]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 2.375, 0.8)
+material_override = ExtResource("mat_interior")
+mesh = SubResource("BoxMesh_cor_lintel")
+
+[node name="DividerWest" type="MeshInstance3D" parent="Walls/Partitions/Apartment_B" unique_id=1129939471]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.025, 1.35, 2.875)
+material_override = ExtResource("mat_interior")
+mesh = SubResource("BoxMesh_div_v")
+
+[node name="BathWallH" type="MeshInstance3D" parent="Walls/Partitions/Apartment_B" unique_id=1683492636]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9, 1.35, 2.9)
+material_override = ExtResource("mat_interior")
+mesh = SubResource("BoxMesh_bath_h")
+
+[node name="BathWallV1" type="MeshInstance3D" parent="Walls/Partitions/Apartment_B" unique_id=1682604706]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 1.35, 3.2)
+material_override = ExtResource("mat_interior")
+mesh = SubResource("BoxMesh_bath_v")
+
+[node name="BathWallV2" type="MeshInstance3D" parent="Walls/Partitions/Apartment_B" unique_id=194821624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 1.35, 4.6)
+material_override = ExtResource("mat_interior")
+mesh = SubResource("BoxMesh_bath_v")
+
+[node name="BathLintel" type="MeshInstance3D" parent="Walls/Partitions/Apartment_B" unique_id=631901959]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 2.375, 3.9)
+material_override = ExtResource("mat_interior")
+mesh = SubResource("BoxMesh_bath_lintel")
+
+[node name="Apartment_C" type="StaticBody3D" parent="Walls/Partitions" unique_id=2116412740]
+
+[node name="CorridorWallLeft" type="MeshInstance3D" parent="Walls/Partitions/Apartment_C" unique_id=1513268207]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.425, 1.35, -0.8)
+material_override = ExtResource("mat_interior")
+mesh = SubResource("BoxMesh_cor_seg_a")
+
+[node name="CorridorWallRight" type="MeshInstance3D" parent="Walls/Partitions/Apartment_C" unique_id=1605811795]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.025, 1.35, -0.8)
+material_override = ExtResource("mat_interior")
+mesh = SubResource("BoxMesh_cor_seg_b")
+
+[node name="CorridorLintel" type="MeshInstance3D" parent="Walls/Partitions/Apartment_C" unique_id=477624475]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 2.375, -0.8)
+material_override = ExtResource("mat_interior")
+mesh = SubResource("BoxMesh_cor_lintel")
+
+[node name="DividerEast" type="MeshInstance3D" parent="Walls/Partitions/Apartment_C" unique_id=1390383619]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.025, 1.35, -2.875)
+material_override = ExtResource("mat_interior")
+mesh = SubResource("BoxMesh_div_v")
+
+[node name="BathWallH" type="MeshInstance3D" parent="Walls/Partitions/Apartment_C" unique_id=1196468981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 1.35, -2.9)
+material_override = ExtResource("mat_interior")
+mesh = SubResource("BoxMesh_bath_h")
+
+[node name="BathWallV1" type="MeshInstance3D" parent="Walls/Partitions/Apartment_C" unique_id=657955365]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9, 1.35, -3.2)
+material_override = ExtResource("mat_interior")
+mesh = SubResource("BoxMesh_bath_v")
+
+[node name="BathWallV2" type="MeshInstance3D" parent="Walls/Partitions/Apartment_C" unique_id=143816099]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9, 1.35, -4.6)
+material_override = ExtResource("mat_interior")
+mesh = SubResource("BoxMesh_bath_v")
+
+[node name="BathLintel" type="MeshInstance3D" parent="Walls/Partitions/Apartment_C" unique_id=1785032874]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9, 2.375, -3.9)
+material_override = ExtResource("mat_interior")
+mesh = SubResource("BoxMesh_bath_lintel")
+
+[node name="Apartment_D" type="StaticBody3D" parent="Walls/Partitions" unique_id=2120689976]
+
+[node name="CorridorWallLeft" type="MeshInstance3D" parent="Walls/Partitions/Apartment_D" unique_id=1699903229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.025, 1.35, -0.8)
+material_override = ExtResource("mat_interior")
+mesh = SubResource("BoxMesh_cor_seg_b")
+
+[node name="CorridorWallRight" type="MeshInstance3D" parent="Walls/Partitions/Apartment_D" unique_id=2062509789]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.425, 1.35, -0.8)
+material_override = ExtResource("mat_interior")
+mesh = SubResource("BoxMesh_cor_seg_a")
+
+[node name="CorridorLintel" type="MeshInstance3D" parent="Walls/Partitions/Apartment_D" unique_id=642290225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 2.375, -0.8)
+material_override = ExtResource("mat_interior")
+mesh = SubResource("BoxMesh_cor_lintel")
+
+[node name="DividerWest" type="MeshInstance3D" parent="Walls/Partitions/Apartment_D" unique_id=567205258]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.025, 1.35, -2.875)
+material_override = ExtResource("mat_interior")
+mesh = SubResource("BoxMesh_div_v")
+
+[node name="BathWallH" type="MeshInstance3D" parent="Walls/Partitions/Apartment_D" unique_id=606934793]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9, 1.35, -2.9)
+material_override = ExtResource("mat_interior")
+mesh = SubResource("BoxMesh_bath_h")
+
+[node name="BathWallV1" type="MeshInstance3D" parent="Walls/Partitions/Apartment_D" unique_id=1955868938]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 1.35, -3.2)
+material_override = ExtResource("mat_interior")
+mesh = SubResource("BoxMesh_bath_v")
+
+[node name="BathWallV2" type="MeshInstance3D" parent="Walls/Partitions/Apartment_D" unique_id=2095067921]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 1.35, -4.6)
+material_override = ExtResource("mat_interior")
+mesh = SubResource("BoxMesh_bath_v")
+
+[node name="BathLintel" type="MeshInstance3D" parent="Walls/Partitions/Apartment_D" unique_id=1126633267]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 2.375, -3.9)
+material_override = ExtResource("mat_interior")
+mesh = SubResource("BoxMesh_bath_lintel")
+
+[node name="Ceiling" type="StaticBody3D" parent="." unique_id=426578037]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ceiling" unique_id=2057370002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, 0)
+material_override = ExtResource("mat_ceiling")
+mesh = SubResource("BoxMesh_ceiling")
+
+[node name="Lights" type="Node3D" parent="." unique_id=384372527]
+
+[node name="Light_A" type="OmniLight3D" parent="Lights" unique_id=199320344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 2.5, 1.8)
+light_color = Color(1, 0.9, 0.75, 1)
+light_energy = 1.6
+omni_range = 5.0
+
+[node name="Light_A_Bath" type="OmniLight3D" parent="Lights" unique_id=490226188]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 2.5, 3.9)
+light_color = Color(0.85, 0.92, 1, 1)
+light_energy = 1.2
+omni_range = 4.0
+
+[node name="Light_B" type="OmniLight3D" parent="Lights" unique_id=1822323836]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 2.5, 1.8)
+light_color = Color(1, 0.9, 0.75, 1)
+light_energy = 1.6
+omni_range = 5.0
+
+[node name="Light_B_Bath" type="OmniLight3D" parent="Lights" unique_id=1883450984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9, 2.5, 3.9)
+light_color = Color(0.85, 0.92, 1, 1)
+light_energy = 1.2
+omni_range = 4.0
+
+[node name="Light_C" type="OmniLight3D" parent="Lights" unique_id=895607618]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 2.5, -1.8)
+light_color = Color(1, 0.9, 0.75, 1)
+light_energy = 1.6
+omni_range = 5.0
+
+[node name="Light_C_Bath" type="OmniLight3D" parent="Lights" unique_id=1380676485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 2.5, -3.9)
+light_color = Color(0.85, 0.92, 1, 1)
+light_energy = 1.2
+omni_range = 4.0
+
+[node name="Light_D" type="OmniLight3D" parent="Lights" unique_id=1382957490]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 2.5, -1.8)
+light_color = Color(1, 0.9, 0.75, 1)
+light_energy = 1.6
+omni_range = 5.0
+
+[node name="Light_D_Bath" type="OmniLight3D" parent="Lights" unique_id=1443967639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9, 2.5, -3.9)
+light_color = Color(0.85, 0.92, 1, 1)
+light_energy = 1.2
+omni_range = 4.0
+
+[node name="Light_Corridor1" type="OmniLight3D" parent="Lights" unique_id=104768049]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2.5, 0)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 1.4
+omni_range = 5.0
+
+[node name="Light_Corridor2" type="OmniLight3D" parent="Lights" unique_id=2144122313]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 1.4
+omni_range = 5.0
+
+[node name="Light_Corridor3" type="OmniLight3D" parent="Lights" unique_id=1339881680]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2.5, 0)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 1.4
+omni_range = 5.0
