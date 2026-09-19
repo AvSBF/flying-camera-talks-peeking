@@ -2,6 +2,23 @@
 
 [ext_resource type="PackedScene" uid="uid://d4ljv0kqpqgq4" path="res://Prefabs/floor.tscn" id="1_a02cp"]
 [ext_resource type="PackedScene" uid="uid://6adl3n6air77" path="res://Prefabs/player.tscn" id="2_go701"]
+[ext_resource type="PackedScene" uid="uid://bf2oq6iwbjrs3" path="res://Prefabs/lamp.tscn" id="3_5a7ea"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_night"]
+sky_top_color = Color(0.003, 0.008, 0.03, 1)
+sky_horizon_color = Color(0.02, 0.04, 0.1, 1)
+ground_bottom_color = Color(0.003, 0.006, 0.015, 1)
+ground_horizon_color = Color(0.02, 0.04, 0.09, 1)
+
+[sub_resource type="Sky" id="Sky_night"]
+sky_material = SubResource("ProceduralSkyMaterial_night")
+
+[sub_resource type="Environment" id="Environment_night"]
+background_mode = 2
+sky = SubResource("Sky_night")
+ambient_light_source = 3
+ambient_light_energy = 0.35
+tonemap_mode = 3
 
 [node name="World" type="Node3D" unique_id=1859424905]
 
@@ -10,3 +27,23 @@ transform = Transform3D(15.1, 0, 0, 0, 15.1, 0, 0, 0, 15.1, -0.001, -0.75, 0.002
 
 [node name="Player" parent="." unique_id=660651051 instance=ExtResource("2_go701")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.70000005, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1480149869]
+environment = SubResource("Environment_night")
+
+[node name="Moon" type="DirectionalLight3D" parent="." unique_id=2066824081]
+transform = Transform3D(1, 0, 0, 0, 0.643, 0.766, 0, -0.766, 0.643, 0, 10, 0)
+light_energy = 0.8
+shadow_enabled = true
+
+[node name="Lamp" parent="." unique_id=1363624006 instance=ExtResource("3_5a7ea")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4455562, -0.59299576, -2.5718036)
+
+[node name="Lamp2" parent="." unique_id=1731837168 instance=ExtResource("3_5a7ea")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5544438, -0.59299576, -2.5718036)
+
+[node name="Lamp3" parent="." unique_id=1309381456 instance=ExtResource("3_5a7ea")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8455563, -0.59299576, 2.4281964)
+
+[node name="Lamp4" parent="." unique_id=865705946 instance=ExtResource("3_5a7ea")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5544438, -0.59299576, 2.4281964)

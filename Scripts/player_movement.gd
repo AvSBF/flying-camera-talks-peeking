@@ -7,12 +7,13 @@ extends Node
 
 const ZOOM_STEP : float = 5
 
-func _physics_process(delta: float) -> void:
-	if Input.is_action_pressed("zoom_in"):
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("zoom_out"):
 		camera.fov = min(zoom_borders.y, camera.fov + ZOOM_STEP)
-	if Input.is_action_pressed("zoom_out"):
+	elif event.is_action_pressed("zoom_in"):
 		camera.fov = max(zoom_borders.x, camera.fov - ZOOM_STEP)
-	
+
+func _physics_process(delta: float) -> void:
 	var input_dir := Vector3(
 		Input.get_axis("move_left","move_right"),
 		Input.get_axis("move_down","move_up"),
