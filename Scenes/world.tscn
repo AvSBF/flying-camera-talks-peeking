@@ -35,4 +35,4 @@ light_energy = 1.2
 shadow_enabled = true
 
 [node name="City" parent="." unique_id=700000001 instance=ExtResource("3_5a7ea")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.024723172, 0.20499916, -0.73563194)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.029526591, 0.20500107, -0.10737312)
