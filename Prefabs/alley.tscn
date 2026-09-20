@@ -1,0 +1,96 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Models/KayKit/CityBuilder/base.gltf" id="s1"]
+[ext_resource type="PackedScene" path="res://Models/KayKit/CityBuilder/dumpster.gltf" id="s2"]
+[ext_resource type="PackedScene" path="res://Models/KayKit/CityBuilder/trash_A.gltf" id="s3"]
+[ext_resource type="PackedScene" path="res://Models/KayKit/CityBuilder/trash_B.gltf" id="s4"]
+[ext_resource type="PackedScene" path="res://Models/KayKit/CityBuilder/box_A.gltf" id="s5"]
+[ext_resource type="PackedScene" path="res://Models/KayKit/CityBuilder/box_B.gltf" id="s6"]
+[ext_resource type="PackedScene" path="res://Models/KayKit/CityBuilder/bench.gltf" id="s7"]
+
+[sub_resource type="BoxShape3D" id="cs1"]
+size = Vector3(2.0, 0.1, 2.0)
+
+[sub_resource type="BoxShape3D" id="cs2"]
+size = Vector3(0.566, 0.317, 0.353)
+
+[sub_resource type="BoxShape3D" id="cs3"]
+size = Vector3(0.127, 0.052, 0.133)
+
+[sub_resource type="BoxShape3D" id="cs4"]
+size = Vector3(0.068, 0.04, 0.071)
+
+[sub_resource type="BoxShape3D" id="cs5"]
+size = Vector3(0.2, 0.176, 0.203)
+
+[sub_resource type="BoxShape3D" id="cs6"]
+size = Vector3(0.152, 0.17, 0.154)
+
+[sub_resource type="BoxShape3D" id="cs7"]
+size = Vector3(0.4, 0.1, 0.15)
+
+[node name="Alley" type="Node3D"]
+
+[node name="AlleyGround_-6_-6" parent="." instance=ExtResource("s1")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, 0, 0)
+
+[node name="Dumpster_-6_-6" parent="." instance=ExtResource("s2")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -0.6, 0.1, 0.4)
+
+[node name="TrashA_-6_-6" parent="." instance=ExtResource("s3")]
+transform = Transform3D(0, 0, -1.0, 0, 1.0, 0, 1.0, 0, 0, 0.5, 0.1, -0.6)
+
+[node name="TrashB_-6_-6" parent="." instance=ExtResource("s4")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0.75, 0.1, -0.35)
+
+[node name="BoxA_-6_-6" parent="." instance=ExtResource("s5")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -0.7, 0.1, -0.5)
+
+[node name="BoxB_-6_-6" parent="." instance=ExtResource("s6")]
+transform = Transform3D(0, 0, -1.0, 0, 1.0, 0, 1.0, 0, 0, -0.55, 0.1, -0.75)
+
+[node name="Bench_-6_-6" parent="." instance=ExtResource("s7")]
+transform = Transform3D(-1.0, 0, 0, 0, 1.0, 0, 0, 0, -1.0, 0.3, 0.1, 0.7)
+
+[node name="Col_AlleyGround_-6_-6" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, 0, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_AlleyGround_-6_-6"]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, 0.05, 0)
+shape = SubResource("cs1")
+
+[node name="Col_Dumpster_-6_-6" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -0.6, 0.1, 0.4)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Dumpster_-6_-6"]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, 0.159, 0)
+shape = SubResource("cs2")
+
+[node name="Col_TrashA_-6_-6" type="StaticBody3D" parent="."]
+transform = Transform3D(0, 0, -1.0, 0, 1.0, 0, 1.0, 0, 0, 0.5, 0.1, -0.6)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_TrashA_-6_-6"]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0.003, 0.026, 0)
+shape = SubResource("cs3")
+
+[node name="Col_TrashB_-6_-6" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0.75, 0.1, -0.35)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_TrashB_-6_-6"]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0.008, 0.02, 0.003)
+shape = SubResource("cs4")
+
+[node name="Col_BoxA_-6_-6" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -0.7, 0.1, -0.5)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_BoxA_-6_-6"]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, 0.088, 0.002)
+shape = SubResource("cs5")
+
+[node name="Col_BoxB_-6_-6" type="StaticBody3D" parent="."]
+transform = Transform3D(0, 0, -1.0, 0, 1.0, 0, 1.0, 0, 0, -0.55, 0.1, -0.75)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_BoxB_-6_-6"]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, 0.085, 0.001)
+shape = SubResource("cs6")
+
+[node name="Col_Bench_-6_-6" type="StaticBody3D" parent="."]
+transform = Transform3D(-1.0, 0, 0, 0, 1.0, 0, 0, 0, -1.0, 0.3, 0.1, 0.7)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Bench_-6_-6"]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, 0.05, 0)
+shape = SubResource("cs7")
+

@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://debxy4hxl27qr" path="res://Models/KayKit/CityBuilder/building_G.gltf" id="7_bg"]
 [ext_resource type="PackedScene" uid="uid://dour7vhj578e2" path="res://Models/KayKit/CityBuilder/building_H.gltf" id="8_bh"]
 [ext_resource type="PackedScene" path="res://Prefabs/streetlight.tscn" id="9_sl"]
+[ext_resource type="PackedScene" path="res://Prefabs/alley.tscn" id="10_alley"]
 
 [sub_resource type="BoxShape3D" id="cs_A"]
 size = Vector3(2, 1.65, 2)
@@ -95,6 +96,9 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1, 0, -2.9)
 
 [node name="Streetlight_12" parent="." instance=ExtResource("9_sl")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2.9, 0, -2.9)
+
+[node name="Alley" parent="." instance=ExtResource("10_alley")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="Col_A" type="StaticBody3D" parent="."]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -2, 0, -2)
