@@ -3,3 +3,4 @@
 [ext_resource type="PackedScene" uid="uid://rviws4du3a78" path="res://Models/Characters/Character_24_Female_Doctor.fbx" id="1_m"]
 
 [node name="Character_24_Female_Doctor" instance=ExtResource("1_m")]
+scale = Vector3(0.2, 0.2, 0.2)
