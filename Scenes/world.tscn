@@ -4,18 +4,26 @@
 [ext_resource type="PackedScene" uid="uid://6adl3n6air77" path="res://Prefabs/player.tscn" id="2_go701"]
 [ext_resource type="PackedScene" uid="uid://b1xaprbwou3wt" path="res://Scenes/city.tscn" id="3_5a7ea"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_day"]
-sky_horizon_color = Color(0.646, 0.655, 0.67, 1)
-ground_horizon_color = Color(0.646, 0.655, 0.67, 1)
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_night"]
+sky_top_color = Color(0.008, 0.014, 0.045, 1)
+sky_horizon_color = Color(0.045, 0.065, 0.12, 1)
+ground_bottom_color = Color(0.01, 0.012, 0.02, 1)
+ground_horizon_color = Color(0.045, 0.065, 0.12, 1)
 
-[sub_resource type="Sky" id="Sky_day"]
-sky_material = SubResource("ProceduralSkyMaterial_day")
+[sub_resource type="Sky" id="Sky_night"]
+sky_material = SubResource("ProceduralSkyMaterial_night")
 
-[sub_resource type="Environment" id="Environment_day"]
+[sub_resource type="Environment" id="Environment_night"]
 background_mode = 2
-sky = SubResource("Sky_day")
+sky = SubResource("Sky_night")
 ambient_light_source = 3
+ambient_light_energy = 0.25
 tonemap_mode = 3
+glow_enabled = true
+glow_intensity = 0.8
+glow_bloom = 0.1
+glow_hdr_threshold = 1.0
+glow_blend_mode = 1
 
 [node name="World" type="Node3D" unique_id=1859424905]
 
@@ -26,12 +34,12 @@ transform = Transform3D(15.1, 0, 0, 0, 15.1, 0, 0, 0, 15.1, -0.001, -0.75, 0.002
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.70000005, 0)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1480149869]
-environment = SubResource("Environment_day")
+environment = SubResource("Environment_night")
 
-[node name="Sun" type="DirectionalLight3D" parent="." unique_id=2066824081]
+[node name="Moon" type="DirectionalLight3D" parent="." unique_id=2066824081]
 transform = Transform3D(-0.76786023, -0.5676657, -0.29689097, 0.028012801, -0.492757, 0.86971605, -0.64000297, 0.6595063, 0.39427096, 0, 10, 0)
-light_color = Color(1, 0.925, 0.8, 1)
-light_energy = 1.2
+light_color = Color(0.55, 0.6, 0.85, 1)
+light_energy = 0.6
 shadow_enabled = true
 
 [node name="City" parent="." unique_id=700000001 instance=ExtResource("3_5a7ea")]
