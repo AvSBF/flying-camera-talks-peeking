@@ -29,10 +29,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.70000005, 0)
 environment = SubResource("Environment_day")
 
 [node name="Sun" type="DirectionalLight3D" parent="." unique_id=2066824081]
-transform = Transform3D(1, 0, 0, 0, 0.643, 0.766, 0, -0.766, 0.643, 0, 10, 0)
+transform = Transform3D(-0.76786023, -0.5676657, -0.29689097, 0.028012801, -0.492757, 0.86971605, -0.64000297, 0.6595063, 0.39427096, 0, 10, 0)
 light_color = Color(1, 0.925, 0.8, 1)
 light_energy = 1.2
 shadow_enabled = true
 
 [node name="City" parent="." unique_id=700000001 instance=ExtResource("3_5a7ea")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.029526591, 0.20500107, -0.10737312)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12266731, 0.20500012, -0.04432392)

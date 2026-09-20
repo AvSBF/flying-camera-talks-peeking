@@ -20,3 +20,4 @@ script = ExtResource("2_rot8r")
 [node name="PlayerMovement" type="Node" parent="." unique_id=273128460]
 script = ExtResource("1_y6xdh")
 move_speed = 1.0
+sprint_speed = 3.0
