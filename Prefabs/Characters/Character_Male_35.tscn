@@ -1,0 +1,5 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://txsh8sev6ihd" path="res://Models/Characters/Character_Male_35.fbx" id="1_m"]
+
+[node name="Character_Male_35" instance=ExtResource("1_m")]
