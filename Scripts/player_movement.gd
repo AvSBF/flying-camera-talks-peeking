@@ -1,8 +1,9 @@
 extends Node
 
-@onready var player : StaticBody3D = get_parent()
+@onready var player : CharacterBody3D = get_parent()
 @onready var camera : Camera3D = $"../Camera3D"
 @export var move_speed : float = 3
+@export var sprint_speed : float = 6
 @export var zoom_borders : Vector2 = Vector2(15,80)
 
 const ZOOM_STEP : float = 5
@@ -29,5 +30,6 @@ func _physics_process(delta: float) -> void:
 	
 	var dir := (right * input_dir.x + Vector3.UP * input_dir.y + forward * input_dir.z).normalized()
 	
-	var speed := move_speed
-	player.global_position += dir * speed * delta
+	var speed := sprint_speed if Input.is_action_pressed("sprint") else move_speed
+	player.velocity = dir * speed
+	player.move_and_slide()
