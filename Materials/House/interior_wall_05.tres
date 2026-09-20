@@ -7,4 +7,4 @@ albedo_texture = ExtResource("1_tex")
 texture_repeat = true
 uv1_triplanar = true
 uv1_world_triplanar = true
-uv1_scale = Vector3(2, 2, 2)
+uv1_scale = Vector3(16, 16, 16)
