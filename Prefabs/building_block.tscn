@@ -1,0 +1,153 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://buv2lc3wc3vdb" path="res://Models/KayKit/CityBuilder/building_A.gltf" id="1_ba"]
+[ext_resource type="PackedScene" uid="uid://b1lg54sg5fgw7" path="res://Models/KayKit/CityBuilder/building_B.gltf" id="2_bb"]
+[ext_resource type="PackedScene" uid="uid://6cwq0fc8lgbd" path="res://Models/KayKit/CityBuilder/building_C.gltf" id="3_bc"]
+[ext_resource type="PackedScene" uid="uid://cg48q5pm7mf5p" path="res://Models/KayKit/CityBuilder/building_D.gltf" id="4_bd"]
+[ext_resource type="PackedScene" uid="uid://c8fs5urbcan42" path="res://Models/KayKit/CityBuilder/building_E.gltf" id="5_be"]
+[ext_resource type="PackedScene" uid="uid://xhf307hwqxqc" path="res://Models/KayKit/CityBuilder/building_F.gltf" id="6_bf"]
+[ext_resource type="PackedScene" uid="uid://debxy4hxl27qr" path="res://Models/KayKit/CityBuilder/building_G.gltf" id="7_bg"]
+[ext_resource type="PackedScene" uid="uid://dour7vhj578e2" path="res://Models/KayKit/CityBuilder/building_H.gltf" id="8_bh"]
+[ext_resource type="PackedScene" path="res://Prefabs/streetlight.tscn" id="9_sl"]
+
+[sub_resource type="BoxShape3D" id="cs_A"]
+size = Vector3(2, 1.65, 2)
+
+[sub_resource type="BoxShape3D" id="cs_B"]
+size = Vector3(2, 1.65, 2)
+
+[sub_resource type="BoxShape3D" id="cs_C"]
+size = Vector3(2, 2.977, 2)
+
+[sub_resource type="BoxShape3D" id="cs_D"]
+size = Vector3(2, 2.97, 2.02)
+
+[sub_resource type="BoxShape3D" id="cs_E"]
+size = Vector3(2.007, 2.35, 2)
+
+[sub_resource type="BoxShape3D" id="cs_F"]
+size = Vector3(2.007, 2.35, 2)
+
+[sub_resource type="BoxShape3D" id="cs_G"]
+size = Vector3(2.007, 2.976, 2)
+
+[sub_resource type="BoxShape3D" id="cs_H"]
+size = Vector3(2.007, 3.05, 2)
+
+[node name="BuildingBlock" type="Node3D"]
+
+[node name="Building_A" parent="." instance=ExtResource("1_ba")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -2, 0, -2)
+
+[node name="Building_B" parent="." instance=ExtResource("2_bb")]
+transform = Transform3D(-1, 0, 4.371139e-08, 0, 1, 0, -4.371139e-08, 0, -1, 0, 0, -2)
+
+[node name="Building_C" parent="." instance=ExtResource("3_bc")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 0, -2)
+
+[node name="Building_D" parent="." instance=ExtResource("4_bd")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2, 0, 0)
+
+[node name="Building_E" parent="." instance=ExtResource("5_be")]
+transform = Transform3D(4.371139e-08, 0, 1, 0, 1, 0, -1, 0, 4.371139e-08, 2, 0, 0)
+
+[node name="Building_F" parent="." instance=ExtResource("6_bf")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -2, 0, 2)
+
+[node name="Building_G" parent="." instance=ExtResource("7_bg")]
+transform = Transform3D(1, 0, 4.371139e-08, 0, 1, 0, -4.371139e-08, 0, 1, 0, 0, 2)
+
+[node name="Building_H" parent="." instance=ExtResource("8_bh")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 0, 2)
+
+[node name="Streetlight_1" parent="." instance=ExtResource("9_sl")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.9, 0, -2.9)
+
+[node name="Streetlight_2" parent="." instance=ExtResource("9_sl")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.9, 0, -1)
+
+[node name="Streetlight_3" parent="." instance=ExtResource("9_sl")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.9, 0, 0.9)
+
+[node name="Streetlight_4" parent="." instance=ExtResource("9_sl")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.9, 0, 2.9)
+
+[node name="Streetlight_5" parent="." instance=ExtResource("9_sl")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1, 0, 2.9)
+
+[node name="Streetlight_6" parent="." instance=ExtResource("9_sl")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1, 0, 2.9)
+
+[node name="Streetlight_7" parent="." instance=ExtResource("9_sl")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2.9, 0, 2.9)
+
+[node name="Streetlight_8" parent="." instance=ExtResource("9_sl")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2.9, 0, 1)
+
+[node name="Streetlight_9" parent="." instance=ExtResource("9_sl")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2.9, 0, -1)
+
+[node name="Streetlight_10" parent="." instance=ExtResource("9_sl")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1, 0, -2.9)
+
+[node name="Streetlight_11" parent="." instance=ExtResource("9_sl")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1, 0, -2.9)
+
+[node name="Streetlight_12" parent="." instance=ExtResource("9_sl")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2.9, 0, -2.9)
+
+[node name="Col_A" type="StaticBody3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -2, 0, -2)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_A"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.825, 0)
+shape = SubResource("cs_A")
+
+[node name="Col_B" type="StaticBody3D" parent="."]
+transform = Transform3D(-1, 0, 4.371139e-08, 0, 1, 0, -4.371139e-08, 0, -1, 0, 0, -2)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_B"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.825, 0)
+shape = SubResource("cs_B")
+
+[node name="Col_C" type="StaticBody3D" parent="."]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 0, -2)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_C"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4885, 0)
+shape = SubResource("cs_C")
+
+[node name="Col_D" type="StaticBody3D" parent="."]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.485, 0.01)
+shape = SubResource("cs_D")
+
+[node name="Col_E" type="StaticBody3D" parent="."]
+transform = Transform3D(4.371139e-08, 0, 1, 0, 1, 0, -1, 0, 4.371139e-08, 2, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_E"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.175, 0)
+shape = SubResource("cs_E")
+
+[node name="Col_F" type="StaticBody3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -2, 0, 2)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_F"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.175, 0)
+shape = SubResource("cs_F")
+
+[node name="Col_G" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 4.371139e-08, 0, 1, 0, -4.371139e-08, 0, 1, 0, 0, 2)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_G"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.488, 0)
+shape = SubResource("cs_G")
+
+[node name="Col_H" type="StaticBody3D" parent="."]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 0, 2)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_H"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.525, 0)
+shape = SubResource("cs_H")
