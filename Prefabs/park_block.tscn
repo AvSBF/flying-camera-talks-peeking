@@ -1,15 +1,15 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dc5h6iky6npsj"]
 
-[ext_resource type="PackedScene" path="res://Models/KayKit/CityBuilder/bush.gltf" id="s1"]
-[ext_resource type="PackedScene" path="res://Models/KayKit/CityBuilder/bench.gltf" id="s2"]
-[ext_resource type="PackedScene" path="res://Prefabs/streetlight.tscn" id="sl"]
 [ext_resource type="PackedScene" path="res://Prefabs/alley.tscn" id="alley"]
-
-[sub_resource type="BoxMesh" id="Grass_mesh"]
-size = Vector3(7.4, 0.06, 7.4)
+[ext_resource type="PackedScene" uid="uid://lsrvqy52s5dk" path="res://Models/KayKit/CityBuilder/bush.gltf" id="s1"]
+[ext_resource type="PackedScene" uid="uid://dxmppam10isyw" path="res://Models/KayKit/CityBuilder/bench.gltf" id="s2"]
+[ext_resource type="PackedScene" path="res://Prefabs/streetlight.tscn" id="sl"]
 
 [sub_resource type="StandardMaterial3D" id="Grass_mat"]
 albedo_color = Color(0.22, 0.48, 0.2, 1)
+
+[sub_resource type="BoxMesh" id="Grass_mesh"]
+size = Vector3(7.4, 0.06, 7.4)
 
 [sub_resource type="BoxShape3D" id="cs1"]
 size = Vector3(0.189, 0.381, 0.199)
@@ -20,199 +20,214 @@ size = Vector3(0.4, 0.1, 0.15)
 [sub_resource type="BoxShape3D" id="cs3"]
 size = Vector3(7.4, 0.1, 7.4)
 
-[node name="ParkBlock" type="Node3D"]
+[node name="ParkBlock" type="Node3D" unique_id=707078190]
 
-[node name="Alley" parent="." instance=ExtResource("alley")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+[node name="Alley" parent="." unique_id=843050451 instance=ExtResource("alley")]
 
-[node name="Park_bush_-3_-3" parent="." instance=ExtResource("s1")]
-transform = Transform3D(0, 0, 1.0, 0, 1.0, 0, -1.0, 0, 0, -2.1057, 0, -2.2073)
+[node name="Park_bush_-3_-3" parent="." unique_id=186701046 instance=ExtResource("s1")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.1057, 0, -2.2073)
 
-[node name="Park_bush_-3_-2" parent="." instance=ExtResource("s1")]
-transform = Transform3D(-1.0, 0, 0, 0, 1.0, 0, 0, 0, -1.0, 0.1935, 0, -1.9931)
+[node name="Park_bush_-3_-2" parent="." unique_id=2143748454 instance=ExtResource("s1")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.1935, 0, -1.9931)
 
-[node name="Park_bush_-3_-1" parent="." instance=ExtResource("s1")]
-transform = Transform3D(0, 0, -1.0, 0, 1.0, 0, 1.0, 0, 0, 1.79, 0, -1.7763)
+[node name="Park_bush_-3_-1" parent="." unique_id=1270785357 instance=ExtResource("s1")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.79, 0, -1.7763)
 
-[node name="Park_bush_-2_-3" parent="." instance=ExtResource("s1")]
-transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -1.9657, 0, 0.1414)
+[node name="Park_bush_-2_-3" parent="." unique_id=183570163 instance=ExtResource("s1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9657, 0, 0.1414)
 
-[node name="Park_bush_-2_-1" parent="." instance=ExtResource("s1")]
-transform = Transform3D(-1.0, 0, 0, 0, 1.0, 0, 0, 0, -1.0, 1.93, 0, -0.1304)
+[node name="Park_bush_-2_-1" parent="." unique_id=1772054635 instance=ExtResource("s1")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1.93, 0, -0.1304)
 
-[node name="Park_bush_-1_-3" parent="." instance=ExtResource("s1")]
-transform = Transform3D(0, 0, -1.0, 0, 1.0, 0, 1.0, 0, 0, -1.8257, 0, 1.7873)
+[node name="Park_bush_-1_-3" parent="." unique_id=355973061 instance=ExtResource("s1")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -1.8257, 0, 1.7873)
 
-[node name="Park_bush_-1_-2" parent="." instance=ExtResource("s1")]
-transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -0.2292, 0, 2.0041)
+[node name="Park_bush_-1_-2" parent="." unique_id=625627797 instance=ExtResource("s1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2292, 0, 2.0041)
 
-[node name="Park_bush_-1_-1" parent="." instance=ExtResource("s1")]
-transform = Transform3D(0, 0, 1.0, 0, 1.0, 0, -1.0, 0, 0, 2.07, 0, 2.2182)
+[node name="Park_bush_-1_-1" parent="." unique_id=1422134417 instance=ExtResource("s1")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2.07, 0, 2.2182)
 
-[node name="Park_bench_W" parent="." instance=ExtResource("s2")]
-transform = Transform3D(0, 0, 1.0, 0, 1.0, 0, -1.0, 0, 0, -3.2, 0, 0)
+[node name="Park_bench_W" parent="." unique_id=2026888907 instance=ExtResource("s2")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -3.2, 0, 0)
 
-[node name="Park_bench_E" parent="." instance=ExtResource("s2")]
-transform = Transform3D(0, 0, -1.0, 0, 1.0, 0, 1.0, 0, 0, 3.2, 0, 0)
+[node name="Park_bench_E" parent="." unique_id=949930839 instance=ExtResource("s2")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3.2, 0, 0)
 
-[node name="Park_bench_N" parent="." instance=ExtResource("s2")]
-transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, 0, -3.2)
+[node name="Park_bench_N" parent="." unique_id=186349523 instance=ExtResource("s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.2)
 
-[node name="Park_bench_S" parent="." instance=ExtResource("s2")]
-transform = Transform3D(-1.0, 0, 0, 0, 1.0, 0, 0, 0, -1.0, 0, 0, 3.2)
+[node name="Park_bench_S" parent="." unique_id=1327344521 instance=ExtResource("s2")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 3.2)
 
-[node name="Park_bush_center_1" parent="." instance=ExtResource("s1")]
-transform = Transform3D(0, 0, 1.0, 0, 1.0, 0, -1.0, 0, 0, -1.0, 0, -1.0)
+[node name="Park_bush_center_1" parent="." unique_id=1010177960 instance=ExtResource("s1")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1, 0, -1)
 
-[node name="Park_bush_center_2" parent="." instance=ExtResource("s1")]
-transform = Transform3D(-1.0, 0, 0, 0, 1.0, 0, 0, 0, -1.0, 1.0, 0, 1.0)
+[node name="Park_bush_center_2" parent="." unique_id=1146152324 instance=ExtResource("s1")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1, 0, 1)
 
-[node name="Park_bush_center_3" parent="." instance=ExtResource("s1")]
-transform = Transform3D(0, 0, -1.0, 0, 1.0, 0, 1.0, 0, 0, -0.6, 0, 0.8)
+[node name="Park_bush_center_3" parent="." unique_id=467221083 instance=ExtResource("s1")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.6, 0, 0.8)
 
-[node name="Park_bush_center_4" parent="." instance=ExtResource("s1")]
-transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0.6, 0, -0.8)
+[node name="Park_bush_center_4" parent="." unique_id=1857197497 instance=ExtResource("s1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, -0.8)
 
-[node name="Park_grass_1" type="MeshInstance3D" parent="."]
-transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, 0.02, 0)
-mesh = SubResource("Grass_mesh")
+[node name="Park_grass_1" type="MeshInstance3D" parent="." unique_id=493938503]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
 material_override = SubResource("Grass_mat")
+mesh = SubResource("Grass_mesh")
 
-[node name="Streetlight_6" parent="." instance=ExtResource("sl")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6.9, 0, -7.0)
+[node name="Streetlight_6" parent="." unique_id=49039997 instance=ExtResource("sl")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.914469, 0, -3.0881138)
 
-[node name="Streetlight_81" parent="." instance=ExtResource("sl")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6.9, 0, -5.1)
+[node name="Streetlight_81" parent="." unique_id=2119751594 instance=ExtResource("sl")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.914469, 0, -1.1881138)
 
-[node name="Streetlight_82" parent="." instance=ExtResource("sl")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6.9, 0, -3.2)
+[node name="Streetlight_82" parent="." unique_id=179130894 instance=ExtResource("sl")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.914469, 0, 0.7118861)
 
-[node name="Streetlight_83" parent="." instance=ExtResource("sl")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6.9, 0, -1.2)
+[node name="Streetlight_83" parent="." unique_id=954781978 instance=ExtResource("sl")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.914469, 0, 2.7118862)
 
-[node name="Streetlight_84" parent="." instance=ExtResource("sl")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.0, 0, -1.2)
+[node name="Streetlight_84" parent="." unique_id=718100819 instance=ExtResource("sl")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.0144689, 0, 2.7118862)
 
-[node name="Streetlight_85" parent="." instance=ExtResource("sl")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -3.0, 0, -1.2)
+[node name="Streetlight_85" parent="." unique_id=547817871 instance=ExtResource("sl")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.9855311, 0, 2.7118862)
 
-[node name="Streetlight_86" parent="." instance=ExtResource("sl")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.1, 0, -1.2)
+[node name="Streetlight_86" parent="." unique_id=1378975002 instance=ExtResource("sl")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2.8855312, 0, 2.7118862)
 
-[node name="Streetlight_87" parent="." instance=ExtResource("sl")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.1, 0, -3.1)
+[node name="Streetlight_87" parent="." unique_id=1635518184 instance=ExtResource("sl")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2.8855312, 0, 0.8118863)
 
-[node name="Streetlight_88" parent="." instance=ExtResource("sl")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.1, 0, -5.1)
+[node name="Streetlight_88" parent="." unique_id=1777414686 instance=ExtResource("sl")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2.8855312, 0, -1.1881138)
 
-[node name="Streetlight_89" parent="." instance=ExtResource("sl")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.0, 0, -7.0)
+[node name="Streetlight_89" parent="." unique_id=408506251 instance=ExtResource("sl")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.0144689, 0, -3.0881138)
 
-[node name="Streetlight_90" parent="." instance=ExtResource("sl")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -3.0, 0, -7.0)
+[node name="Streetlight_90" parent="." unique_id=381217966 instance=ExtResource("sl")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.9855311, 0, -3.0881138)
 
-[node name="Streetlight_91" parent="." instance=ExtResource("sl")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.1, 0, -7.0)
+[node name="Streetlight_91" parent="." unique_id=824991244 instance=ExtResource("sl")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2.8855312, 0, -3.0881138)
 
-[node name="Col_Park_bush_-3_-3" type="StaticBody3D" parent="."]
-transform = Transform3D(0, 0, 1.0, 0, 1.0, 0, -1.0, 0, 0, -2.1057, 0, -2.2073)
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Park_bush_-3_-3"]
-transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0.005, 0.19, 0)
+[node name="Col_Park_bush_-3_-3" type="StaticBody3D" parent="." unique_id=227942255]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.1057, 0, -2.2073)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Park_bush_-3_-3" unique_id=1454950547]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.005, 0.19, 0)
 shape = SubResource("cs1")
 
-[node name="Col_Park_bush_-3_-2" type="StaticBody3D" parent="."]
-transform = Transform3D(-1.0, 0, 0, 0, 1.0, 0, 0, 0, -1.0, 0.1935, 0, -1.9931)
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Park_bush_-3_-2"]
-transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0.005, 0.19, 0)
+[node name="Col_Park_bush_-3_-2" type="StaticBody3D" parent="." unique_id=1689906903]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.1935, 0, -1.9931)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Park_bush_-3_-2" unique_id=1842139337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.005, 0.19, 0)
 shape = SubResource("cs1")
 
-[node name="Col_Park_bush_-3_-1" type="StaticBody3D" parent="."]
-transform = Transform3D(0, 0, -1.0, 0, 1.0, 0, 1.0, 0, 0, 1.79, 0, -1.7763)
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Park_bush_-3_-1"]
-transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0.005, 0.19, 0)
+[node name="Col_Park_bush_-3_-1" type="StaticBody3D" parent="." unique_id=1299002917]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.79, 0, -1.7763)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Park_bush_-3_-1" unique_id=714694143]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.005, 0.19, 0)
 shape = SubResource("cs1")
 
-[node name="Col_Park_bush_-2_-3" type="StaticBody3D" parent="."]
-transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -1.9657, 0, 0.1414)
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Park_bush_-2_-3"]
-transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0.005, 0.19, 0)
+[node name="Col_Park_bush_-2_-3" type="StaticBody3D" parent="." unique_id=1008829054]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9657, 0, 0.1414)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Park_bush_-2_-3" unique_id=2049334697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.005, 0.19, 0)
 shape = SubResource("cs1")
 
-[node name="Col_Park_bush_-2_-1" type="StaticBody3D" parent="."]
-transform = Transform3D(-1.0, 0, 0, 0, 1.0, 0, 0, 0, -1.0, 1.93, 0, -0.1304)
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Park_bush_-2_-1"]
-transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0.005, 0.19, 0)
+[node name="Col_Park_bush_-2_-1" type="StaticBody3D" parent="." unique_id=1808192844]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1.93, 0, -0.1304)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Park_bush_-2_-1" unique_id=562226478]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.005, 0.19, 0)
 shape = SubResource("cs1")
 
-[node name="Col_Park_bush_-1_-3" type="StaticBody3D" parent="."]
-transform = Transform3D(0, 0, -1.0, 0, 1.0, 0, 1.0, 0, 0, -1.8257, 0, 1.7873)
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Park_bush_-1_-3"]
-transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0.005, 0.19, 0)
+[node name="Col_Park_bush_-1_-3" type="StaticBody3D" parent="." unique_id=604019717]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -1.8257, 0, 1.7873)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Park_bush_-1_-3" unique_id=2045170848]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.005, 0.19, 0)
 shape = SubResource("cs1")
 
-[node name="Col_Park_bush_-1_-2" type="StaticBody3D" parent="."]
-transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -0.2292, 0, 2.0041)
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Park_bush_-1_-2"]
-transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0.005, 0.19, 0)
+[node name="Col_Park_bush_-1_-2" type="StaticBody3D" parent="." unique_id=849091686]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2292, 0, 2.0041)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Park_bush_-1_-2" unique_id=1609673371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.005, 0.19, 0)
 shape = SubResource("cs1")
 
-[node name="Col_Park_bush_-1_-1" type="StaticBody3D" parent="."]
-transform = Transform3D(0, 0, 1.0, 0, 1.0, 0, -1.0, 0, 0, 2.07, 0, 2.2182)
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Park_bush_-1_-1"]
-transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0.005, 0.19, 0)
+[node name="Col_Park_bush_-1_-1" type="StaticBody3D" parent="." unique_id=620939097]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2.07, 0, 2.2182)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Park_bush_-1_-1" unique_id=1839578036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.005, 0.19, 0)
 shape = SubResource("cs1")
 
-[node name="Col_Park_bench_W" type="StaticBody3D" parent="."]
-transform = Transform3D(0, 0, 1.0, 0, 1.0, 0, -1.0, 0, 0, -3.2, 0, 0)
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Park_bench_W"]
-transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, 0.05, 0)
+[node name="Col_Park_bench_W" type="StaticBody3D" parent="." unique_id=1657070174]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -3.2, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Park_bench_W" unique_id=1398911456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("cs2")
 
-[node name="Col_Park_bench_E" type="StaticBody3D" parent="."]
-transform = Transform3D(0, 0, -1.0, 0, 1.0, 0, 1.0, 0, 0, 3.2, 0, 0)
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Park_bench_E"]
-transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, 0.05, 0)
+[node name="Col_Park_bench_E" type="StaticBody3D" parent="." unique_id=46854139]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3.2, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Park_bench_E" unique_id=1476710467]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("cs2")
 
-[node name="Col_Park_bench_N" type="StaticBody3D" parent="."]
-transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, 0, -3.2)
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Park_bench_N"]
-transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, 0.05, 0)
+[node name="Col_Park_bench_N" type="StaticBody3D" parent="." unique_id=756915019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.2)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Park_bench_N" unique_id=569179914]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("cs2")
 
-[node name="Col_Park_bench_S" type="StaticBody3D" parent="."]
-transform = Transform3D(-1.0, 0, 0, 0, 1.0, 0, 0, 0, -1.0, 0, 0, 3.2)
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Park_bench_S"]
-transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, 0.05, 0)
+[node name="Col_Park_bench_S" type="StaticBody3D" parent="." unique_id=950153569]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 3.2)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Park_bench_S" unique_id=1358323685]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("cs2")
 
-[node name="Col_Park_bush_center_1" type="StaticBody3D" parent="."]
-transform = Transform3D(0, 0, 1.0, 0, 1.0, 0, -1.0, 0, 0, -1.0, 0, -1.0)
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Park_bush_center_1"]
-transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0.005, 0.19, 0)
+[node name="Col_Park_bush_center_1" type="StaticBody3D" parent="." unique_id=237059219]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1, 0, -1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Park_bush_center_1" unique_id=79606307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.005, 0.19, 0)
 shape = SubResource("cs1")
 
-[node name="Col_Park_bush_center_2" type="StaticBody3D" parent="."]
-transform = Transform3D(-1.0, 0, 0, 0, 1.0, 0, 0, 0, -1.0, 1.0, 0, 1.0)
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Park_bush_center_2"]
-transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0.005, 0.19, 0)
+[node name="Col_Park_bush_center_2" type="StaticBody3D" parent="." unique_id=372856181]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1, 0, 1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Park_bush_center_2" unique_id=1597890921]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.005, 0.19, 0)
 shape = SubResource("cs1")
 
-[node name="Col_Park_bush_center_3" type="StaticBody3D" parent="."]
-transform = Transform3D(0, 0, -1.0, 0, 1.0, 0, 1.0, 0, 0, -0.6, 0, 0.8)
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Park_bush_center_3"]
-transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0.005, 0.19, 0)
+[node name="Col_Park_bush_center_3" type="StaticBody3D" parent="." unique_id=1511101833]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.6, 0, 0.8)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Park_bush_center_3" unique_id=1880384731]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.005, 0.19, 0)
 shape = SubResource("cs1")
 
-[node name="Col_Park_bush_center_4" type="StaticBody3D" parent="."]
-transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0.6, 0, -0.8)
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Park_bush_center_4"]
-transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0.005, 0.19, 0)
+[node name="Col_Park_bush_center_4" type="StaticBody3D" parent="." unique_id=448311927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, -0.8)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Park_bush_center_4" unique_id=1785832751]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.005, 0.19, 0)
 shape = SubResource("cs1")
 
-[node name="Col_Park_grass_1" type="StaticBody3D" parent="."]
-transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 4.0, 0.02, 4.0)
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Park_grass_1"]
-transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, 0, 0)
+[node name="Col_Park_grass_1" type="StaticBody3D" parent="." unique_id=1248753453]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.02, 4)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Park_grass_1" unique_id=298588202]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -4)
 shape = SubResource("cs3")
-
