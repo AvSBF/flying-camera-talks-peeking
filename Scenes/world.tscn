@@ -4,23 +4,12 @@
 [ext_resource type="PackedScene" uid="uid://6adl3n6air77" path="res://Prefabs/player.tscn" id="2_go701"]
 [ext_resource type="PackedScene" uid="uid://b1xaprbwou3wt" path="res://Scenes/city.tscn" id="3_5a7ea"]
 [ext_resource type="PackedScene" path="res://Prefabs/Characters/Character_01.tscn" id="4_8j60k"]
-[ext_resource type="Script" uid="uid://coy44aog2lhgx" path="res://Scripts/text_note.gd" id="5_note"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_night"]
 sky_top_color = Color(0.008, 0.014, 0.045, 1)
 sky_horizon_color = Color(0.045, 0.065, 0.12, 1)
 ground_bottom_color = Color(0.01, 0.012, 0.02, 1)
 ground_horizon_color = Color(0.045, 0.065, 0.12, 1)
-
-[sub_resource type="StandardMaterial3D" id="mat_note"]
-transparency = 1
-no_depth_test = true
-shading_mode = 0
-albedo_color = Color(0.05, 0.06, 0.08, 0.85)
-billboard_mode = 1
-
-[sub_resource type="QuadMesh" id="QuadMesh_note"]
-size = Vector2(2, 0.485)
 
 [sub_resource type="Sky" id="Sky_night"]
 sky_material = SubResource("ProceduralSkyMaterial_night")
@@ -35,6 +24,16 @@ tonemap_mode = 3
 glow_enabled = true
 glow_intensity = 0.8
 glow_bloom = 0.1
+
+[sub_resource type="StandardMaterial3D" id="mat_note"]
+transparency = 1
+no_depth_test = true
+shading_mode = 0
+albedo_color = Color(0.05, 0.06, 0.08, 0.85)
+billboard_mode = 1
+
+[sub_resource type="QuadMesh" id="QuadMesh_note"]
+size = Vector2(0.56, 0.215)
 
 [node name="World" type="Node3D" unique_id=1859424905]
 
@@ -60,19 +59,36 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12266731, 0.20500012, -0.0
 transform = Transform3D(-0.14849241, 0, -0.14849241, 0, 0.21, 0, 0.14849241, 0, -0.14849241, -2.0314486, 0.2551424, -3.9747174)
 anim_name = "dig"
 
-[node name="TextNote" type="Node3D" parent="."]
-script = ExtResource("5_note")
-label_text = "Здесь можно написать заметку"
+[node name="TextNote" type="Node3D" parent="Park Digger" unique_id=2130913534]
 
-[node name="Background" type="MeshInstance3D" parent="TextNote"]
+[node name="Background" type="MeshInstance3D" parent="Park Digger/TextNote" unique_id=1854034085]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
 material_override = SubResource("mat_note")
 mesh = SubResource("QuadMesh_note")
 
-[node name="Label" type="Label3D" parent="TextNote"]
+[node name="Label" type="Label3D" parent="Park Digger/TextNote" unique_id=1765515675]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, -0.01)
+billboard = 1
+no_depth_test = true
+text = "Digging something here"
+font_size = 53
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="TextNote" type="Node3D" parent="." unique_id=1836559493]
+
+[node name="Background" type="MeshInstance3D" parent="TextNote" unique_id=490648701]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+material_override = SubResource("mat_note")
+mesh = SubResource("QuadMesh_note")
+
+[node name="Label" type="Label3D" parent="TextNote" unique_id=36705505]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, -0.01)
 billboard = 1
 no_depth_test = true
 text = "Здесь можно написать заметку"
 font_size = 48
 outline_size = 6
+autowrap_mode = 3
+width = 1200.0
