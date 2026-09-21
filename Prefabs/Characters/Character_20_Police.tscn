@@ -1,6 +1,8 @@
 [gd_scene format=3]
+[ext_resource type="Script" path="res://Scripts/character_anim.gd" id="2_script"]
 
 [ext_resource type="PackedScene" uid="uid://davbyc87pogq2" path="res://Models/Characters/Character_20_Police.fbx" id="1_m"]
 
 [node name="Character_20_Police" instance=ExtResource("1_m")]
+script = ExtResource("2_script")
 scale = Vector3(0.2, 0.2, 0.2)

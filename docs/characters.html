@@ -71,23 +71,44 @@
 
 <h2>Анимации</h2>
 <div class="note">
-  У всех 113 персонажей из этого пака есть <b>одна встроенная анимация</b> — <code>mixamo_com</code>.
-  Это T-pose (статичная поза на 1 кадр, 0.033 сек): <b>ходьбы/бега/idle в паке нет</b>.
-  Если нужны движения — анимации придётся брать извне (Mixamo/импорт).
+  К каждому персонажу подключён скрипт <code>Scripts/character_anim.gd</code>,
+  который автоматически подгружает анимации из <code>Models/Animations/*.tres</code>.
+  Скелет совместим с Mixamo (<code>mixamorig_*</code>).
+</div>
+
+<div class="anim">
+  <div class="name">walk</div>
+  <div class="desc">Походка (Catwalk Walk Forward HighKnees) · 1.23 c · loop</div>
+</div>
+<div class="anim">
+  <div class="name">block</div>
+  <div class="desc">Блокировка/защита (Center Block) · 1.77 c · loop</div>
+</div>
+<div class="anim">
+  <div class="name">dig</div>
+  <div class="desc">Копает и сажает (Dig And Plant Seeds) · 5.50 c · loop</div>
+</div>
+<div class="anim">
+  <div class="name">excited</div>
+  <div class="desc">Радость/возбуждение (Excited) · 6.57 c · loop</div>
+</div>
+<div class="anim">
+  <div class="name">dance</div>
+  <div class="desc">Хип-хоп танец (Hip Hop Dancing) · 7.07 c · loop</div>
+</div>
+<div class="anim">
+  <div class="name">punch</div>
+  <div class="desc">Удар (Punching) · 1.27 c · разово</div>
+</div>
+<div class="anim">
+  <div class="name">phone</div>
+  <div class="desc">Разговор по телефону (Talking On Phone) · 38.83 c · разово</div>
 </div>
 
 <div class="anim">
   <div class="name">mixamo_com</div>
-  <div class="desc">Стандартная Mixamo-поза (T-pose). Используется как «рест-поза» при скелетной анимации.</div>
+  <div class="desc">Стандартная Mixamo-поза (T-pose). Поза по умолчанию при спавне.</div>
 </div>
-
-<table>
-  <tr><th>Свойство</th><th>Значение</th></tr>
-  <tr><td>Название</td><td><code>mixamo_com</code></td></tr>
-  <tr><td>Длительность</td><td>0.033 с (1 кадр)</td></tr>
-  <tr><td>Loop</td><td>нет</td></tr>
-  <tr><td>Костей (треков)</td><td>23 (mixamorig_*)</td></tr>
-</table>
 
 <h2>Как использовать в коде</h2>
 
@@ -100,34 +121,43 @@ add_child(npc)
 npc.position = Vector3(2, 0, 3)</code></pre>
 
 <h3>2. Сыграть анимацию</h3>
-<p>У каждого персонажа есть узел <code>AnimationPlayer</code>:</p>
-<pre><code># проиграть анимацию (у всех одна — "mixamo_com")
-npc.get_node("AnimationPlayer").play("mixamo_com")</code></pre>
+<p>У каждого персонажа есть скрипт <code>character_anim.gd</code> с методом <code>play_anim()</code>:</p>
+<pre><code># зацикленная анимация (walk, dance, block, dig, excited)
+npc.play_anim("walk")
 
-<p class="muted">Список доступных анимаций можно получить динамически:</p>
+# разовая анимация (punch, phone)
+npc.play_anim("punch", false)
+
+# вернуться в T-pose
+npc.idle()
+
+# список доступных анимаций
+print(npc.anim_names())</code></pre>
+
+<h3>3. Низкоуровневый доступ через AnimationPlayer</h3>
 <pre><code>var ap: AnimationPlayer = npc.get_node("AnimationPlayer")
-for name in ap.get_animation_list():
-    print(name)</code></pre>
+ap.play("walk")          # проиграть
+ap.play_backwards("walk")
+ap.is_playing()          # true/false
+ap.get_animation_list()  # все анимации, включая mixamo_com</code></pre>
 
-<h3>3. Добавить анимацию движения (пример)</h3>
-<div class="note">
-  Так как пак содержит только T-pose, для анимаций движения нужно импортировать их
-  (например, с Mixamo) и назначить на этот же скелет <code>mixamorig_*</code>.
-</div>
-<pre><code># после импорта новой анимации (res://Animations/walk.anim):
+<h3>4. Добавить свою анимацию (например, с Mixamo)</h3>
+<pre><code># анимацию сохрани в res://Models/Animations/имя.tres
+# (импортируй .fbx с Mixamo, затем сохрани Animation как .tres)
 var npc: Node3D = preload("res://Prefabs/Characters/Character_17_Police.tscn").instantiate()
 add_child(npc)
 
-var walk: Animation = load("res://Animations/walk.tres")
-npc.get_node("AnimationPlayer").add_animation("walk", walk)
-npc.get_node("AnimationPlayer").play("walk")</code></pre>
+var lib := npc.get_node("AnimationPlayer").get_animation_library("")
+var new_anim: Animation = load("res://Models/Animations/jump.tres")
+lib.add_animation("jump", new_anim)
+npc.play_anim("jump", false)</code></pre>
 
-<h3>4. Смена текстуры (скина)</h3>
+<h3>5. Смена текстуры (скина)</h3>
 <pre><code>var mesh: MeshInstance3D = npc.get_node("Skeleton3D/Character_17_Police")
 var mat: StandardMaterial3D = mesh.get_active_material(0)
 mat.albedo_texture = load("res://Models/Characters/Character_17_Police.png")</code></pre>
 
-<h3>5. Полезные методы AnimationPlayer</h3>
+<h3>6. Полезные методы AnimationPlayer</h3>
 <table>
   <tr><th>Метод</th><th>Что делает</th></tr>
   <tr><td><code>play(name)</code></td><td>Запустить анимацию</td></tr>
@@ -137,17 +167,19 @@ mat.albedo_texture = load("res://Models/Characters/Character_17_Police.png")</co
   <tr><td><code>is_playing()</code></td><td>Проверить, идёт ли анимация</td></tr>
   <tr><td><code>get_animation_list()</code></td><td>Список всех анимаций</td></tr>
   <tr><td><code>seek(0.5)</code></td><td>Перейти к кадру по времени</td></tr>
-  <tr><td><code>add_animation(name, anim)</code></td><td>Добавить анимацию в плеер</td></tr>
+  <tr><td><code>get_animation_library("")</code></td><td>Получить библиотеку анимаций (Godot 4)</td></tr>
+  <tr><td><code>lib.add_animation(name, anim)</code></td><td>Добавить анимацию в библиотеку</td></tr>
 </table>
 
-<h3>6. Готовая нода для NPC со скриптом</h3>
+<h3>7. Готовая нода для NPC со скриптом</h3>
 <pre><code># npc.gd
 extends Node3D
 
 @onready var anim: AnimationPlayer = $AnimationPlayer
+@onready var char_anim: Node = self
 
 func _ready() -&gt; void:
-    anim.play("mixamo_com")
+    char_anim.play_anim("mixamo_com")
 
 func set_texture(tex_path: String) -&gt; void:
     var mesh := $Skeleton3D.get_child(0) as MeshInstance3D
