@@ -31,7 +31,7 @@ glow_bloom = 0.1
 transform = Transform3D(15.1, 0, 0, 0, 15.1, 0, 0, 0, 15.1, -0.001, -0.75, 0.002)
 
 [node name="Player" parent="." unique_id=660651051 instance=ExtResource("2_go701")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.70000005, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3459573, 0.70000005, -3.1161523)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1480149869]
 environment = SubResource("Environment_night")
@@ -46,4 +46,5 @@ shadow_enabled = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12266731, 0.20500012, -0.04432392)
 
 [node name="Character_01" parent="." unique_id=44064412 instance=ExtResource("4_8j60k")]
-transform = Transform3D(-0.14849241, 0, -0.14849241, 0, 0.21, 0, 0.14849241, 0, -0.14849241, -3.5241857, 0.31398493, 1.0195918)
+transform = Transform3D(-0.14849241, 0, -0.14849241, 0, 0.21, 0, 0.14849241, 0, -0.14849241, -2.0314486, 0.2551424, -3.9747174)
+anim_name = "dig"

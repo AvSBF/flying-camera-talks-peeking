@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Godot — удобные ноды-помощники</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --panel: #161b22;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --code-bg: #0d1117;
+    --green: #3fb950;
+    --orange: #d29922;
+    --purple: #bc8cff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 20px; margin: 40px 0 12px; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+  h3 { font-size: 16px; margin: 20px 0 8px; }
+  p { color: var(--text); }
+  .muted { color: var(--muted); }
+  code, pre {
+    font-family: ui-monospace, SFMono-Regular, "Cascadia Mono", Consolas, monospace;
+  }
+  pre {
+    background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px;
+    padding: 14px 16px; overflow-x: auto; font-size: 13.5px; line-height: 1.5;
+  }
+  code { color: var(--green); background: rgba(63,185,80,.08); padding: 1px 5px; border-radius: 4px; }
+  pre code { color: var(--text); background: none; padding: 0; }
+  .node {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 14px 18px; margin: 14px 0;
+  }
+  .node .name { font-size: 16px; font-weight: 600; color: var(--accent); }
+  .node .name .vers { font-weight: 400; color: var(--muted); font-size: 13px; margin-left: 8px; }
+  .node .desc { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .tag {
+    display: inline-block; font-size: 11px; border-radius: 20px; padding: 1px 10px;
+    margin-right: 6px; border: 1px solid var(--border);
+  }
+  .t-2d { color: #7ee787; background: rgba(63,185,80,.12); }
+  .t-3d { color: #79c0ff; background: rgba(88,166,255,.12); }
+  .t-ui { color: #ffa657; background: rgba(210,153,34,.12); }
+  .t-sys { color: #bc8cff; background: rgba(188,140,255,.12); }
+  .note {
+    border-left: 3px solid var(--accent); background: rgba(88,166,255,.06);
+    padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 14px 0; font-size: 14px;
+  }
+  .warn {
+    border-left: 3px solid var(--orange); background: rgba(210,153,34,.08);
+    padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 14px 0; font-size: 14px;
+  }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border); font-size: 14px; }
+  th { color: var(--muted); font-weight: 500; }
+  tr:hover td { background: rgba(88,166,255,.04); }
+  ul { margin: 8px 0; }
+  li { margin: 4px 0; }
+  .toc { columns: 2; font-size: 14px; }
+  .toc a { color: var(--accent); text-decoration: none; display: block; padding: 3px 0; }
+  .toc a:hover { text-decoration: underline; }
+  .sig { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+  .sig b { color: var(--text); font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Godot — удобные ноды-помощники</h1>
+<p class="muted">Справочник по «маленьким, но очень удобным» нодам, которые экономят кучу ручного кода. Проект на Godot 4.x.</p>
+
+<div class="note">
+  Если нода «не видит» сигнал — добавьте его вручную через вкладку <b>Node</b> →
+  <code>+</code> или подключите в коде через <code>.connect()</code>.
+</div>
+
+<h2>Содержание</h2>
+<div class="toc">
+  <a href="#visible">1. Видимость и проверки</a>
+  <a href="#time">2. Таймеры и твины</a>
+  <a href="#audio">3. Звук</a>
+  <a href="#anim">4. Анимации</a>
+  <a href="#camera">5. Камера</a>
+  <a href="#physics">6. Физика-хелперы</a>
+  <a href="#nav">7. Навигация</a>
+  <a href="#path">8. Пути и маркеры</a>
+  <a href="#fx">9. Частицы и эффекты</a>
+  <a href="#ui">10. UI</a>
+  <a href="#misc">11. Разное</a>
+</div>
+
+<h2 id="visible">1. Видимость и проверки</h2>
+
+<div class="node">
+  <div class="name">VisibleOnScreenNotifier2D / VisibleOnScreenNotifier3D <span class="vers">2D и 3D</span></div>
+  <div class="tag t-2d">2D</div><div class="tag t-3d">3D</div>
+  <div class="desc">Следит, виден ли объект на экране, и шлёт сигналы при появлении/исчезновении. То самое «считывание на скрине».</div>
+  <div class="sig"><b>Сигналы:</b> <code>screen_entered()</code>, <code>screen_exited()</code></div>
+  <div class="sig"><b>Свойства:</b> <code>rect</code> (2D), <code>aabb</code> (3D) — область проверки</div>
+<pre><code>@onready var notifier: VisibleOnScreenNotifier2D = $VisibleOnScreenNotifier2D
+
+func _ready():
+    notifier.screen_entered.connect(_on_enter)
+    notifier.screen_exited.connect(_on_exit)
+
+func _on_enter():
+    print("Появился на экране!")
+
+func _on_exit():
+    print("Ушёл с экрана")</code></pre>
+</div>
+
+<div class="node">
+  <div class="name">VisibleOnScreenEnabler2D / VisibleOnScreenEnabler3D</div>
+  <div class="tag t-2d">2D</div><div class="tag t-3d">3D</div>
+  <div class="desc">Как нотифайер, но ещё и сам отключает/включает работу другой ноды, когда объект не на экране. Экономит CPU.</div>
+  <div class="sig"><b>Свойства:</b> <code>enable_node_path</code> — какая нода управляется; <code>enable_process</code>, <code>enable_physics</code></div>
+<pre><code># В инспекторе укажите enable_node_path = "AnimatedSprite2D"
+# Когда объект на экране — спрайт анимируется; ушёл с экрана — анимация ставится на паузу.</code></pre>
+</div>
+
+<div class="node">
+  <div class="name">RayCast2D / RayCast3D</div>
+  <div class="tag t-2d">2D</div><div class="tag t-3d">3D</div>
+  <div class="desc">Луч для проверки «что впереди»: стены, враги, земля. Отлично для line-of-sight, прицеливания и «дотянулся ли». В редакторе луч виден как стрелка.</div>
+  <div class="sig"><b>Методы:</b> <code>is_colliding()</code>, <code>get_collider()</code>, <code>get_collision_point()</code>, <code>force_raycast_update()</code></div>
+<pre><code>@onready var ray: RayCast3D = $RayCast3D
+
+func _physics_process(_delta):
+    ray.target_position = Vector3(0, 0, -10)
+    if ray.is_colliding():
+        var hit: Node3D = ray.get_collider()
+        if hit.is_in_group("enemy"):
+            print("Врага видно!")</code></pre>
+</div>
+
+<div class="node">
+  <div class="name">ShapeCast2D / ShapeCast3D</div>
+  <div class="tag t-2d">2D</div><div class="tag t-3d">3D</div>
+  <div class="desc">Как RayCast, но проверяет целым объёмом (сфера/капсула/бокс), а не одной линией. Идеален для «рассечённого» движения или слепых зон.</div>
+  <div class="sig"><b>Свойства:</b> <code>target_position</code>, <code>shape</code>; <b>методы:</b> <code>is_colliding()</code>, <code>get_collider(0)</code></div>
+</div>
+
+<div class="node">
+  <div class="name">Area2D / Area3D</div>
+  <div class="tag t-2d">2D</div><div class="tag t-3d">3D</div>
+  <div class="desc">«Зона-триггер», не имеющая физики, но ловящая входы/выходы тел и других областей. Без неё не обходится ни одна зона подбора, урона или патронов.</div>
+  <div class="sig"><b>Сигналы:</b> <code>body_entered(body)</code>, <code>body_exited(body)</code>, <code>area_entered(area)</code>, <code>area_exited(area)</code></div>
+  <div class="sig"><b>Методы:</b> <code>get_overlapping_bodies()</code>, <code>overlaps_body(body)</code></div>
+<pre><code>@onready var pickup: Area3D = $PickupZone
+
+func _ready():
+    pickup.body_entered.connect(_on_pickup)
+
+func _on_pickup(body):
+    if body.has_method("collect"):
+        body.collect()
+        queue_free()</code></pre>
+</div>
+
+<h2 id="time">2. Таймеры и твины</h2>
+
+<div class="node">
+  <div class="name">Timer</div>
+  <div class="tag t-sys">системный</div>
+  <div class="desc">Самая недооценённая нода. Обратный отсчёт, повтор, одноразовый запуск — без единой строчки управления временем вручную.</div>
+  <div class="sig"><b>Сигнал:</b> <code>timeout()</code></div>
+  <div class="sig"><b>Свойства:</b> <code>wait_time</code>, <code>one_shot</code>, <code>autostart</code></div>
+<pre><code>@onready var timer: Timer = $Timer
+
+func _ready():
+    timer.wait_time = 2.0
+    timer.one_shot = true
+    timer.timeout.connect(_on_timeout)
+    timer.start()
+
+func _on_timeout():
+    print("Прошло 2 секунды")</code></pre>
+</div>
+
+<div class="node">
+  <div class="name">Tween <span class="vers">не нода, но обязательна</span></div>
+  <div class="tag t-sys">системный</div>
+  <div class="desc">Плавное анимирование свойств кодом: движение, масштаб, цвет, поворот. Создаётся из любой ноды методом <code>create_tween()</code>. Заменяет 90% самописных «lerp в _process».</div>
+  <div class="sig"><b>Методы:</b> <code>tween_property()</code>, <code>tween_interval()</code>, <code>tween_callback()</code>, <code>set_loops()</code>, <code>set_trans()</code>, <code>set_ease()</code></div>
+<pre><code>var tween := create_tween()
+tween.set_loops(2)
+tween.tween_property($Sprite2D, "scale", Vector2(2, 2), 0.5) \
+     .set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+tween.tween_callback(_on_anim_done)
+
+func _on_anim_done():
+    print("Анимация завершена")</code></pre>
+</div>
+
+<h2 id="audio">3. Звук</h2>
+
+<div class="node">
+  <div class="name">AudioStreamPlayer / 2D / 3D</div>
+  <div class="tag t-2d">2D</div><div class="tag t-3d">3D</div>
+  <div class="desc">Проигрывание звука. 2D-версия учитывает расстояние от слушателя и громкость влево/вправо, 3D — позицию в пространстве.</div>
+  <div class="sig"><b>Методы:</b> <code>play()</code>, <code>stop()</code>; <b>свойства:</b> <code>pitch_scale</code>, <code>volume_db</code>, <code>bus</code></div>
+<pre><code># Шаг с лёгкой рандомизацией высоты — быстро и органично:
+$AudioStreamPlayer2D.pitch_scale = randf_range(0.95, 1.05)
+$AudioStreamPlayer2D.play()</code></pre>
+<div class="note">Чтобы в 3D звук позиционировался, нужен «слушатель»: <code>AudioListener3D</code> (обычно ребёнок камеры) либо «current» на камере.</div>
+</div>
+
+<h2 id="anim">4. Анимации</h2>
+
+<div class="node">
+  <div class="name">AnimationPlayer</div>
+  <div class="tag t-sys">системный</div>
+  <div class="desc">Проигрывает анимации из AnimationLibrary (переходы, эвенты, вызовы методов по ключам).</div>
+  <div class="sig"><b>Сигналы:</b> <code>animation_finished(anim)</code>, <code>animation_started(anim)</code>; <b>методы:</b> <code>play()</code>, <code>queue()</code>, <code>seek()</code></div>
+<pre><code>$AnimationPlayer.play("hurt")
+$AnimationPlayer.animation_finished.connect(func(a): print("Готово: ", a))</code></pre>
+</div>
+
+<div class="node">
+  <div class="name">AnimationTree</div>
+  <div class="tag t-sys">системный</div>
+  <div class="desc">Смешение анимаций (blend) через state machine: ходьба/бег/прыжок плавно перетекают друг в друга. Управляется из кода параметрами.</div>
+<pre><code># Дерево с root типа StateMachine:
+$AnimationTree.set("parameters/playback", "Walk")
+$AnimationTree.set("parameters/Walk/blend_position", Vector2(dir_x, dir_y))</code></pre>
+</div>
+
+<div class="node">
+  <div class="name">AnimatedSprite2D / AnimatedSprite3D</div>
+  <div class="tag t-2d">2D</div><div class="tag t-3d">3D</div>
+  <div class="desc">Спрайтовая анимация по кадрам из ресурса SpriteFrames. Замена вручную переключаемым кадрам Sprite2D.</div>
+  <div class="sig"><b>Сигналы:</b> <code>animation_finished</code>, <code>frame_changed</code>; <b>методы:</b> <code>play()</code>, <code>stop()</code></div>
+<pre><code>$AnimatedSprite2D.play("run")
+$AnimatedSprite2D.animation_finished.connect(_on_anim_end)</code></pre>
+</div>
+
+<h2 id="camera">5. Камера</h2>
+
+<div class="node">
+  <div class="name">Camera2D</div>
+  <div class="tag t-2d">2D</div>
+  <div class="desc">Сглаживание, зум, drag-зоны и ограничения карты — всё встроено.</div>
+  <div class="sig"><b>Свойства:</b> <code>position_smoothing_enabled</code>, <code>position_smoothing_speed</code>, <code>zoom</code>, <code>limit_left/right/top/bottom</code>, <code>drag_horizontal_enabled</code></div>
+<pre><code>@onready var cam: Camera2D = $Camera2D
+cam.position_smoothing_enabled = true
+cam.position_smoothing_speed = 8.0
+cam.zoom = Vector2(0.8, 0.8)</code></pre>
+</div>
+
+<div class="node">
+  <div class="name">SpringArm3D</div>
+  <div class="tag t-3d">3D</div>
+  <div class="desc">«Штанга» для камеры от третьего лица: автоматически укорачивается, если между камерой и целью стена. Избавляет от камеры в стене.</div>
+  <div class="sig"><b>Свойства:</b> <code>spring_length</code>, <code>collision_mask</code>, <code>margin</code>; <b>методы:</b> <code>add_excluded_object()</code></div>
+<pre><code># Схема: Player -> SpringArm3D -> Camera3D
+# Длина штанги = дистанция камеры. Объект игрока исключаем из проверки:
+$SpringArm3D.add_excluded_object(self.get_rid())</code></pre>
+</div>
+
+<div class="node">
+  <div class="name">AudioListener3D / AudioListener2D</div>
+  <div class="tag t-2d">2D</div><div class="tag t-3d">3D</div>
+  <div class="desc">Определяет точку «слуха» для позиционного звука. Кладётся в камеру и всё — звуки начинают работать по позиции.</div>
+<pre><code># Ребёнок камеры:
+$Camera3D/AudioListener3D.make_current()</code></pre>
+</div>
+
+<div class="node">
+  <div class="name">RemoteTransform2D / RemoteTransform3D</div>
+  <div class="tag t-2d">2D</div><div class="tag t-3d">3D</div>
+  <div class="desc">Копирует свой transform на другую ноду. Классика: камера, привязанная к платформе/вагонетке, или «руки» героя за телом.</div>
+  <div class="sig"><b>Свойства:</b> <code>remote_path</code>, <code>update_position/rotation/scale</code>, <code>use_global_coordinates</code></div>
+<pre><code># Камера на платформе следует за целью с выключенным поворотом:
+$RemoteTransform3D.remote_path = player.get_path()
+$RemoteTransform3D.update_rotation = false</code></pre>
+</div>
+
+<h2 id="physics">6. Физика-хелперы</h2>
+
+<div class="node">
+  <div class="name">CharacterBody2D / CharacterBody3D</div>
+  <div class="tag t-2d">2D</div><div class="tag t-3d">3D</div>
+  <div class="desc">Тело персонажа: один вызов <code>move_and_slide()</code> и вся коллизия, склоны, скольжение по стенам решаются сами.</div>
+  <div class="sig"><b>Методы:</b> <code>move_and_slide()</code>, <code>is_on_floor()</code>, <code>is_on_wall()</code>, <code>is_on_ceiling()</code></div>
+<pre><code>func _physics_process(delta):
+    var dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+    velocity.x = dir.x * SPEED
+    velocity.z = dir.y * SPEED
+    move_and_slide()</code></pre>
+</div>
+
+<div class="node">
+  <div class="name">Marker2D / Marker3D</div>
+  <div class="tag t-2d">2D</div><div class="tag t-3d">3D</div>
+  <div class="desc">Невидимая точка-якорь: спавн врагов, дуло пушки, позиция текста над головой. Просто ориентир в сцене.</div>
+<pre><code># Спавн пули из дула:
+var bullet := bullet_scene.instantiate()
+bullet.global_position = $Muzzle.global_position
+get_tree().current_scene.add_child(bullet)</code></pre>
+</div>
+
+<div class="node">
+  <div class="name">KinematicCollision2D / 3D (возврат move_and_collide)</div>
+  <div class="tag t-2d">2D</div><div class="tag t-3d">3D</div>
+  <div class="desc">Узнать, с чем именно столкнулся персонаж при движении: стена, враг, платформа.</div>
+<pre><code>var col := move_and_collide(velocity * delta)
+if col:
+    var collider = col.get_collider()
+    if collider.is_in_group("enemy"):
+        collider.take_damage(1)</code></pre>
+</div>
+
+<h2 id="nav">7. Навигация</h2>
+
+<div class="node">
+  <div class="name">NavigationAgent2D / NavigationAgent3D</div>
+  <div class="tag t-2d">2D</div><div class="tag t-3d">3D</div>
+  <div class="desc">Поиск пути и объезд препятствий. Задаёшь цель — нода сама прокладывает маршрут по NavigationRegion и выдаёт следующий шаг.</div>
+  <div class="sig"><b>Свойства:</b> <code>target_position</code>, <code>radius</code>, <code>max_speed</code>; <b>методы:</b> <code>get_next_path_position()</code>, <code>is_target_reached()</code></div>
+<pre><code># В _physics_process:
+var next := $NavigationAgent3D.get_next_path_position()
+var dir := global_position.direction_to(next)
+velocity = dir * SPEED
+move_and_slide()</code></pre>
+</div>
+
+<div class="node">
+  <div class="name">NavigationRegion2D / 3D</div>
+  <div class="tag t-2d">2D</div><div class="tag t-3d">3D</div>
+  <div class="desc">«Пол» для агентов — области, по которым можно ходить. Редактируется прямо в редакторе (вкладка Baking).</div>
+</div>
+
+<h2 id="path">8. Пути и маркеры</h2>
+
+<div class="node">
+  <div class="name">Path2D / Path3D + PathFollow2D / PathFollow3D</div>
+  <div class="tag t-2d">2D</div><div class="tag t-3d">3D</div>
+  <div class="desc">Движение объекта строго по кривой: враг по маршруту, лифт по рельсам, камера по рельсам. PathFollow — ребёнок Path, двигается значением <code>progress</code>.</div>
+  <div class="sig"><b>Свойства:</b> <code>progress</code>, <code>progress_ratio</code>, <code>h_offset</code>, <code>loop</code>, <code>rotation_mode</code></div>
+<pre><code># В _process:
+$PathFollow3D.progress += delta * 100.0
+# Ребёнок PathFollow3D движется вдоль кривой.</code></pre>
+</div>
+
+<h2 id="fx">9. Частицы и эффекты</h2>
+
+<div class="node">
+  <div class="name">CPUParticles2D / GPUParticles2D / GPUParticles3D</div>
+  <div class="tag t-2d">2D</div><div class="tag t-3d">3D</div>
+  <div class="desc">Готовые частицы: искры, дым, дождь. Настраиваются в инспекторе, запускаются одной строкой.</div>
+  <div class="sig"><b>Свойства:</b> <code>emitting</code>, <code>one_shot</code>, <code>amount</code>, <code>lifetime</code>, <code>initial_velocity_min/max</code>, <code>spread</code></div>
+<pre><code>@onready var boom: GPUParticles3D = $Explosion
+boom.one_shot = true
+boom.emitting = true</code></pre>
+</div>
+
+<div class="node">
+  <div class="name">MultiMeshInstance2D / 3D</div>
+  <div class="tag t-2d">2D</div><div class="tag t-3d">3D</div>
+  <div class="desc">Отрисовка сотен одинаковых объектов (трава, камни, звёзды) одним вызовом — огромный прирост FPS вместо десятков отдельных нод.</div>
+<pre><code>var mm := $MultiMeshInstance3D.multimesh
+mm.instance_count = 500
+for i in 500:
+    mm.set_instance_transform(i, Transform3D(Basis(), random_pos))</code></pre>
+</div>
+
+<div class="node">
+  <div class="name">CanvasModulate</div>
+  <div class="tag t-2d">2D</div>
+  <div class="desc">Глобальная тонировка всей 2D-сцены: «ночь», «закат», «вспышка урона» — просто меняете цвет.</div>
+<pre><code># Ночь одним свойством:
+$CanvasModulate.color = Color(0.3, 0.3, 0.6)</code></pre>
+</div>
+
+<div class="node">
+  <div class="name">Line2D</div>
+  <div class="tag t-2d">2D</div>
+  <div class="desc">Толстая линия между точками: лазерный прицел, верёвка, молния, след.</div>
+  <div class="sig"><b>Свойства:</b> <code>points</code>, <code>width</code>, <code>gradient</code>, <code>joint_mode</code></div>
+<pre><code>var line := $Line2D
+line.clear_points()
+line.add_point(Vector2(0, 0))
+line.add_point(mouse_pos)</code></pre>
+</div>
+
+<h2 id="ui">10. UI</h2>
+
+<div class="node">
+  <div class="name">CanvasLayer</div>
+  <div class="tag t-ui">UI</div>
+  <div class="desc">Слой, который не двигается вместе с миром: HUD, меню, загрузочные экраны. Классический верхний слой <code>layer = 1</code>.</div>
+<pre><code># CanvasLayer (layer = 1) -> Label "HP"
+$HUD/HP.text = "HP: %d" % health</code></pre>
+</div>
+
+<div class="node">
+  <div class="name">RichTextLabel</div>
+  <div class="tag t-ui">UI</div>
+  <div class="desc">Текст с BBCode-разметкой: цвет, жирность, ссылки. Есть встроенный эффект «печатной машинки».</div>
+<pre><code>$Dialog.text = "[color=#ff5555]Гармония[/color] потеряна, [b]чемпион[/b]."
+$Dialog.visible_characters = 0
+# Прибавляя visible_characters — эффект печати:
+$Dialog.visible_characters += 2</code></pre>
+</div>
+
+<div class="node">
+  <div class="name">ColorRect / TextureRect</div>
+  <div class="tag t-ui">UI</div>
+  <div class="desc">Простая заливка (затемнение, флеш-эффект) и картинка в UI. TextureRect умеет <code>stretch_mode</code> и <code>expand_mode</code>.</div>
+</div>
+
+<h2 id="misc">11. Разное</h2>
+
+<div class="node">
+  <div class="name">Skeleton3D + BoneAttachment3D</div>
+  <div class="tag t-3d">3D</div>
+  <div class="desc">Прикрепить предмет к кости скелета: оружие в руку, шляпу на голову. BoneAttachment «висит» на кости и тянет за собой детей.</div>
+<pre><code># BoneAttachment3D (ребёнок Skeleton3D):
+$Skeleton3D/BoneAttachment3D.bone_name = "mixamorig_RightHand"
+# Всё, что внутри — двигается вместе с рукой.</code></pre>
+</div>
+
+<div class="node">
+  <div class="name">CollisionShape2D / CollisionShape3D</div>
+  <div class="tag t-2d">2D</div><div class="tag t-3d">3D</div>
+  <div class="desc">Обязательная форма коллизии для любого физического тела и Area. Без неё нода ничего не «чувствует».</div>
+</div>
+
+<div class="node">
+  <div class="name">Light2D / OmniLight3D / DirectionalLight3D / SpotLight3D</div>
+  <div class="tag t-2d">2D</div><div class="tag t-3d">3D</div>
+  <div class="desc">Свет с масками и тенями. PointLight2D с <code>texture</code> и <code>color</code> — мгновенная «факел в темноте» атмосфера.</div>
+</div>
+
+<h3>Не ноды, но такие же удобные</h3>
+<div class="note">
+  <b>Groups</b> — метки на нодах: <code>add_to_group("enemy")</code>, <code>get_tree().get_nodes_in_group("enemy")</code>.
+  <b>Autoload</b> — глобальные синглтоны (инвентарь, звук, GameState), доступные отовсюду по имени.
+  <b>@export</b> — поля, видимые в инспекторе: <code>@export var speed := 5.0</code>.
+  <b>@onready</b> — <code>@onready var sprite := $Sprite2D</code> — поиск ноды при входе в дерево.
+</div>
+
+<div class="warn">
+  Список не исчерпывающий — Godot имеет сотни нод. Быстрый способ найти «нужную»: в редакторе
+  <b>+</b> → иконка поиска <b>(вверху слева)</b>, ввести имя или слово из описания.
+</div>
+
+</div>
+</body>
+</html>

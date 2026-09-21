@@ -13,6 +13,8 @@ const ANIM_DIR := "res://Models/Animations/"
 
 @onready var anim_player: AnimationPlayer = get_node_or_null("AnimationPlayer")
 
+@export var anim_name : String = "mixamo_com"
+
 var _anims: Dictionary = {}
 
 func _ready() -> void:
@@ -20,8 +22,8 @@ func _ready() -> void:
 		return
 	_load_anims()
 	# по умолчанию — T-pose
-	if anim_player.has_animation("mixamo_com"):
-		anim_player.play("mixamo_com")
+	if anim_player.has_animation(anim_name):
+		anim_player.play(anim_name)
 
 func _load_anims() -> void:
 	var dir := DirAccess.open(ANIM_DIR)
