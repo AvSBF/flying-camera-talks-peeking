@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Персонажи PSX — анимации и код</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --panel: #161b22;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --code-bg: #0d1117;
+    --green: #3fb950;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 20px; margin: 36px 0 12px; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+  h3 { font-size: 16px; margin: 20px 0 8px; }
+  p { color: var(--text); }
+  .muted { color: var(--muted); }
+  code, pre {
+    font-family: ui-monospace, SFMono-Regular, "Cascadia Mono", Consolas, monospace;
+  }
+  pre {
+    background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px;
+    padding: 14px 16px; overflow-x: auto; font-size: 13.5px; line-height: 1.5;
+  }
+  code { color: var(--green); background: rgba(63,185,80,.08); padding: 1px 5px; border-radius: 4px; }
+  pre code { color: var(--text); background: none; padding: 0; }
+  .badge {
+    display: inline-block; background: rgba(88,166,255,.12); color: var(--accent);
+    border: 1px solid var(--border); border-radius: 20px; padding: 2px 12px; font-size: 13px; margin-right: 6px;
+  }
+  .anim {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 12px 16px; margin: 10px 0;
+  }
+  .anim .name { font-size: 16px; font-weight: 600; }
+  .anim .desc { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border); font-size: 14px; }
+  th { color: var(--muted); font-weight: 500; }
+  tr:hover td { background: rgba(88,166,255,.04); }
+  .chars { columns: 3; font-size: 13px; }
+  .chars span { display: block; padding: 2px 0; color: var(--muted); }
+  .note {
+    border-left: 3px solid var(--accent); background: rgba(88,166,255,.06);
+    padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 14px 0; font-size: 14px;
+  }
+  .warn {
+    border-left: 3px solid #d29922; background: rgba(210,153,34,.08);
+    padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 14px 0; font-size: 14px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Персонажи PSX — справочник анимаций</h1>
+<p class="muted">Пак <code>Models/Characters</code> · 113 персонажей (Rig) · префабы в <code>Prefabs/Characters/</code></p>
+
+<h2>Анимации</h2>
+<div class="note">
+  У всех 113 персонажей из этого пака есть <b>одна встроенная анимация</b> — <code>mixamo_com</code>.
+  Это T-pose (статичная поза на 1 кадр, 0.033 сек): <b>ходьбы/бега/idle в паке нет</b>.
+  Если нужны движения — анимации придётся брать извне (Mixamo/импорт).
+</div>
+
+<div class="anim">
+  <div class="name">mixamo_com</div>
+  <div class="desc">Стандартная Mixamo-поза (T-pose). Используется как «рест-поза» при скелетной анимации.</div>
+</div>
+
+<table>
+  <tr><th>Свойство</th><th>Значение</th></tr>
+  <tr><td>Название</td><td><code>mixamo_com</code></td></tr>
+  <tr><td>Длительность</td><td>0.033 с (1 кадр)</td></tr>
+  <tr><td>Loop</td><td>нет</td></tr>
+  <tr><td>Костей (треков)</td><td>23 (mixamorig_*)</td></tr>
+</table>
+
+<h2>Как использовать в коде</h2>
+
+<h3>1. Добавить персонажа в сцену</h3>
+<p>Перетащи префаб <code>Prefabs/Characters/Character_XX.tscn</code> в свою сцену. Или загрузи кодом:</p>
+<pre><code># загрузить префаб
+var char_scene: PackedScene = preload("res://Prefabs/Characters/Character_17_Police.tscn")
+var npc: Node3D = char_scene.instantiate()
+add_child(npc)
+npc.position = Vector3(2, 0, 3)</code></pre>
+
+<h3>2. Сыграть анимацию</h3>
+<p>У каждого персонажа есть узел <code>AnimationPlayer</code>:</p>
+<pre><code># проиграть анимацию (у всех одна — "mixamo_com")
+npc.get_node("AnimationPlayer").play("mixamo_com")</code></pre>
+
+<p class="muted">Список доступных анимаций можно получить динамически:</p>
+<pre><code>var ap: AnimationPlayer = npc.get_node("AnimationPlayer")
+for name in ap.get_animation_list():
+    print(name)</code></pre>
+
+<h3>3. Добавить анимацию движения (пример)</h3>
+<div class="note">
+  Так как пак содержит только T-pose, для анимаций движения нужно импортировать их
+  (например, с Mixamo) и назначить на этот же скелет <code>mixamorig_*</code>.
+</div>
+<pre><code># после импорта новой анимации (res://Animations/walk.anim):
+var npc: Node3D = preload("res://Prefabs/Characters/Character_17_Police.tscn").instantiate()
+add_child(npc)
+
+var walk: Animation = load("res://Animations/walk.tres")
+npc.get_node("AnimationPlayer").add_animation("walk", walk)
+npc.get_node("AnimationPlayer").play("walk")</code></pre>
+
+<h3>4. Смена текстуры (скина)</h3>
+<pre><code>var mesh: MeshInstance3D = npc.get_node("Skeleton3D/Character_17_Police")
+var mat: StandardMaterial3D = mesh.get_active_material(0)
+mat.albedo_texture = load("res://Models/Characters/Character_17_Police.png")</code></pre>
+
+<h3>5. Полезные методы AnimationPlayer</h3>
+<table>
+  <tr><th>Метод</th><th>Что делает</th></tr>
+  <tr><td><code>play(name)</code></td><td>Запустить анимацию</td></tr>
+  <tr><td><code>play_backwards(name)</code></td><td>Запустить в обратную сторону</td></tr>
+  <tr><td><code>stop()</code></td><td>Остановить</td></tr>
+  <tr><td><code>pause()</code></td><td>Поставить на паузу</td></tr>
+  <tr><td><code>is_playing()</code></td><td>Проверить, идёт ли анимация</td></tr>
+  <tr><td><code>get_animation_list()</code></td><td>Список всех анимаций</td></tr>
+  <tr><td><code>seek(0.5)</code></td><td>Перейти к кадру по времени</td></tr>
+  <tr><td><code>add_animation(name, anim)</code></td><td>Добавить анимацию в плеер</td></tr>
+</table>
+
+<h3>6. Готовая нода для NPC со скриптом</h3>
+<pre><code># npc.gd
+extends Node3D
+
+@onready var anim: AnimationPlayer = $AnimationPlayer
+
+func _ready() -&gt; void:
+    anim.play("mixamo_com")
+
+func set_texture(tex_path: String) -&gt; void:
+    var mesh := $Skeleton3D.get_child(0) as MeshInstance3D
+    if mesh:
+        mesh.get_active_material(0).albedo_texture = load(tex_path)</code></pre>
+
+<h2>Список персонажей (113)</h2>
+<div class="chars">
+<span>Character_01</span><span>Character_02</span><span>Character_03</span>
+<span>Character_04</span><span>Character_05</span><span>Character_06</span>
+<span>Character_07</span><span>Character_08</span><span>Character_09</span>
+<span>Character_10</span><span>Character_11</span><span>Character_12</span>
+<span>Character_13</span><span>Character_14</span><span>Character_15</span>
+<span>Character_16</span><span>Character_17_Female_Police</span><span>Character_17_Police</span>
+<span>Character_18_Female_Police</span><span>Character_18_Police</span><span>Character_19_Female_Police</span>
+<span>Character_19_Police</span><span>Character_20_Female_Police</span><span>Character_20_Police</span>
+<span>Character_21_Female_Firefighter</span><span>Character_21_Police</span><span>Character_22_Female_Firefighter</span>
+<span>Character_22_Police</span><span>Character_23_Female_Doctor</span><span>Character_23_Firefighter</span>
+<span>Character_24_Female_Doctor</span><span>Character_24_Firefighter</span><span>Character_25_Doctor</span>
+<span>Character_25_Female_Police</span><span>Character_26_Doctor</span><span>Character_26_Female_Police</span>
+<span>Character_27_Female_HM</span><span>Character_27_HM</span><span>Character_28_Female_HM</span>
+<span>Character_28_HM</span><span>Character_29</span><span>Character_29_Female</span>
+<span>Character_30</span><span>Character_30_Female</span><span>Character_31</span>
+<span>Character_31_Female</span><span>Character_32</span><span>Character_32_Female</span>
+<span>Character_33_Female</span><span>Character_34_Female</span><span>Character_35_Female</span>
+<span>Character_36_Female</span><span>Character_37_Female</span><span>Character_38_Female</span>
+<span>Character_39_Female</span><span>Character_40_Female</span><span>Character_41_Female</span>
+<span>Character_42_Female</span><span>Character_43_Female</span><span>Character_44_Female</span>
+<span>Character_45_Female</span><span>Character_46_Female</span><span>Character_Female_01</span>
+<span>Character_Female_02</span><span>Character_Female_03</span><span>Character_Female_04</span>
+<span>Character_Female_05</span><span>Character_Female_06</span><span>Character_Female_07</span>
+<span>Character_Female_08</span><span>Character_Female_09</span><span>Character_Female_10</span>
+<span>Character_Female_11</span><span>Character_Female_12</span><span>Character_Female_13</span>
+<span>Character_Female_14</span><span>Character_Female_15</span><span>Character_Female_16</span>
+<span>Character_Killer</span><span>Character_Killer_01</span><span>Character_Killer_02</span>
+<span>Character_Killer_03</span><span>Character_Killer_04</span><span>Character_Killer_05</span>
+<span>Character_Killer_06</span><span>Character_Killer_07</span><span>Character_Killer_08</span>
+<span>Character_Killer_09</span><span>Character_Killer_10</span><span>Character_Male_33</span>
+<span>Character_Male_34</span><span>Character_Male_35</span><span>Character_Male_36</span>
+<span>Character_Male_37</span><span>Character_Male_38</span><span>Character_Male_39</span>
+<span>Character_Male_40</span><span>Character_Male_41</span><span>Character_Male_42</span>
+<span>Character_Male_43</span><span>Character_Male_44</span><span>Character_Male_45</span>
+<span>Character_Monster</span><span>Character_Monster_01</span><span>Character_Monster_02</span>
+<span>Character_Monster_03</span><span>Character_Monster_04</span><span>Character_Monster_05</span>
+<span>Character_Monster_06</span><span>Character_Monster_07</span><span>Character_Monster_08</span>
+<span>Character_Sheriff_N</span><span>Character_Sheriff_N_01</span>
+</div>
+
+</div>
+</body>
+</html>
