@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Персонажи PSX — галерея</title>
+<style>
+  :root {
+    --bg: #0d1117; --panel: #161b22; --border: #30363d;
+    --text: #e6edf3; --muted: #8b949e; --accent: #58a6ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .wrap { max-width: 1200px; margin: 0 auto; }
+  h1 { font-size: 24px; margin: 0 0 6px; }
+  p { color: var(--muted); margin: 0 0 20px; }
+  input[type=text] {
+    width: 100%; max-width: 360px; padding: 8px 12px; margin-bottom: 20px;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    color: var(--text); font-size: 14px;
+  }
+  input[type=text]:focus { outline: none; border-color: var(--accent); }
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    overflow: hidden; transition: transform .12s, border-color .12s;
+  }
+  .card:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .card img { width: 100%; display: block; aspect-ratio: 4/5; object-fit: cover; background: #20242b; }
+  .card .name {
+    padding: 8px 10px; font-size: 12.5px; color: var(--text);
+    font-family: ui-monospace, Consolas, monospace; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis;
+  }
+  .count { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Персонажи PSX — галерея</h1>
+  <p>113 персонажей · префабы в <code>Prefabs/Characters/</code> · клик по картинке — увеличить</p>
+  <input type="text" id="search" placeholder="Поиск: police, female, killer, monster..." oninput="filterChars()">
+  <div class="count" id="count">Показано: 113</div>
+  <div class="grid" id="grid">
+    <div class="card" data-name="Character_01" onclick="window.open('previews/Character_01.png','_blank')"><img src="previews/Character_01.png" alt="Character_01"><div class="name">Character_01</div></div>
+    <div class="card" data-name="Character_02" onclick="window.open('previews/Character_02.png','_blank')"><img src="previews/Character_02.png" alt="Character_02"><div class="name">Character_02</div></div>
+    <div class="card" data-name="Character_03" onclick="window.open('previews/Character_03.png','_blank')"><img src="previews/Character_03.png" alt="Character_03"><div class="name">Character_03</div></div>
+    <div class="card" data-name="Character_04" onclick="window.open('previews/Character_04.png','_blank')"><img src="previews/Character_04.png" alt="Character_04"><div class="name">Character_04</div></div>
+    <div class="card" data-name="Character_05" onclick="window.open('previews/Character_05.png','_blank')"><img src="previews/Character_05.png" alt="Character_05"><div class="name">Character_05</div></div>
+    <div class="card" data-name="Character_06" onclick="window.open('previews/Character_06.png','_blank')"><img src="previews/Character_06.png" alt="Character_06"><div class="name">Character_06</div></div>
+    <div class="card" data-name="Character_07" onclick="window.open('previews/Character_07.png','_blank')"><img src="previews/Character_07.png" alt="Character_07"><div class="name">Character_07</div></div>
+    <div class="card" data-name="Character_08" onclick="window.open('previews/Character_08.png','_blank')"><img src="previews/Character_08.png" alt="Character_08"><div class="name">Character_08</div></div>
+    <div class="card" data-name="Character_09" onclick="window.open('previews/Character_09.png','_blank')"><img src="previews/Character_09.png" alt="Character_09"><div class="name">Character_09</div></div>
+    <div class="card" data-name="Character_10" onclick="window.open('previews/Character_10.png','_blank')"><img src="previews/Character_10.png" alt="Character_10"><div class="name">Character_10</div></div>
+    <div class="card" data-name="Character_11" onclick="window.open('previews/Character_11.png','_blank')"><img src="previews/Character_11.png" alt="Character_11"><div class="name">Character_11</div></div>
+    <div class="card" data-name="Character_12" onclick="window.open('previews/Character_12.png','_blank')"><img src="previews/Character_12.png" alt="Character_12"><div class="name">Character_12</div></div>
+    <div class="card" data-name="Character_13" onclick="window.open('previews/Character_13.png','_blank')"><img src="previews/Character_13.png" alt="Character_13"><div class="name">Character_13</div></div>
+    <div class="card" data-name="Character_14" onclick="window.open('previews/Character_14.png','_blank')"><img src="previews/Character_14.png" alt="Character_14"><div class="name">Character_14</div></div>
+    <div class="card" data-name="Character_15" onclick="window.open('previews/Character_15.png','_blank')"><img src="previews/Character_15.png" alt="Character_15"><div class="name">Character_15</div></div>
+    <div class="card" data-name="Character_16" onclick="window.open('previews/Character_16.png','_blank')"><img src="previews/Character_16.png" alt="Character_16"><div class="name">Character_16</div></div>
+    <div class="card" data-name="Character_17_Female_Police" onclick="window.open('previews/Character_17_Female_Police.png','_blank')"><img src="previews/Character_17_Female_Police.png" alt="Character_17_Female_Police"><div class="name">Character_17_Female_Police</div></div>
+    <div class="card" data-name="Character_17_Police" onclick="window.open('previews/Character_17_Police.png','_blank')"><img src="previews/Character_17_Police.png" alt="Character_17_Police"><div class="name">Character_17_Police</div></div>
+    <div class="card" data-name="Character_18_Female_Police" onclick="window.open('previews/Character_18_Female_Police.png','_blank')"><img src="previews/Character_18_Female_Police.png" alt="Character_18_Female_Police"><div class="name">Character_18_Female_Police</div></div>
+    <div class="card" data-name="Character_18_Police" onclick="window.open('previews/Character_18_Police.png','_blank')"><img src="previews/Character_18_Police.png" alt="Character_18_Police"><div class="name">Character_18_Police</div></div>
+    <div class="card" data-name="Character_19_Female_Police" onclick="window.open('previews/Character_19_Female_Police.png','_blank')"><img src="previews/Character_19_Female_Police.png" alt="Character_19_Female_Police"><div class="name">Character_19_Female_Police</div></div>
+    <div class="card" data-name="Character_19_Police" onclick="window.open('previews/Character_19_Police.png','_blank')"><img src="previews/Character_19_Police.png" alt="Character_19_Police"><div class="name">Character_19_Police</div></div>
+    <div class="card" data-name="Character_20_Female_Police" onclick="window.open('previews/Character_20_Female_Police.png','_blank')"><img src="previews/Character_20_Female_Police.png" alt="Character_20_Female_Police"><div class="name">Character_20_Female_Police</div></div>
+    <div class="card" data-name="Character_20_Police" onclick="window.open('previews/Character_20_Police.png','_blank')"><img src="previews/Character_20_Police.png" alt="Character_20_Police"><div class="name">Character_20_Police</div></div>
+    <div class="card" data-name="Character_21_Female_Firefighter" onclick="window.open('previews/Character_21_Female_Firefighter.png','_blank')"><img src="previews/Character_21_Female_Firefighter.png" alt="Character_21_Female_Firefighter"><div class="name">Character_21_Female_Firefighter</div></div>
+    <div class="card" data-name="Character_21_Police" onclick="window.open('previews/Character_21_Police.png','_blank')"><img src="previews/Character_21_Police.png" alt="Character_21_Police"><div class="name">Character_21_Police</div></div>
+    <div class="card" data-name="Character_22_Female_Firefighter" onclick="window.open('previews/Character_22_Female_Firefighter.png','_blank')"><img src="previews/Character_22_Female_Firefighter.png" alt="Character_22_Female_Firefighter"><div class="name">Character_22_Female_Firefighter</div></div>
+    <div class="card" data-name="Character_22_Police" onclick="window.open('previews/Character_22_Police.png','_blank')"><img src="previews/Character_22_Police.png" alt="Character_22_Police"><div class="name">Character_22_Police</div></div>
+    <div class="card" data-name="Character_23_Female_Doctor" onclick="window.open('previews/Character_23_Female_Doctor.png','_blank')"><img src="previews/Character_23_Female_Doctor.png" alt="Character_23_Female_Doctor"><div class="name">Character_23_Female_Doctor</div></div>
+    <div class="card" data-name="Character_23_Firefighter" onclick="window.open('previews/Character_23_Firefighter.png','_blank')"><img src="previews/Character_23_Firefighter.png" alt="Character_23_Firefighter"><div class="name">Character_23_Firefighter</div></div>
+    <div class="card" data-name="Character_24_Female_Doctor" onclick="window.open('previews/Character_24_Female_Doctor.png','_blank')"><img src="previews/Character_24_Female_Doctor.png" alt="Character_24_Female_Doctor"><div class="name">Character_24_Female_Doctor</div></div>
+    <div class="card" data-name="Character_24_Firefighter" onclick="window.open('previews/Character_24_Firefighter.png','_blank')"><img src="previews/Character_24_Firefighter.png" alt="Character_24_Firefighter"><div class="name">Character_24_Firefighter</div></div>
+    <div class="card" data-name="Character_25_Doctor" onclick="window.open('previews/Character_25_Doctor.png','_blank')"><img src="previews/Character_25_Doctor.png" alt="Character_25_Doctor"><div class="name">Character_25_Doctor</div></div>
+    <div class="card" data-name="Character_25_Female_Police" onclick="window.open('previews/Character_25_Female_Police.png','_blank')"><img src="previews/Character_25_Female_Police.png" alt="Character_25_Female_Police"><div class="name">Character_25_Female_Police</div></div>
+    <div class="card" data-name="Character_26_Doctor" onclick="window.open('previews/Character_26_Doctor.png','_blank')"><img src="previews/Character_26_Doctor.png" alt="Character_26_Doctor"><div class="name">Character_26_Doctor</div></div>
+    <div class="card" data-name="Character_26_Female_Police" onclick="window.open('previews/Character_26_Female_Police.png','_blank')"><img src="previews/Character_26_Female_Police.png" alt="Character_26_Female_Police"><div class="name">Character_26_Female_Police</div></div>
+    <div class="card" data-name="Character_27_Female_HM" onclick="window.open('previews/Character_27_Female_HM.png','_blank')"><img src="previews/Character_27_Female_HM.png" alt="Character_27_Female_HM"><div class="name">Character_27_Female_HM</div></div>
+    <div class="card" data-name="Character_27_HM" onclick="window.open('previews/Character_27_HM.png','_blank')"><img src="previews/Character_27_HM.png" alt="Character_27_HM"><div class="name">Character_27_HM</div></div>
+    <div class="card" data-name="Character_28_Female_HM" onclick="window.open('previews/Character_28_Female_HM.png','_blank')"><img src="previews/Character_28_Female_HM.png" alt="Character_28_Female_HM"><div class="name">Character_28_Female_HM</div></div>
+    <div class="card" data-name="Character_28_HM" onclick="window.open('previews/Character_28_HM.png','_blank')"><img src="previews/Character_28_HM.png" alt="Character_28_HM"><div class="name">Character_28_HM</div></div>
+    <div class="card" data-name="Character_29" onclick="window.open('previews/Character_29.png','_blank')"><img src="previews/Character_29.png" alt="Character_29"><div class="name">Character_29</div></div>
+    <div class="card" data-name="Character_29_Female" onclick="window.open('previews/Character_29_Female.png','_blank')"><img src="previews/Character_29_Female.png" alt="Character_29_Female"><div class="name">Character_29_Female</div></div>
+    <div class="card" data-name="Character_30" onclick="window.open('previews/Character_30.png','_blank')"><img src="previews/Character_30.png" alt="Character_30"><div class="name">Character_30</div></div>
+    <div class="card" data-name="Character_30_Female" onclick="window.open('previews/Character_30_Female.png','_blank')"><img src="previews/Character_30_Female.png" alt="Character_30_Female"><div class="name">Character_30_Female</div></div>
+    <div class="card" data-name="Character_31" onclick="window.open('previews/Character_31.png','_blank')"><img src="previews/Character_31.png" alt="Character_31"><div class="name">Character_31</div></div>
+    <div class="card" data-name="Character_31_Female" onclick="window.open('previews/Character_31_Female.png','_blank')"><img src="previews/Character_31_Female.png" alt="Character_31_Female"><div class="name">Character_31_Female</div></div>
+    <div class="card" data-name="Character_32" onclick="window.open('previews/Character_32.png','_blank')"><img src="previews/Character_32.png" alt="Character_32"><div class="name">Character_32</div></div>
+    <div class="card" data-name="Character_32_Female" onclick="window.open('previews/Character_32_Female.png','_blank')"><img src="previews/Character_32_Female.png" alt="Character_32_Female"><div class="name">Character_32_Female</div></div>
+    <div class="card" data-name="Character_33_Female" onclick="window.open('previews/Character_33_Female.png','_blank')"><img src="previews/Character_33_Female.png" alt="Character_33_Female"><div class="name">Character_33_Female</div></div>
+    <div class="card" data-name="Character_34_Female" onclick="window.open('previews/Character_34_Female.png','_blank')"><img src="previews/Character_34_Female.png" alt="Character_34_Female"><div class="name">Character_34_Female</div></div>
+    <div class="card" data-name="Character_35_Female" onclick="window.open('previews/Character_35_Female.png','_blank')"><img src="previews/Character_35_Female.png" alt="Character_35_Female"><div class="name">Character_35_Female</div></div>
+    <div class="card" data-name="Character_36_Female" onclick="window.open('previews/Character_36_Female.png','_blank')"><img src="previews/Character_36_Female.png" alt="Character_36_Female"><div class="name">Character_36_Female</div></div>
+    <div class="card" data-name="Character_37_Female" onclick="window.open('previews/Character_37_Female.png','_blank')"><img src="previews/Character_37_Female.png" alt="Character_37_Female"><div class="name">Character_37_Female</div></div>
+    <div class="card" data-name="Character_38_Female" onclick="window.open('previews/Character_38_Female.png','_blank')"><img src="previews/Character_38_Female.png" alt="Character_38_Female"><div class="name">Character_38_Female</div></div>
+    <div class="card" data-name="Character_39_Female" onclick="window.open('previews/Character_39_Female.png','_blank')"><img src="previews/Character_39_Female.png" alt="Character_39_Female"><div class="name">Character_39_Female</div></div>
+    <div class="card" data-name="Character_40_Female" onclick="window.open('previews/Character_40_Female.png','_blank')"><img src="previews/Character_40_Female.png" alt="Character_40_Female"><div class="name">Character_40_Female</div></div>
+    <div class="card" data-name="Character_41_Female" onclick="window.open('previews/Character_41_Female.png','_blank')"><img src="previews/Character_41_Female.png" alt="Character_41_Female"><div class="name">Character_41_Female</div></div>
+    <div class="card" data-name="Character_42_Female" onclick="window.open('previews/Character_42_Female.png','_blank')"><img src="previews/Character_42_Female.png" alt="Character_42_Female"><div class="name">Character_42_Female</div></div>
+    <div class="card" data-name="Character_43_Female" onclick="window.open('previews/Character_43_Female.png','_blank')"><img src="previews/Character_43_Female.png" alt="Character_43_Female"><div class="name">Character_43_Female</div></div>
+    <div class="card" data-name="Character_44_Female" onclick="window.open('previews/Character_44_Female.png','_blank')"><img src="previews/Character_44_Female.png" alt="Character_44_Female"><div class="name">Character_44_Female</div></div>
+    <div class="card" data-name="Character_45_Female" onclick="window.open('previews/Character_45_Female.png','_blank')"><img src="previews/Character_45_Female.png" alt="Character_45_Female"><div class="name">Character_45_Female</div></div>
+    <div class="card" data-name="Character_46_Female" onclick="window.open('previews/Character_46_Female.png','_blank')"><img src="previews/Character_46_Female.png" alt="Character_46_Female"><div class="name">Character_46_Female</div></div>
+    <div class="card" data-name="Character_Female_01" onclick="window.open('previews/Character_Female_01.png','_blank')"><img src="previews/Character_Female_01.png" alt="Character_Female_01"><div class="name">Character_Female_01</div></div>
+    <div class="card" data-name="Character_Female_02" onclick="window.open('previews/Character_Female_02.png','_blank')"><img src="previews/Character_Female_02.png" alt="Character_Female_02"><div class="name">Character_Female_02</div></div>
+    <div class="card" data-name="Character_Female_03" onclick="window.open('previews/Character_Female_03.png','_blank')"><img src="previews/Character_Female_03.png" alt="Character_Female_03"><div class="name">Character_Female_03</div></div>
+    <div class="card" data-name="Character_Female_04" onclick="window.open('previews/Character_Female_04.png','_blank')"><img src="previews/Character_Female_04.png" alt="Character_Female_04"><div class="name">Character_Female_04</div></div>
+    <div class="card" data-name="Character_Female_05" onclick="window.open('previews/Character_Female_05.png','_blank')"><img src="previews/Character_Female_05.png" alt="Character_Female_05"><div class="name">Character_Female_05</div></div>
+    <div class="card" data-name="Character_Female_06" onclick="window.open('previews/Character_Female_06.png','_blank')"><img src="previews/Character_Female_06.png" alt="Character_Female_06"><div class="name">Character_Female_06</div></div>
+    <div class="card" data-name="Character_Female_07" onclick="window.open('previews/Character_Female_07.png','_blank')"><img src="previews/Character_Female_07.png" alt="Character_Female_07"><div class="name">Character_Female_07</div></div>
+    <div class="card" data-name="Character_Female_08" onclick="window.open('previews/Character_Female_08.png','_blank')"><img src="previews/Character_Female_08.png" alt="Character_Female_08"><div class="name">Character_Female_08</div></div>
+    <div class="card" data-name="Character_Female_09" onclick="window.open('previews/Character_Female_09.png','_blank')"><img src="previews/Character_Female_09.png" alt="Character_Female_09"><div class="name">Character_Female_09</div></div>
+    <div class="card" data-name="Character_Female_10" onclick="window.open('previews/Character_Female_10.png','_blank')"><img src="previews/Character_Female_10.png" alt="Character_Female_10"><div class="name">Character_Female_10</div></div>
+    <div class="card" data-name="Character_Female_11" onclick="window.open('previews/Character_Female_11.png','_blank')"><img src="previews/Character_Female_11.png" alt="Character_Female_11"><div class="name">Character_Female_11</div></div>
+    <div class="card" data-name="Character_Female_12" onclick="window.open('previews/Character_Female_12.png','_blank')"><img src="previews/Character_Female_12.png" alt="Character_Female_12"><div class="name">Character_Female_12</div></div>
+    <div class="card" data-name="Character_Female_13" onclick="window.open('previews/Character_Female_13.png','_blank')"><img src="previews/Character_Female_13.png" alt="Character_Female_13"><div class="name">Character_Female_13</div></div>
+    <div class="card" data-name="Character_Female_14" onclick="window.open('previews/Character_Female_14.png','_blank')"><img src="previews/Character_Female_14.png" alt="Character_Female_14"><div class="name">Character_Female_14</div></div>
+    <div class="card" data-name="Character_Female_15" onclick="window.open('previews/Character_Female_15.png','_blank')"><img src="previews/Character_Female_15.png" alt="Character_Female_15"><div class="name">Character_Female_15</div></div>
+    <div class="card" data-name="Character_Female_16" onclick="window.open('previews/Character_Female_16.png','_blank')"><img src="previews/Character_Female_16.png" alt="Character_Female_16"><div class="name">Character_Female_16</div></div>
+    <div class="card" data-name="Character_Killer" onclick="window.open('previews/Character_Killer.png','_blank')"><img src="previews/Character_Killer.png" alt="Character_Killer"><div class="name">Character_Killer</div></div>
+    <div class="card" data-name="Character_Killer_01" onclick="window.open('previews/Character_Killer_01.png','_blank')"><img src="previews/Character_Killer_01.png" alt="Character_Killer_01"><div class="name">Character_Killer_01</div></div>
+    <div class="card" data-name="Character_Killer_02" onclick="window.open('previews/Character_Killer_02.png','_blank')"><img src="previews/Character_Killer_02.png" alt="Character_Killer_02"><div class="name">Character_Killer_02</div></div>
+    <div class="card" data-name="Character_Killer_03" onclick="window.open('previews/Character_Killer_03.png','_blank')"><img src="previews/Character_Killer_03.png" alt="Character_Killer_03"><div class="name">Character_Killer_03</div></div>
+    <div class="card" data-name="Character_Killer_04" onclick="window.open('previews/Character_Killer_04.png','_blank')"><img src="previews/Character_Killer_04.png" alt="Character_Killer_04"><div class="name">Character_Killer_04</div></div>
+    <div class="card" data-name="Character_Killer_05" onclick="window.open('previews/Character_Killer_05.png','_blank')"><img src="previews/Character_Killer_05.png" alt="Character_Killer_05"><div class="name">Character_Killer_05</div></div>
+    <div class="card" data-name="Character_Killer_06" onclick="window.open('previews/Character_Killer_06.png','_blank')"><img src="previews/Character_Killer_06.png" alt="Character_Killer_06"><div class="name">Character_Killer_06</div></div>
+    <div class="card" data-name="Character_Killer_07" onclick="window.open('previews/Character_Killer_07.png','_blank')"><img src="previews/Character_Killer_07.png" alt="Character_Killer_07"><div class="name">Character_Killer_07</div></div>
+    <div class="card" data-name="Character_Killer_08" onclick="window.open('previews/Character_Killer_08.png','_blank')"><img src="previews/Character_Killer_08.png" alt="Character_Killer_08"><div class="name">Character_Killer_08</div></div>
+    <div class="card" data-name="Character_Killer_09" onclick="window.open('previews/Character_Killer_09.png','_blank')"><img src="previews/Character_Killer_09.png" alt="Character_Killer_09"><div class="name">Character_Killer_09</div></div>
+    <div class="card" data-name="Character_Killer_10" onclick="window.open('previews/Character_Killer_10.png','_blank')"><img src="previews/Character_Killer_10.png" alt="Character_Killer_10"><div class="name">Character_Killer_10</div></div>
+    <div class="card" data-name="Character_Male_33" onclick="window.open('previews/Character_Male_33.png','_blank')"><img src="previews/Character_Male_33.png" alt="Character_Male_33"><div class="name">Character_Male_33</div></div>
+    <div class="card" data-name="Character_Male_34" onclick="window.open('previews/Character_Male_34.png','_blank')"><img src="previews/Character_Male_34.png" alt="Character_Male_34"><div class="name">Character_Male_34</div></div>
+    <div class="card" data-name="Character_Male_35" onclick="window.open('previews/Character_Male_35.png','_blank')"><img src="previews/Character_Male_35.png" alt="Character_Male_35"><div class="name">Character_Male_35</div></div>
+    <div class="card" data-name="Character_Male_36" onclick="window.open('previews/Character_Male_36.png','_blank')"><img src="previews/Character_Male_36.png" alt="Character_Male_36"><div class="name">Character_Male_36</div></div>
+    <div class="card" data-name="Character_Male_37" onclick="window.open('previews/Character_Male_37.png','_blank')"><img src="previews/Character_Male_37.png" alt="Character_Male_37"><div class="name">Character_Male_37</div></div>
+    <div class="card" data-name="Character_Male_38" onclick="window.open('previews/Character_Male_38.png','_blank')"><img src="previews/Character_Male_38.png" alt="Character_Male_38"><div class="name">Character_Male_38</div></div>
+    <div class="card" data-name="Character_Male_39" onclick="window.open('previews/Character_Male_39.png','_blank')"><img src="previews/Character_Male_39.png" alt="Character_Male_39"><div class="name">Character_Male_39</div></div>
+    <div class="card" data-name="Character_Male_40" onclick="window.open('previews/Character_Male_40.png','_blank')"><img src="previews/Character_Male_40.png" alt="Character_Male_40"><div class="name">Character_Male_40</div></div>
+    <div class="card" data-name="Character_Male_41" onclick="window.open('previews/Character_Male_41.png','_blank')"><img src="previews/Character_Male_41.png" alt="Character_Male_41"><div class="name">Character_Male_41</div></div>
+    <div class="card" data-name="Character_Male_42" onclick="window.open('previews/Character_Male_42.png','_blank')"><img src="previews/Character_Male_42.png" alt="Character_Male_42"><div class="name">Character_Male_42</div></div>
+    <div class="card" data-name="Character_Male_43" onclick="window.open('previews/Character_Male_43.png','_blank')"><img src="previews/Character_Male_43.png" alt="Character_Male_43"><div class="name">Character_Male_43</div></div>
+    <div class="card" data-name="Character_Male_44" onclick="window.open('previews/Character_Male_44.png','_blank')"><img src="previews/Character_Male_44.png" alt="Character_Male_44"><div class="name">Character_Male_44</div></div>
+    <div class="card" data-name="Character_Male_45" onclick="window.open('previews/Character_Male_45.png','_blank')"><img src="previews/Character_Male_45.png" alt="Character_Male_45"><div class="name">Character_Male_45</div></div>
+    <div class="card" data-name="Character_Monster" onclick="window.open('previews/Character_Monster.png','_blank')"><img src="previews/Character_Monster.png" alt="Character_Monster"><div class="name">Character_Monster</div></div>
+    <div class="card" data-name="Character_Monster_01" onclick="window.open('previews/Character_Monster_01.png','_blank')"><img src="previews/Character_Monster_01.png" alt="Character_Monster_01"><div class="name">Character_Monster_01</div></div>
+    <div class="card" data-name="Character_Monster_02" onclick="window.open('previews/Character_Monster_02.png','_blank')"><img src="previews/Character_Monster_02.png" alt="Character_Monster_02"><div class="name">Character_Monster_02</div></div>
+    <div class="card" data-name="Character_Monster_03" onclick="window.open('previews/Character_Monster_03.png','_blank')"><img src="previews/Character_Monster_03.png" alt="Character_Monster_03"><div class="name">Character_Monster_03</div></div>
+    <div class="card" data-name="Character_Monster_04" onclick="window.open('previews/Character_Monster_04.png','_blank')"><img src="previews/Character_Monster_04.png" alt="Character_Monster_04"><div class="name">Character_Monster_04</div></div>
+    <div class="card" data-name="Character_Monster_05" onclick="window.open('previews/Character_Monster_05.png','_blank')"><img src="previews/Character_Monster_05.png" alt="Character_Monster_05"><div class="name">Character_Monster_05</div></div>
+    <div class="card" data-name="Character_Monster_06" onclick="window.open('previews/Character_Monster_06.png','_blank')"><img src="previews/Character_Monster_06.png" alt="Character_Monster_06"><div class="name">Character_Monster_06</div></div>
+    <div class="card" data-name="Character_Monster_07" onclick="window.open('previews/Character_Monster_07.png','_blank')"><img src="previews/Character_Monster_07.png" alt="Character_Monster_07"><div class="name">Character_Monster_07</div></div>
+    <div class="card" data-name="Character_Monster_08" onclick="window.open('previews/Character_Monster_08.png','_blank')"><img src="previews/Character_Monster_08.png" alt="Character_Monster_08"><div class="name">Character_Monster_08</div></div>
+    <div class="card" data-name="Character_Sheriff_N" onclick="window.open('previews/Character_Sheriff_N.png','_blank')"><img src="previews/Character_Sheriff_N.png" alt="Character_Sheriff_N"><div class="name">Character_Sheriff_N</div></div>
+    <div class="card" data-name="Character_Sheriff_N_01" onclick="window.open('previews/Character_Sheriff_N_01.png','_blank')"><img src="previews/Character_Sheriff_N_01.png" alt="Character_Sheriff_N_01"><div class="name">Character_Sheriff_N_01</div></div>
+  </div>
+</div>
+<script>
+function filterChars() {
+  const q = document.getElementById('search').value.toLowerCase();
+  const cards = document.querySelectorAll('.card');
+  let shown = 0;
+  cards.forEach(c => {
+    const ok = c.dataset.name.toLowerCase().includes(q);
+    c.style.display = ok ? '' : 'none';
+    if (ok) shown++;
+  });
+  document.getElementById('count').textContent = 'Показано: ' + shown;
+}
+</script>
+</body>
+</html>
