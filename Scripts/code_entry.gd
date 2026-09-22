@@ -13,7 +13,7 @@ const CODES := ["9812", "1234", "0000", "1111", "2222", "3333", "4444", "5555", 
 	$Panel/Row/D3,
 ]
 @onready var result_label: Label = $Panel/Result
-@onready var close_button: TextureButton = $Panel/Close
+@onready var close_button: Button = $Panel/Close
 
 var _open := false
 
