@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" path="res://Prefabs/Characters/Character_22_Police.tscn" id="6_5ukr8"]
 [ext_resource type="PackedScene" path="res://Prefabs/Characters/Character_24_Female_Doctor.tscn" id="7_o06y3"]
 [ext_resource type="PackedScene" path="res://Prefabs/Characters/Character_13.tscn" id="8_k7acu"]
+[ext_resource type="Script" uid="uid://ccb1guondr3wb" path="res://Scripts/path_walker.gd" id="9_walker"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_night"]
 sky_top_color = Color(0.008, 0.014, 0.045, 1)
@@ -56,6 +57,14 @@ size = Vector2(0.19, 0.035)
 
 [sub_resource type="QuadMesh" id="QuadMesh_5v1tr"]
 size = Vector2(0.195, 0.055)
+
+[sub_resource type="Curve3D" id="Curve3D_k7acu"]
+closed = true
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4.885, 0, 0, 0, 0, 0, 0, 4.88, 0, 4.87, 0, 0, 0, 0, 0, 0, 4.9, 0, 0),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
 
 [node name="World" type="Node3D" unique_id=1859424905]
 
@@ -408,8 +417,11 @@ font_size = 48
 outline_size = 8
 
 [node name="Character_13" parent="Quadron 11" unique_id=812896078 instance=ExtResource("8_k7acu")]
-transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -2.781928, 0.3387933, 1.4849286)
-anim_name = "walk"
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -2.781928, 0.25993007, 1.4849286)
+anim_name = "walking"
+
+[node name="PathWalker" type="Node" parent="Quadron 11/Character_13" unique_id=990011001]
+script = ExtResource("9_walker")
 
 [node name="Name" type="Node3D" parent="Quadron 11/Character_13" unique_id=316206305]
 transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 2.1, 0)
@@ -437,6 +449,10 @@ show_distance = 1.0
 [node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="Quadron 11/Character_13/Name" unique_id=1780582309]
 transform = Transform3D(1.0000002, 0, 0, 0, 0.9999999, 0, 0, 0, 1.0000002, 4.7683716e-07, 1.1907144, -0.010002136)
 aabb = AABB(-0.38574788, -0.3838327, -0.2595128, 0.77149576, 0.7676654, 0.5190256)
+
+[node name="Path3D" type="Path3D" parent="Quadron 11" unique_id=1940201109]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.491747, 0.44642267, -2.4727678)
+curve = SubResource("Curve3D_k7acu")
 
 [node name="Quadron 12" type="Node3D" parent="." unique_id=675397242]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0999994, 0, -12)
