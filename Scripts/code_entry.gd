@@ -1,21 +1,15 @@
 extends Control
 
-# Экран ввода кода: 4 цифры. Открытие/закрытие по кнопке G (KEY_G).
+# Экран ввода кода: одна строка (4 цифры). Открытие/закрытие по G (KEY_G).
 # Успешные коды: CODES. Результат: зелёный "Code received" или красный "Code is not received".
 
 const CODES := ["9812", "1234", "0000", "1111", "2222", "3333", "4444", "5555", "6666", "7777", "8888", "9999"]
 
 func _init() -> void:
-	# работать даже когда игра на паузе
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 @onready var panel: Panel = $Panel
-@onready var digits: Array[LineEdit] = [
-	$Panel/Row/D0,
-	$Panel/Row/D1,
-	$Panel/Row/D2,
-	$Panel/Row/D3,
-]
+@onready var input: LineEdit = $Panel/Input
 @onready var result_label: Label = $Panel/Result
 @onready var close_button: Button = $Panel/Close
 
@@ -25,10 +19,8 @@ func _ready() -> void:
 	hide()
 	panel.visible = false
 	close_button.pressed.connect(_close)
-	for i in digits.size():
-		digits[i].text_changed.connect(_on_digit_changed.bind(i))
-	for d in digits:
-		d.text_submitted.connect(_on_submitted.bind(d))
+	input.text_changed.connect(_on_text_changed)
+	input.text_submitted.connect(_on_submitted)
 	result_label.visible = false
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -44,10 +36,9 @@ func _open_ui() -> void:
 	show()
 	panel.visible = true
 	result_label.visible = false
-	for d in digits:
-		d.text = ""
-		d.editable = true
-	digits[0].grab_focus()
+	input.text = ""
+	input.editable = true
+	input.grab_focus()
 	get_tree().paused = true
 
 func _close() -> void:
@@ -56,37 +47,27 @@ func _close() -> void:
 	panel.visible = false
 	get_tree().paused = false
 
-func _on_digit_changed(new_text: String, idx: int) -> void:
+func _on_text_changed(new_text: String) -> void:
 	var filtered := ""
 	for ch in new_text:
 		if ch.is_valid_int():
 			filtered += ch
-	digits[idx].text = filtered
-	if filtered.length() > 1:
-		digits[idx].text = filtered.right(1)
-	if filtered.length() == 1 and idx < digits.size() - 1:
-		digits[idx + 1].grab_focus()
-		digits[idx + 1].select_all()
-
-func _on_submitted(_text: String, field: LineEdit) -> void:
-	var idx := digits.find(field)
-	if idx < digits.size() - 1:
-		digits[idx + 1].grab_focus()
-		digits[idx + 1].select_all()
-	else:
+	input.text = filtered.left(4)
+	if filtered.length() == 4:
 		_check_code()
 
+func _on_submitted(_text: String) -> void:
+	_check_code()
+
 func _check_code() -> void:
-	var code := ""
-	for d in digits:
-		code += d.text
+	var code := input.text
 	if code.length() != 4:
 		return
 	var ok := code in CODES
 	if ok:
 		result_label.text = "Code received\nNext step available"
-		result_label.modulate = Color(0.2, 1.0, 0.3, 1)
+		result_label.modulate = Color(0.15, 0.6, 0.2, 1)
 	else:
 		result_label.text = "Code is not received"
-		result_label.modulate = Color(1.0, 0.3, 0.3, 1)
+		result_label.modulate = Color(0.8, 0.15, 0.15, 1)
 	result_label.visible = true
