@@ -39,12 +39,14 @@ func _open_ui() -> void:
 	input.text = ""
 	input.editable = true
 	input.grab_focus()
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	get_tree().paused = true
 
 func _close() -> void:
 	_open = false
 	hide()
 	panel.visible = false
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	get_tree().paused = false
 
 func _on_text_changed(new_text: String) -> void:
@@ -52,9 +54,10 @@ func _on_text_changed(new_text: String) -> void:
 	for ch in new_text:
 		if ch.is_valid_int():
 			filtered += ch
-	input.text = filtered.left(4)
-	if filtered.length() == 4:
-		_check_code()
+	filtered = filtered.left(4)
+	if filtered != input.text:
+		input.text = filtered
+		input.caret_column = filtered.length()
 
 func _on_submitted(_text: String) -> void:
 	_check_code()
