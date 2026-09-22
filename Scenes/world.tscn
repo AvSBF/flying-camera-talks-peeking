@@ -420,8 +420,10 @@ outline_size = 8
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -2.781928, 0.25993007, 1.4849286)
 anim_name = "walking"
 
-[node name="PathWalker" type="Node" parent="Quadron 11/Character_13" unique_id=990011001]
+[node name="PathWalker" type="Node" parent="Quadron 11/Character_13" unique_id=990011001 node_paths=PackedStringArray("path")]
 script = ExtResource("9_walker")
+path = NodePath("../../Path3D")
+speed = 0.365
 
 [node name="Name" type="Node3D" parent="Quadron 11/Character_13" unique_id=316206305]
 transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 2.1, 0)
