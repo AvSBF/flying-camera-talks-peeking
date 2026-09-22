@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://Prefabs/Characters/Character_24_Female_Doctor.tscn" id="7_o06y3"]
 [ext_resource type="PackedScene" path="res://Prefabs/Characters/Character_13.tscn" id="8_k7acu"]
 [ext_resource type="Script" uid="uid://ccb1guondr3wb" path="res://Scripts/path_walker.gd" id="9_walker"]
+[ext_resource type="PackedScene" path="res://Scenes/code_entry.tscn" id="10_code"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_night"]
 sky_top_color = Color(0.008, 0.014, 0.045, 1)
@@ -54,6 +55,8 @@ size = Vector2(0.185, 0.105)
 
 [sub_resource type="QuadMesh" id="QuadMesh_k7acu"]
 size = Vector2(0.19, 0.035)
+
+[sub_resource type="Curve3D" id="Curve3D_5v1tr"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_5v1tr"]
 size = Vector2(0.195, 0.055)
@@ -320,6 +323,10 @@ text = "Quadron 3"
 font_size = 48
 outline_size = 8
 
+[node name="Path3D" type="Path3D" parent="Quadron 3" unique_id=2086227165]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32790127, 2.8006253)
+curve = SubResource("Curve3D_5v1tr")
+
 [node name="Quadron 4" type="Node3D" parent="." unique_id=1903751537]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.900001, 0, -12)
 
@@ -422,7 +429,7 @@ anim_name = "walking"
 
 [node name="PathWalker" type="Node" parent="Quadron 11/Character_13" unique_id=990011001 node_paths=PackedStringArray("path")]
 script = ExtResource("9_walker")
-path = NodePath("../../Path3D")
+path = NodePath("../../Around the park")
 speed = 0.365
 
 [node name="Name" type="Node3D" parent="Quadron 11/Character_13" unique_id=316206305]
@@ -452,7 +459,7 @@ show_distance = 1.0
 transform = Transform3D(1.0000002, 0, 0, 0, 0.9999999, 0, 0, 0, 1.0000002, 4.7683716e-07, 1.1907144, -0.010002136)
 aabb = AABB(-0.38574788, -0.3838327, -0.2595128, 0.77149576, 0.7676654, 0.5190256)
 
-[node name="Path3D" type="Path3D" parent="Quadron 11" unique_id=1940201109]
+[node name="Around the park" type="Path3D" parent="Quadron 11" unique_id=1940201109]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.491747, 0.44642267, -2.4727678)
 curve = SubResource("Curve3D_k7acu")
 
@@ -515,3 +522,5 @@ modulate = Color(1, 1, 0, 1)
 text = "Quadron 16"
 font_size = 48
 outline_size = 8
+
+[node name="CodeEntry" parent="." instance=ExtResource("10_code")]
