@@ -64,6 +64,24 @@ size = Vector3(3, 1, 3)
 [sub_resource type="BoxShape3D" id="cs_small"]
 size = Vector3(1.5, 1, 1.5)
 
+[sub_resource type="StandardMaterial3D" id="Roof_mat"]
+albedo_color = Color(0.22, 0.2, 0.18, 1)
+
+[sub_resource type="StandardMaterial3D" id="Rooftop_mat"]
+albedo_color = Color(0.45, 0.45, 0.47, 1)
+
+[sub_resource type="BoxMesh" id="Roof_mesh"]
+size = Vector3(12.8, 0.5, 12.8)
+
+[sub_resource type="BoxMesh" id="Vent_mesh"]
+size = Vector3(1.4, 0.5, 1.4)
+
+[sub_resource type="BoxMesh" id="Ac_mesh"]
+size = Vector3(2, 0.7, 1.6)
+
+[sub_resource type="BoxShape3D" id="cs_roof"]
+size = Vector3(12.8, 0.5, 12.8)
+
 [node name="Restaurant" type="Node3D" unique_id=744723741]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
 
@@ -272,6 +290,28 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.6, 0.91, 2.5)
 [node name="Menu" parent="Decor" unique_id=398886780 instance=ExtResource("35_menu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 0, 5.5)
 
+[node name="Roof" type="Node3D" parent="."]
+
+[node name="Roof_slab" type="MeshInstance3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.25, 0)
+material_override = SubResource("Roof_mat")
+mesh = SubResource("Roof_mesh")
+
+[node name="Vent_1" type="MeshInstance3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 4.75, 3.6)
+material_override = SubResource("Rooftop_mat")
+mesh = SubResource("Vent_mesh")
+
+[node name="Vent_2" type="MeshInstance3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 4.75, 1.9)
+material_override = SubResource("Rooftop_mat")
+mesh = SubResource("Vent_mesh")
+
+[node name="Ac_unit" type="MeshInstance3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 4.85, -3.4)
+material_override = SubResource("Rooftop_mat")
+mesh = SubResource("Ac_mesh")
+
 [node name="Col_Floor" type="StaticBody3D" parent="." unique_id=720514768]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
 
@@ -354,5 +394,10 @@ shape = SubResource("cs_round")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 0.5, 4.8)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Small" unique_id=553317680]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.684618, 0, -0.8265376)
 shape = SubResource("cs_small")
+
+[node name="Col_Roof" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.25, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Roof"]
+shape = SubResource("cs_roof")
