@@ -133,3 +133,195 @@ font_size = 48
 outline_size = 6
 autowrap_mode = 3
 width = 1200.0
+
+[node name="Quadron 1" type="Node3D" parent="." unique_id=526640332]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.900001, 0, 12)
+[node name="Label" type="Label3D" parent="Quadron 1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 1, 0, 1)
+text = "Quadron 1"
+font_size = 48
+outline_size = 8
+
+
+[node name="Quadron 2" type="Node3D" parent="." unique_id=1279479557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.900001, 0, 4)
+[node name="Label" type="Label3D" parent="Quadron 2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 1, 0, 1)
+text = "Quadron 2"
+font_size = 48
+outline_size = 8
+
+
+[node name="Quadron 3" type="Node3D" parent="." unique_id=1059307334]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.900001, 0, -4)
+[node name="Label" type="Label3D" parent="Quadron 3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 1, 0, 1)
+text = "Quadron 3"
+font_size = 48
+outline_size = 8
+
+
+[node name="Quadron 4" type="Node3D" parent="." unique_id=1903751537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.900001, 0, -12)
+[node name="Label" type="Label3D" parent="Quadron 4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 1, 0, 1)
+text = "Quadron 4"
+font_size = 48
+outline_size = 8
+
+
+[node name="Quadron 5" type="Node3D" parent="." unique_id=1427060313]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9000006, 0, 12)
+[node name="Label" type="Label3D" parent="Quadron 5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 1, 0, 1)
+text = "Quadron 5"
+font_size = 48
+outline_size = 8
+
+
+[node name="Quadron 6" type="Node3D" parent="." unique_id=1044888513]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9000006, 0, 4)
+[node name="Label" type="Label3D" parent="Quadron 6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 1, 0, 1)
+text = "Quadron 6"
+font_size = 48
+outline_size = 8
+
+
+[node name="Quadron 7" type="Node3D" parent="." unique_id=373449395]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9000006, 0, -4)
+[node name="Label" type="Label3D" parent="Quadron 7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 1, 0, 1)
+text = "Quadron 7"
+font_size = 48
+outline_size = 8
+
+
+[node name="Quadron 8" type="Node3D" parent="." unique_id=1065355091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9000006, 0, -12)
+[node name="Label" type="Label3D" parent="Quadron 8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 1, 0, 1)
+text = "Quadron 8"
+font_size = 48
+outline_size = 8
+
+
+[node name="Quadron 9" type="Node3D" parent="." unique_id=1502287850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0999994, 0, 12)
+[node name="Label" type="Label3D" parent="Quadron 9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 1, 0, 1)
+text = "Quadron 9"
+font_size = 48
+outline_size = 8
+
+
+[node name="Quadron 10" type="Node3D" parent="." unique_id=1832675999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0999994, 0, 4)
+[node name="Label" type="Label3D" parent="Quadron 10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 1, 0, 1)
+text = "Quadron 10"
+font_size = 48
+outline_size = 8
+
+
+[node name="Quadron 11" type="Node3D" parent="." unique_id=2092483109]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0999994, 0, -4)
+[node name="Label" type="Label3D" parent="Quadron 11"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 1, 0, 1)
+text = "Quadron 11"
+font_size = 48
+outline_size = 8
+
+
+[node name="Quadron 12" type="Node3D" parent="." unique_id=675397242]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0999994, 0, -12)
+[node name="Label" type="Label3D" parent="Quadron 12"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 1, 0, 1)
+text = "Quadron 12"
+font_size = 48
+outline_size = 8
+
+
+[node name="Quadron 13" type="Node3D" parent="." unique_id=2006280673]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.099999, 0, 12)
+[node name="Label" type="Label3D" parent="Quadron 13"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 1, 0, 1)
+text = "Quadron 13"
+font_size = 48
+outline_size = 8
+
+
+[node name="Quadron 14" type="Node3D" parent="." unique_id=786015106]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.099999, 0, 4)
+[node name="Label" type="Label3D" parent="Quadron 14"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 1, 0, 1)
+text = "Quadron 14"
+font_size = 48
+outline_size = 8
+
+
+[node name="Quadron 15" type="Node3D" parent="." unique_id=1346405340]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.099999, 0, -4)
+[node name="Label" type="Label3D" parent="Quadron 15"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 1, 0, 1)
+text = "Quadron 15"
+font_size = 48
+outline_size = 8
+
+
+[node name="Quadron 16" type="Node3D" parent="." unique_id=1256496258]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.099999, 0, -12)
+[node name="Label" type="Label3D" parent="Quadron 16"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 1, 0, 1)
+text = "Quadron 16"
+font_size = 48
+outline_size = 8
+
