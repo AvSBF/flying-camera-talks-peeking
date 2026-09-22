@@ -5,6 +5,10 @@ extends Control
 
 const CODES := ["9812", "1234", "0000", "1111", "2222", "3333", "4444", "5555", "6666", "7777", "8888", "9999"]
 
+func _init() -> void:
+	# работать даже когда игра на паузе
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
 @onready var panel: Panel = $Panel
 @onready var digits: Array[LineEdit] = [
 	$Panel/Row/D0,
