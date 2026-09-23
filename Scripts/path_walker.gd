@@ -15,10 +15,10 @@ class_name PathWalker
 @export var move_animation: String = "walking"
 @export var idle_animation: String = "dance"
 @export var looping: bool = false
+@export var can_move := false
 
 var _progress: float = 0.0
 var _arrived := false
-var can_move := false
 
 func allow_movement() -> void:
 	can_move = true

@@ -402,8 +402,6 @@ needed_code = "9812"
 script = ExtResource("9_walker")
 path = NodePath("../../Step2Walk")
 speed = 0.365
-move_animation = "walking"
-idle_animation = "dance"
 
 [node name="Quadron 4" type="Node3D" parent="." unique_id=1903751537]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.900001, 0, -12)
@@ -509,8 +507,8 @@ anim_name = "walking"
 script = ExtResource("9_walker")
 path = NodePath("../../Around the park")
 speed = 0.365
-move_animation = "walking"
-idle_animation = "dance"
+looping = true
+can_move = true
 
 [node name="Name" type="Node3D" parent="Quadron 11/Character_13" unique_id=316206305]
 transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 2.1, 0)
