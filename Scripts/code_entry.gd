@@ -1,7 +1,9 @@
 extends Control
-
+class_name CodeEntry
 # Экран ввода кода: одна строка (4 цифры). Открытие/закрытие по G (KEY_G).
 # Успешные коды: CODES. Результат: зелёный "Code received" или красный "Code is not received".
+
+signal code_submit(code:String)
 
 const CODES := ["9812", "1234", "0000", "1111", "2222", "3333", "4444", "5555", "6666", "7777", "8888", "9999"]
 
@@ -70,6 +72,7 @@ func _check_code() -> void:
 	if ok:
 		result_label.text = "Code received\nNext step available"
 		result_label.modulate = Color(0.15, 0.6, 0.2, 1)
+		code_submit.emit(code)
 	else:
 		result_label.text = "Code is not received"
 		result_label.modulate = Color(0.8, 0.15, 0.15, 1)

@@ -1,5 +1,5 @@
 extends Node
-
+class_name PathWalker
 # Ходьба персонажа по Path3D.
 # Вешаем на дочерний Node-контроллер персонажа (не на сам персонаж).
 # Персонаж = get_parent(), Path3D ищется в деде (брат персонажа) или вручную.
@@ -9,6 +9,10 @@ extends Node
 @export var follow_height: bool = false
 
 var _progress: float = 0.0
+var can_move : bool = false
+
+func allow_movement():
+	can_move = true
 
 func _ready() -> void:
 	var character: Node3D = get_parent()
@@ -21,6 +25,8 @@ func _ready() -> void:
 		ap.play("walking")
 
 func _physics_process(delta: float) -> void:
+	if !can_move:
+		return
 	var character: Node3D = get_parent()
 	if path == null or path.curve == null:
 		return

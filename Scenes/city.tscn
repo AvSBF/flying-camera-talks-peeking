@@ -1,40 +1,25 @@
 [gd_scene format=3 uid="uid://b1xaprbwou3wt"]
 
-[ext_resource type="PackedScene" uid="uid://c5eflqhdkovn0" path="res://Models/KayKit/CityBuilder/base.gltf" id="m_base"]
-[ext_resource type="PackedScene" uid="uid://dxmppam10isyw" path="res://Models/KayKit/CityBuilder/bench.gltf" id="m_bench"]
 [ext_resource type="PackedScene" uid="uid://hwk60bj17hkg" path="res://Models/KayKit/CityBuilder/box_A.gltf" id="m_box_A"]
 [ext_resource type="PackedScene" uid="uid://c702brcul7r5j" path="res://Models/KayKit/CityBuilder/box_B.gltf" id="m_box_B"]
 [ext_resource type="PackedScene" uid="uid://lsrvqy52s5dk" path="res://Models/KayKit/CityBuilder/bush.gltf" id="m_bush"]
-[ext_resource type="PackedScene" uid="uid://nmevg8o20rar" path="res://Models/KayKit/CityBuilder/dumpster.gltf" id="m_dumpster"]
-[ext_resource type="PackedScene" uid="uid://c12snxld88jqu" path="res://Models/KayKit/CityBuilder/firehydrant.gltf" id="m_firehydrant"]
 [ext_resource type="PackedScene" uid="uid://o42hnpm8ydrr" path="res://Models/KayKit/CityBuilder/road_junction.gltf" id="m_road_junction"]
 [ext_resource type="PackedScene" uid="uid://cctg8dlo0fhmw" path="res://Models/KayKit/CityBuilder/road_straight.gltf" id="m_road_straight"]
 [ext_resource type="PackedScene" uid="uid://83iwn7dulb04" path="res://Models/KayKit/CityBuilder/trash_A.gltf" id="m_trash_A"]
 [ext_resource type="PackedScene" uid="uid://fra56id4eji7" path="res://Models/KayKit/CityBuilder/trash_B.gltf" id="m_trash_B"]
 [ext_resource type="PackedScene" uid="uid://cbpivfdm6r15m" path="res://Models/KayKit/CityBuilder/watertower.gltf" id="m_watertower"]
-[ext_resource type="PackedScene" path="res://Prefabs/building_block.tscn" id="p_block"]
-[ext_resource type="PackedScene" path="res://Prefabs/streetlight.tscn" id="p_streetlight"]
-[ext_resource type="PackedScene" path="res://Prefabs/park_block.tscn" id="p_park"]
-[ext_resource type="PackedScene" path="res://Prefabs/park2_block.tscn" id="p_park2"]
-
+[ext_resource type="PackedScene" uid="uid://b7egvnvjf358" path="res://Prefabs/building_block.tscn" id="p_block"]
+[ext_resource type="PackedScene" uid="uid://dc5h6iky6npsj" path="res://Prefabs/park_block.tscn" id="p_park"]
+[ext_resource type="PackedScene" uid="uid://d133osiw00awk" path="res://Prefabs/park2_block.tscn" id="p_park2"]
 
 [sub_resource type="StandardMaterial3D" id="Ground_mat"]
-
 albedo_color = Color(0.07, 0.075, 0.09, 1)
 
 [sub_resource type="BoxMesh" id="Ground_mesh"]
 size = Vector3(60, 0.2, 60)
 
-[sub_resource type="StandardMaterial3D" id="Grass_mat"]
-albedo_color = Color(0.22, 0.48, 0.2, 1)
-
-[sub_resource type="BoxMesh" id="Grass_mesh"]
-size = Vector3(7.4, 0.06, 7.4)
-[sub_resource type="BoxShape3D" id="ColShape_base"]
-size = Vector3(2, 0.1, 2)
-
-[sub_resource type="BoxShape3D" id="ColShape_bench"]
-size = Vector3(0.4, 0.1, 0.15)
+[sub_resource type="BoxShape3D" id="ColShape_watertower"]
+size = Vector3(0.499, 0.67, 0.499)
 
 [sub_resource type="BoxShape3D" id="ColShape_box_A"]
 size = Vector3(0.2, 0.176, 0.203)
@@ -42,57 +27,20 @@ size = Vector3(0.2, 0.176, 0.203)
 [sub_resource type="BoxShape3D" id="ColShape_box_B"]
 size = Vector3(0.152, 0.17, 0.154)
 
-[sub_resource type="BoxShape3D" id="ColShape_building_A"]
-size = Vector3(2, 1.65, 2)
-
-[sub_resource type="BoxShape3D" id="ColShape_building_B"]
-size = Vector3(2, 1.65, 2)
-
-[sub_resource type="BoxShape3D" id="ColShape_building_C"]
-size = Vector3(2, 2.977, 2)
-
-[sub_resource type="BoxShape3D" id="ColShape_building_D"]
-size = Vector3(2, 2.97, 2.02)
-
-[sub_resource type="BoxShape3D" id="ColShape_building_E"]
-size = Vector3(2.007, 2.35, 2)
-
-[sub_resource type="BoxShape3D" id="ColShape_building_F"]
-size = Vector3(2.007, 2.35, 2)
-
-[sub_resource type="BoxShape3D" id="ColShape_building_G"]
-size = Vector3(2.007, 2.976, 2)
-
-[sub_resource type="BoxShape3D" id="ColShape_building_H"]
-size = Vector3(2.007, 3.05, 2)
-
-[sub_resource type="BoxShape3D" id="ColShape_bush"]
-size = Vector3(0.189, 0.381, 0.199)
-
-[sub_resource type="BoxShape3D" id="ColShape_dumpster"]
-size = Vector3(0.566, 0.317, 0.353)
-
-[sub_resource type="BoxShape3D" id="ColShape_firehydrant"]
-size = Vector3(0.135, 0.225, 0.131)
-
-[sub_resource type="BoxShape3D" id="ColShape_streetlight"]
-size = Vector3(0.269, 0.96, 0.069)
-
 [sub_resource type="BoxShape3D" id="ColShape_trash_A"]
 size = Vector3(0.127, 0.052, 0.133)
 
 [sub_resource type="BoxShape3D" id="ColShape_trash_B"]
 size = Vector3(0.068, 0.04, 0.071)
 
-[sub_resource type="BoxShape3D" id="ColShape_watertower"]
-size = Vector3(0.499, 0.67, 0.499)
+[sub_resource type="BoxShape3D" id="ColShape_bush"]
+size = Vector3(0.189, 0.381, 0.199)
+
+[sub_resource type="BoxShape3D" id="ColShape_bench"]
+size = Vector3(0.4, 0.1, 0.15)
+
 [sub_resource type="BoxShape3D" id="ColShape_road"]
 size = Vector3(2, 0.1, 2)
-
-[sub_resource type="BoxShape3D" id="ColShape_grass"]
-size = Vector3(7.4, 0.1, 7.4)
-
-
 
 [node name="City" type="Node3D" unique_id=700000001]
 
@@ -539,379 +487,55 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 16)
 
 [node name="Blocks" type="Node3D" parent="." unique_id=700000151]
 
-[node name="Block_0_0" parent="Blocks" instance=ExtResource("p_block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.0, 0, -12.0)
+[node name="Block_0_0" parent="Blocks" unique_id=1466140208 instance=ExtResource("p_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -12)
 
-[node name="Block_0_1" parent="Blocks" instance=ExtResource("p_block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.0, 0, -4.0)
+[node name="Block_0_1" parent="Blocks" unique_id=1489116140 instance=ExtResource("p_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -4)
 
-[node name="Block_0_2" parent="Blocks" instance=ExtResource("p_block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.0, 0, 4.0)
+[node name="Block_0_2" parent="Blocks" unique_id=1166628903 instance=ExtResource("p_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 4)
 
-[node name="Block_0_3" parent="Blocks" instance=ExtResource("p_block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.0, 0, 12.0)
+[node name="Block_0_3" parent="Blocks" unique_id=2114867729 instance=ExtResource("p_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 12)
 
-[node name="Block_1_0" parent="Blocks" instance=ExtResource("p_block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0, 0, -12.0)
+[node name="Block_1_0" parent="Blocks" unique_id=548012937 instance=ExtResource("p_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -12)
 
-[node name="Block_1_2" parent="Blocks" instance=ExtResource("p_block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0, 0, 4.0)
+[node name="Block_1_2" parent="Blocks" unique_id=313059408 instance=ExtResource("p_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 4)
 
-[node name="Block_1_3" parent="Blocks" instance=ExtResource("p_block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0, 0, 12.0)
+[node name="Block_1_3" parent="Blocks" unique_id=286273982 instance=ExtResource("p_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 12)
 
-[node name="Block_2_0" parent="Blocks" instance=ExtResource("p_block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0, 0, -12.0)
+[node name="Block_2_0" parent="Blocks" unique_id=804738904 instance=ExtResource("p_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -12)
 
-[node name="Block_2_1" parent="Blocks" instance=ExtResource("p_block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0, 0, -4.0)
+[node name="Block_2_1" parent="Blocks" unique_id=579352967 instance=ExtResource("p_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -4)
 
-[node name="Block_2_3" parent="Blocks" instance=ExtResource("p_block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0, 0, 12.0)
+[node name="Block_2_3" parent="Blocks" unique_id=588122412 instance=ExtResource("p_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 12)
 
-[node name="Block_3_0" parent="Blocks" instance=ExtResource("p_block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.0, 0, -12.0)
+[node name="Block_3_0" parent="Blocks" unique_id=650526967 instance=ExtResource("p_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -12)
 
-[node name="Block_3_1" parent="Blocks" instance=ExtResource("p_block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.0, 0, -4.0)
+[node name="Block_3_1" parent="Blocks" unique_id=1769445628 instance=ExtResource("p_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -4)
 
-[node name="Block_3_2" parent="Blocks" instance=ExtResource("p_block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.0, 0, 4.0)
+[node name="Block_3_2" parent="Blocks" unique_id=2132854683 instance=ExtResource("p_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 4)
 
-[node name="Block_3_3" parent="Blocks" instance=ExtResource("p_block")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.0, 0, 12.0)
+[node name="Block_3_3" parent="Blocks" unique_id=1063580186 instance=ExtResource("p_block")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 12)
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-[node name="Park_1_1" parent="Blocks" instance=ExtResource("p_park")]
+[node name="Park_1_1" parent="Blocks" unique_id=1754206786 instance=ExtResource("p_park")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -4)
 
-[node name="Park_2_2" parent="Blocks" instance=ExtResource("p_park2")]
+[node name="Park_2_2" parent="Blocks" unique_id=144361283 instance=ExtResource("p_park2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 4)
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 [node name="Props" type="Node3D" parent="." unique_id=700000429]
-
-[node name="Prop_bush_1" parent="Props" unique_id=700000430 instance=ExtResource("m_bush")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, -6.5)
-
-[node name="Prop_bush_2" parent="Props" unique_id=700000431 instance=ExtResource("m_bush")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, -7.5)
-
-[node name="Prop_bench_3" parent="Props" unique_id=700000432 instance=ExtResource("m_bench")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -7.5, 0, 6.5)
-
-[node name="Prop_firehydrant_4" parent="Props" unique_id=700000433 instance=ExtResource("m_firehydrant")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, -2)
-
-[node name="Prop_dumpster_5" parent="Props" unique_id=700000434 instance=ExtResource("m_dumpster")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, -7.5)
 
 [node name="Prop_watertower_6" parent="Props" unique_id=700000435 instance=ExtResource("m_watertower")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 7)
@@ -931,1229 +555,1065 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.9, 0, 2)
 [node name="Prop_bush_11" parent="Props" unique_id=700000440 instance=ExtResource("m_bush")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, -2.5)
 
-[node name="Prop_bench_12" parent="Props" unique_id=700000441 instance=ExtResource("m_bench")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 7.5)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-[node name="Col_Prop_bush_1" type="StaticBody3D" parent="." unique_id=7300563]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, -6.5)
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Prop_bush_1" unique_id=7300564]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.005, 0.19, 0)
-shape = SubResource("ColShape_bush")
-
-[node name="Col_Prop_bush_2" type="StaticBody3D" parent="." unique_id=7300565]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, -7.5)
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Prop_bush_2" unique_id=7300566]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.005, 0.19, 0)
-shape = SubResource("ColShape_bush")
-
-[node name="Col_Prop_bench_3" type="StaticBody3D" parent="." unique_id=7300567]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -7.5, 0, 6.5)
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Prop_bench_3" unique_id=7300568]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
-shape = SubResource("ColShape_bench")
-
-[node name="Col_Prop_firehydrant_4" type="StaticBody3D" parent="." unique_id=7300569]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, -2)
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Prop_firehydrant_4" unique_id=7300570]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.112, 0.001)
-shape = SubResource("ColShape_firehydrant")
-
-[node name="Col_Prop_dumpster_5" type="StaticBody3D" parent="." unique_id=7300571]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, -7.5)
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Prop_dumpster_5" unique_id=7300572]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.159, 0)
-shape = SubResource("ColShape_dumpster")
-
 [node name="Col_Prop_watertower_6" type="StaticBody3D" parent="." unique_id=7300573]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 7)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Prop_watertower_6" unique_id=7300574]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.335, 0)
 shape = SubResource("ColShape_watertower")
 
 [node name="Col_Prop_box_A_7" type="StaticBody3D" parent="." unique_id=7300575]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4, 0, 6.4)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Prop_box_A_7" unique_id=7300576]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.088, 0.002)
 shape = SubResource("ColShape_box_A")
 
 [node name="Col_Prop_box_B_8" type="StaticBody3D" parent="." unique_id=7300577]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9, 0, 6.9)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Prop_box_B_8" unique_id=7300578]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.085, 0.001)
 shape = SubResource("ColShape_box_B")
 
 [node name="Col_Prop_trash_A_9" type="StaticBody3D" parent="." unique_id=7300579]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6, 0, 2.4)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Prop_trash_A_9" unique_id=7300580]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.003, 0.026, 0)
 shape = SubResource("ColShape_trash_A")
 
 [node name="Col_Prop_trash_B_10" type="StaticBody3D" parent="." unique_id=7300581]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.9, 0, 2)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Prop_trash_B_10" unique_id=7300582]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008, 0.02, 0.003)
 shape = SubResource("ColShape_trash_B")
 
 [node name="Col_Prop_bush_11" type="StaticBody3D" parent="." unique_id=7300583]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, -2.5)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Prop_bush_11" unique_id=7300584]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.005, 0.19, 0)
 shape = SubResource("ColShape_bush")
 
 [node name="Col_Prop_bench_12" type="StaticBody3D" parent="." unique_id=7300585]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 7.5)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Prop_bench_12" unique_id=7300586]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_bench")
 
 [node name="Col_Road_J_-8_-8" type="StaticBody3D" parent="." unique_id=7400001]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, -16)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_J_-8_-8" unique_id=7400002]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_-8_-7" type="StaticBody3D" parent="." unique_id=7400003]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, -14)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_-8_-7" unique_id=7400004]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_-8_-6" type="StaticBody3D" parent="." unique_id=7400005]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, -12)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_-8_-6" unique_id=7400006]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_-8_-5" type="StaticBody3D" parent="." unique_id=7400007]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, -10)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_-8_-5" unique_id=7400008]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_J_-8_-4" type="StaticBody3D" parent="." unique_id=7400009]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, -8)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_J_-8_-4" unique_id=7400010]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_-8_-3" type="StaticBody3D" parent="." unique_id=7400011]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, -6)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_-8_-3" unique_id=7400012]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_-8_-2" type="StaticBody3D" parent="." unique_id=7400013]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, -4)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_-8_-2" unique_id=7400014]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_-8_-1" type="StaticBody3D" parent="." unique_id=7400015]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, -2)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_-8_-1" unique_id=7400016]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_J_-8_0" type="StaticBody3D" parent="." unique_id=7400017]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, 0)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_J_-8_0" unique_id=7400018]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_-8_1" type="StaticBody3D" parent="." unique_id=7400019]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, 2)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_-8_1" unique_id=7400020]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_-8_2" type="StaticBody3D" parent="." unique_id=7400021]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, 4)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_-8_2" unique_id=7400022]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_-8_3" type="StaticBody3D" parent="." unique_id=7400023]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, 6)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_-8_3" unique_id=7400024]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_J_-8_4" type="StaticBody3D" parent="." unique_id=7400025]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, 8)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_J_-8_4" unique_id=7400026]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_-8_5" type="StaticBody3D" parent="." unique_id=7400027]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, 10)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_-8_5" unique_id=7400028]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_-8_6" type="StaticBody3D" parent="." unique_id=7400029]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, 12)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_-8_6" unique_id=7400030]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_-8_7" type="StaticBody3D" parent="." unique_id=7400031]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, 14)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_-8_7" unique_id=7400032]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_J_-8_8" type="StaticBody3D" parent="." unique_id=7400033]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, 16)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_J_-8_8" unique_id=7400034]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_-7_-8" type="StaticBody3D" parent="." unique_id=7400035]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -14, 0, -16)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_-7_-8" unique_id=7400036]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_-7_-4" type="StaticBody3D" parent="." unique_id=7400037]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -14, 0, -8)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_-7_-4" unique_id=7400038]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_-7_0" type="StaticBody3D" parent="." unique_id=7400039]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -14, 0, 0)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_-7_0" unique_id=7400040]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_-7_4" type="StaticBody3D" parent="." unique_id=7400041]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -14, 0, 8)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_-7_4" unique_id=7400042]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_-7_8" type="StaticBody3D" parent="." unique_id=7400043]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -14, 0, 16)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_-7_8" unique_id=7400044]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_-6_-8" type="StaticBody3D" parent="." unique_id=7400045]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -12, 0, -16)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_-6_-8" unique_id=7400046]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_-6_-4" type="StaticBody3D" parent="." unique_id=7400047]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -12, 0, -8)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_-6_-4" unique_id=7400048]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_-6_0" type="StaticBody3D" parent="." unique_id=7400049]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -12, 0, 0)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_-6_0" unique_id=7400050]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_-6_4" type="StaticBody3D" parent="." unique_id=7400051]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -12, 0, 8)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_-6_4" unique_id=7400052]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_-6_8" type="StaticBody3D" parent="." unique_id=7400053]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -12, 0, 16)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_-6_8" unique_id=7400054]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_-5_-8" type="StaticBody3D" parent="." unique_id=7400055]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -10, 0, -16)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_-5_-8" unique_id=7400056]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_-5_-4" type="StaticBody3D" parent="." unique_id=7400057]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -10, 0, -8)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_-5_-4" unique_id=7400058]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_-5_0" type="StaticBody3D" parent="." unique_id=7400059]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -10, 0, 0)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_-5_0" unique_id=7400060]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_-5_4" type="StaticBody3D" parent="." unique_id=7400061]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -10, 0, 8)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_-5_4" unique_id=7400062]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_-5_8" type="StaticBody3D" parent="." unique_id=7400063]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -10, 0, 16)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_-5_8" unique_id=7400064]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_J_-4_-8" type="StaticBody3D" parent="." unique_id=7400065]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -16)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_J_-4_-8" unique_id=7400066]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_-4_-7" type="StaticBody3D" parent="." unique_id=7400067]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -14)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_-4_-7" unique_id=7400068]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_-4_-6" type="StaticBody3D" parent="." unique_id=7400069]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -12)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_-4_-6" unique_id=7400070]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_-4_-5" type="StaticBody3D" parent="." unique_id=7400071]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -10)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_-4_-5" unique_id=7400072]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_J_-4_-4" type="StaticBody3D" parent="." unique_id=7400073]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -8)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_J_-4_-4" unique_id=7400074]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_-4_-3" type="StaticBody3D" parent="." unique_id=7400075]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -6)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_-4_-3" unique_id=7400076]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_-4_-2" type="StaticBody3D" parent="." unique_id=7400077]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -4)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_-4_-2" unique_id=7400078]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_-4_-1" type="StaticBody3D" parent="." unique_id=7400079]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -2)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_-4_-1" unique_id=7400080]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_J_-4_0" type="StaticBody3D" parent="." unique_id=7400081]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 0)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_J_-4_0" unique_id=7400082]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_-4_1" type="StaticBody3D" parent="." unique_id=7400083]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 2)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_-4_1" unique_id=7400084]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_-4_2" type="StaticBody3D" parent="." unique_id=7400085]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 4)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_-4_2" unique_id=7400086]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_-4_3" type="StaticBody3D" parent="." unique_id=7400087]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 6)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_-4_3" unique_id=7400088]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_J_-4_4" type="StaticBody3D" parent="." unique_id=7400089]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 8)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_J_-4_4" unique_id=7400090]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_-4_5" type="StaticBody3D" parent="." unique_id=7400091]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 10)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_-4_5" unique_id=7400092]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_-4_6" type="StaticBody3D" parent="." unique_id=7400093]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 12)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_-4_6" unique_id=7400094]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_-4_7" type="StaticBody3D" parent="." unique_id=7400095]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 14)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_-4_7" unique_id=7400096]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_J_-4_8" type="StaticBody3D" parent="." unique_id=7400097]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 16)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_J_-4_8" unique_id=7400098]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_-3_-8" type="StaticBody3D" parent="." unique_id=7400099]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6, 0, -16)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_-3_-8" unique_id=7400100]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_-3_-4" type="StaticBody3D" parent="." unique_id=7400101]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6, 0, -8)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_-3_-4" unique_id=7400102]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_-3_0" type="StaticBody3D" parent="." unique_id=7400103]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6, 0, 0)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_-3_0" unique_id=7400104]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_-3_4" type="StaticBody3D" parent="." unique_id=7400105]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6, 0, 8)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_-3_4" unique_id=7400106]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_-3_8" type="StaticBody3D" parent="." unique_id=7400107]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6, 0, 16)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_-3_8" unique_id=7400108]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_-2_-8" type="StaticBody3D" parent="." unique_id=7400109]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4, 0, -16)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_-2_-8" unique_id=7400110]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_-2_-4" type="StaticBody3D" parent="." unique_id=7400111]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4, 0, -8)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_-2_-4" unique_id=7400112]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_-2_0" type="StaticBody3D" parent="." unique_id=7400113]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4, 0, 0)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_-2_0" unique_id=7400114]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_-2_4" type="StaticBody3D" parent="." unique_id=7400115]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4, 0, 8)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_-2_4" unique_id=7400116]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_-2_8" type="StaticBody3D" parent="." unique_id=7400117]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4, 0, 16)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_-2_8" unique_id=7400118]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_-1_-8" type="StaticBody3D" parent="." unique_id=7400119]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2, 0, -16)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_-1_-8" unique_id=7400120]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_-1_-4" type="StaticBody3D" parent="." unique_id=7400121]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2, 0, -8)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_-1_-4" unique_id=7400122]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_-1_0" type="StaticBody3D" parent="." unique_id=7400123]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2, 0, 0)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_-1_0" unique_id=7400124]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_-1_4" type="StaticBody3D" parent="." unique_id=7400125]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2, 0, 8)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_-1_4" unique_id=7400126]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_-1_8" type="StaticBody3D" parent="." unique_id=7400127]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2, 0, 16)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_-1_8" unique_id=7400128]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_J_0_-8" type="StaticBody3D" parent="." unique_id=7400129]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -16)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_J_0_-8" unique_id=7400130]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_0_-7" type="StaticBody3D" parent="." unique_id=7400131]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_0_-7" unique_id=7400132]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_0_-6" type="StaticBody3D" parent="." unique_id=7400133]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_0_-6" unique_id=7400134]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_0_-5" type="StaticBody3D" parent="." unique_id=7400135]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_0_-5" unique_id=7400136]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_J_0_-4" type="StaticBody3D" parent="." unique_id=7400137]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_J_0_-4" unique_id=7400138]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_0_-3" type="StaticBody3D" parent="." unique_id=7400139]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_0_-3" unique_id=7400140]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_0_-2" type="StaticBody3D" parent="." unique_id=7400141]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_0_-2" unique_id=7400142]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_0_-1" type="StaticBody3D" parent="." unique_id=7400143]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_0_-1" unique_id=7400144]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_J_0_0" type="StaticBody3D" parent="." unique_id=7400145]
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_J_0_0" unique_id=7400146]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_0_1" type="StaticBody3D" parent="." unique_id=7400147]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_0_1" unique_id=7400148]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_0_2" type="StaticBody3D" parent="." unique_id=7400149]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_0_2" unique_id=7400150]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_0_3" type="StaticBody3D" parent="." unique_id=7400151]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_0_3" unique_id=7400152]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_J_0_4" type="StaticBody3D" parent="." unique_id=7400153]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_J_0_4" unique_id=7400154]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_0_5" type="StaticBody3D" parent="." unique_id=7400155]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_0_5" unique_id=7400156]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_0_6" type="StaticBody3D" parent="." unique_id=7400157]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_0_6" unique_id=7400158]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_0_7" type="StaticBody3D" parent="." unique_id=7400159]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 14)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_0_7" unique_id=7400160]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_J_0_8" type="StaticBody3D" parent="." unique_id=7400161]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 16)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_J_0_8" unique_id=7400162]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_1_-8" type="StaticBody3D" parent="." unique_id=7400163]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2, 0, -16)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_1_-8" unique_id=7400164]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_1_-4" type="StaticBody3D" parent="." unique_id=7400165]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2, 0, -8)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_1_-4" unique_id=7400166]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_1_0" type="StaticBody3D" parent="." unique_id=7400167]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2, 0, 0)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_1_0" unique_id=7400168]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_1_4" type="StaticBody3D" parent="." unique_id=7400169]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2, 0, 8)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_1_4" unique_id=7400170]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_1_8" type="StaticBody3D" parent="." unique_id=7400171]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2, 0, 16)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_1_8" unique_id=7400172]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_2_-8" type="StaticBody3D" parent="." unique_id=7400173]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 4, 0, -16)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_2_-8" unique_id=7400174]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_2_-4" type="StaticBody3D" parent="." unique_id=7400175]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 4, 0, -8)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_2_-4" unique_id=7400176]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_2_0" type="StaticBody3D" parent="." unique_id=7400177]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 4, 0, 0)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_2_0" unique_id=7400178]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_2_4" type="StaticBody3D" parent="." unique_id=7400179]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 4, 0, 8)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_2_4" unique_id=7400180]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_2_8" type="StaticBody3D" parent="." unique_id=7400181]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 4, 0, 16)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_2_8" unique_id=7400182]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_3_-8" type="StaticBody3D" parent="." unique_id=7400183]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6, 0, -16)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_3_-8" unique_id=7400184]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_3_-4" type="StaticBody3D" parent="." unique_id=7400185]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6, 0, -8)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_3_-4" unique_id=7400186]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_3_0" type="StaticBody3D" parent="." unique_id=7400187]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6, 0, 0)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_3_0" unique_id=7400188]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_3_4" type="StaticBody3D" parent="." unique_id=7400189]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6, 0, 8)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_3_4" unique_id=7400190]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_3_8" type="StaticBody3D" parent="." unique_id=7400191]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6, 0, 16)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_3_8" unique_id=7400192]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_J_4_-8" type="StaticBody3D" parent="." unique_id=7400193]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -16)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_J_4_-8" unique_id=7400194]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_4_-7" type="StaticBody3D" parent="." unique_id=7400195]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -14)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_4_-7" unique_id=7400196]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_4_-6" type="StaticBody3D" parent="." unique_id=7400197]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -12)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_4_-6" unique_id=7400198]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_4_-5" type="StaticBody3D" parent="." unique_id=7400199]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -10)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_4_-5" unique_id=7400200]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_J_4_-4" type="StaticBody3D" parent="." unique_id=7400201]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -8)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_J_4_-4" unique_id=7400202]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_4_-3" type="StaticBody3D" parent="." unique_id=7400203]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -6)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_4_-3" unique_id=7400204]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_4_-2" type="StaticBody3D" parent="." unique_id=7400205]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -4)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_4_-2" unique_id=7400206]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_4_-1" type="StaticBody3D" parent="." unique_id=7400207]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -2)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_4_-1" unique_id=7400208]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_J_4_0" type="StaticBody3D" parent="." unique_id=7400209]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_J_4_0" unique_id=7400210]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_4_1" type="StaticBody3D" parent="." unique_id=7400211]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 2)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_4_1" unique_id=7400212]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_4_2" type="StaticBody3D" parent="." unique_id=7400213]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 4)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_4_2" unique_id=7400214]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_4_3" type="StaticBody3D" parent="." unique_id=7400215]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 6)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_4_3" unique_id=7400216]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_J_4_4" type="StaticBody3D" parent="." unique_id=7400217]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 8)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_J_4_4" unique_id=7400218]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_4_5" type="StaticBody3D" parent="." unique_id=7400219]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 10)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_4_5" unique_id=7400220]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_4_6" type="StaticBody3D" parent="." unique_id=7400221]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 12)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_4_6" unique_id=7400222]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_4_7" type="StaticBody3D" parent="." unique_id=7400223]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 14)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_4_7" unique_id=7400224]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_J_4_8" type="StaticBody3D" parent="." unique_id=7400225]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 16)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_J_4_8" unique_id=7400226]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_5_-8" type="StaticBody3D" parent="." unique_id=7400227]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 10, 0, -16)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_5_-8" unique_id=7400228]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_5_-4" type="StaticBody3D" parent="." unique_id=7400229]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 10, 0, -8)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_5_-4" unique_id=7400230]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_5_0" type="StaticBody3D" parent="." unique_id=7400231]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 10, 0, 0)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_5_0" unique_id=7400232]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_5_4" type="StaticBody3D" parent="." unique_id=7400233]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 10, 0, 8)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_5_4" unique_id=7400234]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_5_8" type="StaticBody3D" parent="." unique_id=7400235]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 10, 0, 16)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_5_8" unique_id=7400236]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_6_-8" type="StaticBody3D" parent="." unique_id=7400237]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 12, 0, -16)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_6_-8" unique_id=7400238]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_6_-4" type="StaticBody3D" parent="." unique_id=7400239]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 12, 0, -8)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_6_-4" unique_id=7400240]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_6_0" type="StaticBody3D" parent="." unique_id=7400241]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 12, 0, 0)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_6_0" unique_id=7400242]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_6_4" type="StaticBody3D" parent="." unique_id=7400243]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 12, 0, 8)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_6_4" unique_id=7400244]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_6_8" type="StaticBody3D" parent="." unique_id=7400245]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 12, 0, 16)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_6_8" unique_id=7400246]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_7_-8" type="StaticBody3D" parent="." unique_id=7400247]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 14, 0, -16)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_7_-8" unique_id=7400248]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_7_-4" type="StaticBody3D" parent="." unique_id=7400249]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 14, 0, -8)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_7_-4" unique_id=7400250]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_7_0" type="StaticBody3D" parent="." unique_id=7400251]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 14, 0, 0)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_7_0" unique_id=7400252]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_7_4" type="StaticBody3D" parent="." unique_id=7400253]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 14, 0, 8)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_7_4" unique_id=7400254]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_H_7_8" type="StaticBody3D" parent="." unique_id=7400255]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 14, 0, 16)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_H_7_8" unique_id=7400256]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_J_8_-8" type="StaticBody3D" parent="." unique_id=7400257]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, -16)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_J_8_-8" unique_id=7400258]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_8_-7" type="StaticBody3D" parent="." unique_id=7400259]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, -14)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_8_-7" unique_id=7400260]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_8_-6" type="StaticBody3D" parent="." unique_id=7400261]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, -12)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_8_-6" unique_id=7400262]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_8_-5" type="StaticBody3D" parent="." unique_id=7400263]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, -10)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_8_-5" unique_id=7400264]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_J_8_-4" type="StaticBody3D" parent="." unique_id=7400265]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, -8)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_J_8_-4" unique_id=7400266]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_8_-3" type="StaticBody3D" parent="." unique_id=7400267]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, -6)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_8_-3" unique_id=7400268]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_8_-2" type="StaticBody3D" parent="." unique_id=7400269]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, -4)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_8_-2" unique_id=7400270]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_8_-1" type="StaticBody3D" parent="." unique_id=7400271]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, -2)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_8_-1" unique_id=7400272]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_J_8_0" type="StaticBody3D" parent="." unique_id=7400273]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 0)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_J_8_0" unique_id=7400274]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_8_1" type="StaticBody3D" parent="." unique_id=7400275]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 2)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_8_1" unique_id=7400276]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_8_2" type="StaticBody3D" parent="." unique_id=7400277]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 4)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_8_2" unique_id=7400278]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_8_3" type="StaticBody3D" parent="." unique_id=7400279]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 6)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_8_3" unique_id=7400280]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_J_8_4" type="StaticBody3D" parent="." unique_id=7400281]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 8)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_J_8_4" unique_id=7400282]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_8_5" type="StaticBody3D" parent="." unique_id=7400283]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 10)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_8_5" unique_id=7400284]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_8_6" type="StaticBody3D" parent="." unique_id=7400285]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 12)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_8_6" unique_id=7400286]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_V_8_7" type="StaticBody3D" parent="." unique_id=7400287]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 14)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_V_8_7" unique_id=7400288]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
 
 [node name="Col_Road_J_8_8" type="StaticBody3D" parent="." unique_id=7400289]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 16)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Road_J_8_8" unique_id=7400290]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("ColShape_road")
-
-

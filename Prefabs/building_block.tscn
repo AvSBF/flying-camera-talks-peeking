@@ -12,28 +12,31 @@
 [ext_resource type="PackedScene" path="res://Prefabs/alley.tscn" id="10_alley"]
 
 [sub_resource type="BoxShape3D" id="cs_A"]
-size = Vector3(2, 1.65, 2)
+size = Vector3(1.2, 1.65, 1.2993164)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u8l5c"]
+size = Vector3(6, 0.1, 6)
 
 [sub_resource type="BoxShape3D" id="cs_B"]
-size = Vector3(2, 1.65, 2)
+size = Vector3(1.6, 1.65, 1.2885742)
 
 [sub_resource type="BoxShape3D" id="cs_C"]
-size = Vector3(2, 2.977, 2)
+size = Vector3(1.2, 2.977, 1.2587402)
 
 [sub_resource type="BoxShape3D" id="cs_D"]
-size = Vector3(2, 2.97, 2.02)
+size = Vector3(1.4, 2.97, 1.2922314)
 
 [sub_resource type="BoxShape3D" id="cs_E"]
-size = Vector3(2.007, 2.35, 2)
+size = Vector3(2.007, 2.35, 1.6)
 
 [sub_resource type="BoxShape3D" id="cs_F"]
-size = Vector3(2.007, 2.35, 2)
+size = Vector3(2.007, 2.35, 1.2)
 
 [sub_resource type="BoxShape3D" id="cs_G"]
-size = Vector3(2.007, 2.976, 2)
+size = Vector3(2, 2.976, 1.3000001)
 
 [sub_resource type="BoxShape3D" id="cs_H"]
-size = Vector3(2.007, 3.05, 2)
+size = Vector3(2.007, 3.05, 1.6)
 
 [node name="BuildingBlock" type="Node3D" unique_id=1410916049]
 
@@ -103,35 +106,42 @@ transform = Transform3D(-0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, -0.
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -2, 0, -2)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_A" unique_id=1772428656]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.825, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.825, -0.0026855469)
 shape = SubResource("cs_A")
+
+[node name="Col_Floor" type="StaticBody3D" parent="." unique_id=1962017058]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -2, 0, -2)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Col_Floor" unique_id=655774275]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.050000012, -1.9934082)
+shape = SubResource("BoxShape3D_u8l5c")
 
 [node name="Col_B" type="StaticBody3D" parent="." unique_id=2085965365]
 transform = Transform3D(-1, 0, 4.371139e-08, 0, 1, 0, -4.371139e-08, 0, -1, 0, 0, -2)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_B" unique_id=1478113210]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.825, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9604645e-08, 0.825, -0.0056152344)
 shape = SubResource("cs_B")
 
 [node name="Col_C" type="StaticBody3D" parent="." unique_id=21230048]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 0, -2)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_C" unique_id=1448572333]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4885, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4885, 2.4557114e-05)
 shape = SubResource("cs_C")
 
 [node name="Col_D" type="StaticBody3D" parent="." unique_id=470039171]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_D" unique_id=1703804300]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.485, 0.01)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.099999964, 1.485, -0.0025758743)
 shape = SubResource("cs_D")
 
 [node name="Col_E" type="StaticBody3D" parent="." unique_id=933500640]
 transform = Transform3D(4.371139e-08, 0, 1, 0, 1, 0, -1, 0, 4.371139e-08, 2, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_E" unique_id=996515736]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.175, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.175, 0.20000005)
 shape = SubResource("cs_E")
 
 [node name="Col_F" type="StaticBody3D" parent="." unique_id=855884420]
@@ -145,12 +155,12 @@ shape = SubResource("cs_F")
 transform = Transform3D(1, 0, 4.371139e-08, 0, 1, 0, -4.371139e-08, 0, 1, 0, 0, 2)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_G" unique_id=1112236555]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.488, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0035000227, 1.488, 0.007128954)
 shape = SubResource("cs_G")
 
 [node name="Col_H" type="StaticBody3D" parent="." unique_id=283122347]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 0, 2)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Col_H" unique_id=89725096]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.525, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.525, -0.20000005)
 shape = SubResource("cs_H")

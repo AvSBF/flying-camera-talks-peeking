@@ -7,9 +7,10 @@
 [ext_resource type="Script" uid="uid://dqge8tmdtp7jk" path="res://Scripts/text_note_visibility.gd" id="5_fo5ed"]
 [ext_resource type="PackedScene" path="res://Prefabs/Characters/Character_22_Police.tscn" id="6_5ukr8"]
 [ext_resource type="PackedScene" path="res://Prefabs/Characters/Character_24_Female_Doctor.tscn" id="7_o06y3"]
-[ext_resource type="PackedScene" path="res://Prefabs/Characters/Character_13.tscn" id="8_k7acu"]
+[ext_resource type="PackedScene" uid="uid://rr17ypl32t2l" path="res://Prefabs/Characters/Character_13.tscn" id="8_k7acu"]
+[ext_resource type="Script" uid="uid://coji0rolr32oo" path="res://Scripts/character_code_listener.gd" id="9_ikia7"]
 [ext_resource type="Script" uid="uid://ccb1guondr3wb" path="res://Scripts/path_walker.gd" id="9_walker"]
-[ext_resource type="PackedScene" path="res://Scenes/code_entry.tscn" id="10_code"]
+[ext_resource type="PackedScene" uid="uid://sr5ss6i2cq20" path="res://Scenes/code_entry.tscn" id="10_code"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_night"]
 sky_top_color = Color(0.008, 0.014, 0.045, 1)
@@ -57,6 +58,14 @@ size = Vector2(0.185, 0.105)
 size = Vector2(0.19, 0.035)
 
 [sub_resource type="Curve3D" id="Curve3D_5v1tr"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1.1801233, 0.00010165572, 0.028381348, 0, 0, 0, 0, 0, 0, -1.1533079, 0.00010165572, -1.9291053, 0, 0, 0, 0, 0, 0, -2.7823124, 0.00010165572, -1.9358089, 0, 0, 0, 0, 0, 0, -2.8828688, 0.00010165572, -3.7793326, 0, 0, 0, 0, 0, 0, -1.2069387, 0.00010165572, -3.812851, 0, 0, 0, 0, 0, 0, -1.1645937, 0.00010165572, -5.802854, 0, 0, 0, 0, 0, 0, -2.585782, -0.022847563, -5.8698907, 0, 0, 0, 0, 0, 0, -2.5388556, -0.022847563, -5.675483),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 9
+
+[sub_resource type="QuadMesh" id="QuadMesh_0fj1v"]
+size = Vector2(0.2, 0.055)
 
 [sub_resource type="QuadMesh" id="QuadMesh_5v1tr"]
 size = Vector2(0.195, 0.055)
@@ -76,7 +85,7 @@ transform = Transform3D(15.1, 0, 0, 0, 15.1, 0, 0, 0, 15.1, -0.001, -0.75, 0.002
 
 [node name="Player" parent="." unique_id=660651051 instance=ExtResource("2_go701")]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.11954, 1.0586839, -2.7765832)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.705624, 0.8105984, -0.49501705)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1480149869]
 environment = SubResource("Environment_night")
@@ -323,9 +332,76 @@ text = "Quadron 3"
 font_size = 48
 outline_size = 8
 
-[node name="Path3D" type="Path3D" parent="Quadron 3" unique_id=2086227165]
+[node name="Step2Walk" type="Path3D" parent="Quadron 3" unique_id=2086227165]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32790127, 2.8006253)
 curve = SubResource("Curve3D_5v1tr")
+
+[node name="Character_13" parent="Quadron 3" unique_id=1641383232 instance=ExtResource("8_k7acu")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -0.0018787384, 0.3083647, 2.736591)
+anim_name = "dance"
+
+[node name="TextNote" type="Node3D" parent="Quadron 3/Character_13" unique_id=1926004136]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0506022, 0)
+visible = false
+
+[node name="Background" type="MeshInstance3D" parent="Quadron 3/Character_13/TextNote" unique_id=1354936039]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.099999905, 0)
+material_override = SubResource("mat_note")
+mesh = SubResource("QuadMesh_note")
+
+[node name="Label" type="Label3D" parent="Quadron 3/Character_13/TextNote" unique_id=930511958]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.099999905, -0.01)
+billboard = 1
+no_depth_test = true
+text = "Digging something here"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 3/Character_13/TextNote" unique_id=948477727]
+script = ExtResource("5_fo5ed")
+show_distance = 1.0
+
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="Quadron 3/Character_13/TextNote" unique_id=697498043]
+transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 1.0907145, 0)
+aabb = AABB(-0.38574788, -0.3838327, -0.2595128, 0.77149576, 0.7676654, 0.5190256)
+
+[node name="Name" type="Node3D" parent="Quadron 3/Character_13" unique_id=1469068768]
+transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 2.0394464, 0)
+
+[node name="Background" type="MeshInstance3D" parent="Quadron 3/Character_13/Name" unique_id=1728211687]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.099999905, 0)
+material_override = SubResource("mat_note")
+mesh = SubResource("QuadMesh_0fj1v")
+
+[node name="Label" type="Label3D" parent="Quadron 3/Character_13/Name" unique_id=1094507942]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.099999905, -0.01)
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 1, 0, 1)
+text = "Character Seq 2"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 3/Character_13/Name" unique_id=1370069409]
+script = ExtResource("5_fo5ed")
+show_distance = 1.0
+
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="Quadron 3/Character_13/Name" unique_id=414983190]
+transform = Transform3D(1.0000002, 0, 0, 0, 0.9999999, 0, 0, 0, 1.0000002, 4.7683716e-07, 1.1907144, -0.010002136)
+aabb = AABB(-0.38574788, -0.3838327, -0.2595128, 0.77149576, 0.7676654, 0.5190256)
+
+[node name="CodeListener2" type="Node" parent="Quadron 3/Character_13" unique_id=1975940629]
+script = ExtResource("9_ikia7")
+needed_code = "9812"
+
+[node name="PathWalker" type="Node" parent="Quadron 3/Character_13" unique_id=331502918 node_paths=PackedStringArray("path")]
+script = ExtResource("9_walker")
+path = NodePath("../../Step2Walk")
+speed = 0.365
 
 [node name="Quadron 4" type="Node3D" parent="." unique_id=1903751537]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.900001, 0, -12)
@@ -523,4 +599,5 @@ text = "Quadron 16"
 font_size = 48
 outline_size = 8
 
-[node name="CodeEntry" parent="." instance=ExtResource("10_code")]
+[node name="CodeEntry" parent="." unique_id=1245595116 instance=ExtResource("10_code")]
+unique_name_in_owner = true
