@@ -1,0 +1,18 @@
+ИМЕНА ПЕРСОНАЖЕЙ (Scenes/world.tscn)
+Не повторять занятые имена при добавлении новых персонажей.
+Узел в сцене называется так же, как персонаж (переименован из имени модели),
+подпись над головой берёт текст из узла Name.
+
+Имя    | Узел в сцене        | Модель (Prefabs/Characters) | Примечание
+-------|---------------------|-----------------------------|---------------------------------------------
+Jimmy  | Park Digger         | Character_01                | копает в парке
+Gared  | Quadron 1/Gared     | Character_22_Police         | думает про числа на стене
+Sophie | Quadron 1/Sophie    | Character_24_Female_Doctor  | стоит рядом с Gared, "Yeah, beats me"
+Felix  | Quadron 3/Felix     | Character_13                | "танцующий чувак" из подсказки, ходит Step 2
+Mia    | Quadron 5/Mia       | Character_34_Female         | подсказка про code в Step 2
+Nora   | Quadron 5/Nora      | Character_Female_12         | поддакивает Mia
+Lena   | Quadron 11/Lena     | Character_13                | ходит по кругу в парке (Quadron 11)
+Ben    | Quadron 10/Ben      | Character_Male_33           | пьяный, врёт про код в Quadron 14
+Carl   | Quadron 10/Carl     | Character_Male_34           | не верит Ben, "ты говоришь бред"
+
+ЗАНЯТЫЕ ИМЕНА: Jimmy, Gared, Sophie, Felix, Mia, Nora, Lena, Ben, Carl

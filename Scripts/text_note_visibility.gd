@@ -1,27 +1,24 @@
 extends Node
 @onready var text_note : Node3D = get_parent()
-@onready var visibility_checker : VisibleOnScreenNotifier3D = $"../VisibleOnScreenNotifier3D"
 @export var show_distance : float = 10
+# Пока false — контроллер ничего не показывает (note всегда скрыт).
+# Включается снаружи (например RevealOnEvent) когда note пора показать.
+@export var active : bool = true:
+	set(value):
+		active = value
+		if is_node_ready() and not active:
+			_set_note_visible(false)
 
 var player : CharacterBody3D
-var is_visible_on_screen = false
 
 func _ready() -> void:
-	visibility_checker.screen_entered.connect(_on_screen_enter)
-	visibility_checker.screen_exited.connect(_on_screen_exit)
-	is_visible_on_screen = false
 	_set_note_visible(false)
 	player = %Player
 
-func _on_screen_enter():
-	is_visible_on_screen = true
-
-func _on_screen_exit():
-	is_visible_on_screen = false
-	_set_note_visible(false)
-
-func _process(delta: float) -> void:
-	if not is_visible_on_screen:
+# Показываем по расстоянию до игрока, без проверки «на экране»:
+# иначе при подлёте вплотную подпись пропадала.
+func _process(_delta: float) -> void:
+	if not active:
 		return
 	var dist := player.global_position.distance_to(text_note.global_position)
 	_set_note_visible(dist <= show_distance)

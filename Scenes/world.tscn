@@ -11,6 +11,12 @@
 [ext_resource type="Script" uid="uid://coji0rolr32oo" path="res://Scripts/character_code_listener.gd" id="9_ikia7"]
 [ext_resource type="Script" uid="uid://ccb1guondr3wb" path="res://Scripts/path_walker.gd" id="9_walker"]
 [ext_resource type="PackedScene" uid="uid://sr5ss6i2cq20" path="res://Scenes/code_entry.tscn" id="10_code"]
+[ext_resource type="Script" uid="uid://dbo335rph7k68" path="res://Scripts/reveal_on_event.gd" id="11_reveal"]
+[ext_resource type="PackedScene" path="res://Prefabs/Characters/Character_34_Female.tscn" id="12_e0ngr"]
+[ext_resource type="PackedScene" path="res://Prefabs/Characters/Character_Female_12.tscn" id="13_kn0ld"]
+[ext_resource type="Script" uid="uid://bsqcpw2pgra41" path="res://Scripts/face_camera.gd" id="14_face"]
+[ext_resource type="PackedScene" path="res://Prefabs/Characters/Character_Male_33.tscn" id="15_ben"]
+[ext_resource type="PackedScene" path="res://Prefabs/Characters/Character_Male_34.tscn" id="16_carl"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_night"]
 sky_top_color = Color(0.008, 0.014, 0.045, 1)
@@ -39,9 +45,6 @@ shading_mode = 0
 albedo_color = Color(0.05, 0.06, 0.08, 0.85)
 billboard_mode = 1
 
-[sub_resource type="QuadMesh" id="QuadMesh_note"]
-size = Vector2(0.315, 0.055)
-
 [sub_resource type="QuadMesh" id="QuadMesh_8j60k"]
 size = Vector2(0.125, 0.055)
 
@@ -51,11 +54,8 @@ no_depth_test = true
 shading_mode = 0
 albedo_color = Color(0.05, 0.06, 0.08, 0.85)
 
-[sub_resource type="QuadMesh" id="QuadMesh_o06y3"]
-size = Vector2(0.185, 0.105)
-
-[sub_resource type="QuadMesh" id="QuadMesh_k7acu"]
-size = Vector2(0.19, 0.035)
+[sub_resource type="QuadMesh" id="QuadMesh_note"]
+size = Vector2(0.315, 0.055)
 
 [sub_resource type="Curve3D" id="Curve3D_5v1tr"]
 _data = {
@@ -85,7 +85,7 @@ transform = Transform3D(15.1, 0, 0, 0, 15.1, 0, 0, 0, 15.1, -0.001, -0.75, 0.002
 
 [node name="Player" parent="." unique_id=660651051 instance=ExtResource("2_go701")]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.705624, 0.8105984, -0.49501705)
+transform = Transform3D(-0.013041766, 0, 0.99991494, 0, 1, 0, -0.99991494, 0, -0.013041766, 7.7107267, 0.81059825, 13.060835)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1480149869]
 environment = SubResource("Environment_night")
@@ -106,14 +106,12 @@ anim_name = "dig"
 [node name="TextNote" type="Node3D" parent="Park Digger" unique_id=2130913534]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8000001, 0)
 
-[node name="Background" type="MeshInstance3D" parent="Park Digger/TextNote" unique_id=1854034085]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.099999905, 0)
-material_override = SubResource("mat_note")
-mesh = SubResource("QuadMesh_note")
-
-[node name="Label" type="Label3D" parent="Park Digger/TextNote" unique_id=1765515675]
+[node name="Label" type="Node3D" parent="Park Digger/TextNote" unique_id=1765515675 node_paths=PackedStringArray("camera")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.099999905, -0.01)
-billboard = 1
+script = ExtResource("14_face")
+camera = NodePath("../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="Park Digger/TextNote/Label" unique_id=2100000001]
 no_depth_test = true
 text = "Digging something here"
 font_size = 24
@@ -124,10 +122,6 @@ width = 466.0
 [node name="ShowDistanceController" type="Node" parent="Park Digger/TextNote" unique_id=1708352967]
 script = ExtResource("5_fo5ed")
 show_distance = 1.0
-
-[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="Park Digger/TextNote" unique_id=1051309412]
-transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 1.0907145, 0)
-aabb = AABB(-0.38574788, -0.3838327, -0.2595128, 0.77149576, 0.7676654, 0.5190256)
 
 [node name="Name" type="Node3D" parent="Park Digger" unique_id=351374704]
 transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 1.0999999, 0)
@@ -168,15 +162,15 @@ text = "Quadron 1"
 font_size = 48
 outline_size = 8
 
-[node name="Code" type="Node3D" parent="Quadron 1" unique_id=897024725]
+[node name="Code Step 1" type="Node3D" parent="Quadron 1" unique_id=897024725]
 transform = Transform3D(1.64, 0, 0, 0, 1.64, 0, 0, 0, 1.64, 0.5968914, 0.2980852, -1.4324474)
 
-[node name="Background" type="MeshInstance3D" parent="Quadron 1/Code" unique_id=1248542267]
+[node name="Background" type="MeshInstance3D" parent="Quadron 1/Code Step 1" unique_id=1248542267]
 transform = Transform3D(0.34466356, 0, 0, 0, 0.8433689, 0, 0, 0, 1, 0, 0.099999905, 0)
 material_override = SubResource("StandardMaterial3D_fo5ed")
 mesh = SubResource("QuadMesh_note")
 
-[node name="Label" type="Label3D" parent="Quadron 1/Code" unique_id=473951266]
+[node name="Label" type="Label3D" parent="Quadron 1/Code Step 1" unique_id=473951266]
 transform = Transform3D(0.245, 0, 0, 0, 0.245, 0, 0, 0, 0.245, 0, 0.099999905, -0.0070936196)
 text = "9812"
 font_size = 24
@@ -184,55 +178,65 @@ outline_size = 6
 autowrap_mode = 3
 width = 466.0
 
-[node name="ShowDistanceController" type="Node" parent="Quadron 1/Code" unique_id=1934782511]
+[node name="ShowDistanceController" type="Node" parent="Quadron 1/Code Step 1" unique_id=1934782511]
 script = ExtResource("5_fo5ed")
 show_distance = 20.0
 
-[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="Quadron 1/Code" unique_id=633533580]
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="Quadron 1/Code Step 1" unique_id=633533580]
 transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 0.099217616, 0)
 aabb = AABB(-0.05651346, -0.020770429, -0.001, 0.11302692, 0.041540857, 0.002)
 
-[node name="Character_22_Police" parent="Quadron 1" unique_id=1762193464 instance=ExtResource("6_5ukr8")]
+[node name="Gared" parent="Quadron 1" unique_id=1762193464 instance=ExtResource("6_5ukr8")]
 transform = Transform3D(-0.19898283, 0, 0.020145182, 0, 0.2, 0, -0.020145182, 0, -0.19898283, 0.55861855, 0.31543538, -1.0749006)
 anim_name = "thinking"
 
-[node name="TextNote" type="Node3D" parent="Quadron 1/Character_22_Police" unique_id=892414272]
+[node name="TextNote" type="Node3D" parent="Quadron 1/Gared" unique_id=892414272]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9383323, 0)
 
-[node name="Background" type="MeshInstance3D" parent="Quadron 1/Character_22_Police/TextNote" unique_id=1819597695]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.099999905, 0)
-material_override = SubResource("mat_note")
-mesh = SubResource("QuadMesh_o06y3")
-
-[node name="Label" type="Label3D" parent="Quadron 1/Character_22_Police/TextNote" unique_id=1088544751]
+[node name="Label" type="Node3D" parent="Quadron 1/Gared/TextNote" unique_id=1088544751 node_paths=PackedStringArray("camera")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.099999905, -0.01)
-billboard = 1
+script = ExtResource("14_face")
+camera = NodePath("../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="Quadron 1/Gared/TextNote/Label" unique_id=2100000002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0)
 no_depth_test = true
-text = "Wonder what
-that numbers
-mean"
+text = "Wonder what"
 font_size = 24
 outline_size = 6
 autowrap_mode = 3
 width = 466.0
 
-[node name="ShowDistanceController" type="Node" parent="Quadron 1/Character_22_Police/TextNote" unique_id=2056120936]
+[node name="Line2" type="Label3D" parent="Quadron 1/Gared/TextNote/Label" unique_id=2100000003]
+no_depth_test = true
+text = "that numbers"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Line3" type="Label3D" parent="Quadron 1/Gared/TextNote/Label" unique_id=2100000004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.17, 0)
+no_depth_test = true
+text = "mean"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 1/Gared/TextNote" unique_id=2056120936]
 script = ExtResource("5_fo5ed")
 show_distance = 1.0
 
-[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="Quadron 1/Character_22_Police/TextNote" unique_id=982171198]
-transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 1.0907145, 0)
-aabb = AABB(-0.38574788, -0.3838327, -0.2595128, 0.77149576, 0.7676654, 0.5190256)
-
-[node name="Name" type="Node3D" parent="Quadron 1/Character_22_Police" unique_id=1317743388]
+[node name="Name" type="Node3D" parent="Quadron 1/Gared" unique_id=1317743388]
 transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 2.3649259, 0)
 
-[node name="Background" type="MeshInstance3D" parent="Quadron 1/Character_22_Police/Name" unique_id=53968658]
+[node name="Background" type="MeshInstance3D" parent="Quadron 1/Gared/Name" unique_id=53968658]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.099999905, 0)
 material_override = SubResource("mat_note")
 mesh = SubResource("QuadMesh_8j60k")
 
-[node name="Label" type="Label3D" parent="Quadron 1/Character_22_Police/Name" unique_id=1006593700]
+[node name="Label" type="Label3D" parent="Quadron 1/Gared/Name" unique_id=1006593700]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.099999905, -0.01)
 billboard = 1
 no_depth_test = true
@@ -243,29 +247,27 @@ outline_size = 6
 autowrap_mode = 3
 width = 466.0
 
-[node name="ShowDistanceController" type="Node" parent="Quadron 1/Character_22_Police/Name" unique_id=684397951]
+[node name="ShowDistanceController" type="Node" parent="Quadron 1/Gared/Name" unique_id=684397951]
 script = ExtResource("5_fo5ed")
 show_distance = 1.0
 
-[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="Quadron 1/Character_22_Police/Name" unique_id=1952857290]
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="Quadron 1/Gared/Name" unique_id=1952857290]
 transform = Transform3D(1.0000002, 0, 0, 0, 0.9999999, 0, 0, 0, 1.0000002, 4.7683716e-07, 1.1907144, -0.010002136)
 aabb = AABB(-0.38574788, -0.3838327, -0.2595128, 0.77149576, 0.7676654, 0.5190256)
 
-[node name="Character_24_Female_Doctor" parent="Quadron 1" unique_id=508464279 instance=ExtResource("7_o06y3")]
+[node name="Sophie" parent="Quadron 1" unique_id=508464279 instance=ExtResource("7_o06y3")]
 transform = Transform3D(-0.17383422, 0, -0.0989023, 0, 0.2, 0, 0.0989023, 0, -0.17383422, 0.75611115, 0.30469248, -1.1303911)
 anim_name = "thinking"
 
-[node name="TextNote" type="Node3D" parent="Quadron 1/Character_24_Female_Doctor" unique_id=1291770462]
+[node name="TextNote" type="Node3D" parent="Quadron 1/Sophie" unique_id=1291770462]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9383323, 0)
 
-[node name="Background" type="MeshInstance3D" parent="Quadron 1/Character_24_Female_Doctor/TextNote" unique_id=400410640]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.099999905, 0)
-material_override = SubResource("mat_note")
-mesh = SubResource("QuadMesh_k7acu")
-
-[node name="Label" type="Label3D" parent="Quadron 1/Character_24_Female_Doctor/TextNote" unique_id=1288062107]
+[node name="Label" type="Node3D" parent="Quadron 1/Sophie/TextNote" unique_id=1288062107 node_paths=PackedStringArray("camera")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.099999905, -0.01)
-billboard = 1
+script = ExtResource("14_face")
+camera = NodePath("../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="Quadron 1/Sophie/TextNote/Label" unique_id=2100000005]
 no_depth_test = true
 text = "Yeah, beats me"
 font_size = 24
@@ -273,23 +275,19 @@ outline_size = 6
 autowrap_mode = 3
 width = 466.0
 
-[node name="ShowDistanceController" type="Node" parent="Quadron 1/Character_24_Female_Doctor/TextNote" unique_id=1596328444]
+[node name="ShowDistanceController" type="Node" parent="Quadron 1/Sophie/TextNote" unique_id=1596328444]
 script = ExtResource("5_fo5ed")
 show_distance = 1.0
 
-[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="Quadron 1/Character_24_Female_Doctor/TextNote" unique_id=912358375]
-transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 1.0907145, 0)
-aabb = AABB(-0.38574788, -0.3838327, -0.2595128, 0.77149576, 0.7676654, 0.5190256)
-
-[node name="Name" type="Node3D" parent="Quadron 1/Character_24_Female_Doctor" unique_id=387420388]
+[node name="Name" type="Node3D" parent="Quadron 1/Sophie" unique_id=387420388]
 transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 2.3649259, 0)
 
-[node name="Background" type="MeshInstance3D" parent="Quadron 1/Character_24_Female_Doctor/Name" unique_id=257382175]
+[node name="Background" type="MeshInstance3D" parent="Quadron 1/Sophie/Name" unique_id=257382175]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.099999905, 0)
 material_override = SubResource("mat_note")
 mesh = SubResource("QuadMesh_8j60k")
 
-[node name="Label" type="Label3D" parent="Quadron 1/Character_24_Female_Doctor/Name" unique_id=1369570191]
+[node name="Label" type="Label3D" parent="Quadron 1/Sophie/Name" unique_id=1369570191]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.099999905, -0.01)
 billboard = 1
 no_depth_test = true
@@ -300,11 +298,11 @@ outline_size = 6
 autowrap_mode = 3
 width = 466.0
 
-[node name="ShowDistanceController" type="Node" parent="Quadron 1/Character_24_Female_Doctor/Name" unique_id=759530486]
+[node name="ShowDistanceController" type="Node" parent="Quadron 1/Sophie/Name" unique_id=759530486]
 script = ExtResource("5_fo5ed")
 show_distance = 1.0
 
-[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="Quadron 1/Character_24_Female_Doctor/Name" unique_id=1367985703]
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="Quadron 1/Sophie/Name" unique_id=1367985703]
 transform = Transform3D(1.0000002, 0, 0, 0, 0.9999999, 0, 0, 0, 1.0000002, 4.7683716e-07, 1.1907144, -0.010002136)
 aabb = AABB(-0.38574788, -0.3838327, -0.2595128, 0.77149576, 0.7676654, 0.5190256)
 
@@ -336,22 +334,20 @@ outline_size = 8
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32790127, 2.8006253)
 curve = SubResource("Curve3D_5v1tr")
 
-[node name="Character_13" parent="Quadron 3" unique_id=1641383232 instance=ExtResource("8_k7acu")]
+[node name="Felix" parent="Quadron 3" unique_id=1641383232 instance=ExtResource("8_k7acu")]
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -0.0018787384, 0.3083647, 2.736591)
 anim_name = "dance"
 
-[node name="TextNote" type="Node3D" parent="Quadron 3/Character_13" unique_id=1926004136]
+[node name="TextNote" type="Node3D" parent="Quadron 3/Felix" unique_id=1926004136]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0506022, 0)
 visible = false
 
-[node name="Background" type="MeshInstance3D" parent="Quadron 3/Character_13/TextNote" unique_id=1354936039]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.099999905, 0)
-material_override = SubResource("mat_note")
-mesh = SubResource("QuadMesh_note")
-
-[node name="Label" type="Label3D" parent="Quadron 3/Character_13/TextNote" unique_id=930511958]
+[node name="Label" type="Node3D" parent="Quadron 3/Felix/TextNote" unique_id=930511958 node_paths=PackedStringArray("camera")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.099999905, -0.01)
-billboard = 1
+script = ExtResource("14_face")
+camera = NodePath("../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="Quadron 3/Felix/TextNote/Label" unique_id=2100000006]
 no_depth_test = true
 text = "Digging something here"
 font_size = 24
@@ -359,49 +355,75 @@ outline_size = 6
 autowrap_mode = 3
 width = 466.0
 
-[node name="ShowDistanceController" type="Node" parent="Quadron 3/Character_13/TextNote" unique_id=948477727]
+[node name="ShowDistanceController" type="Node" parent="Quadron 3/Felix/TextNote" unique_id=948477727]
 script = ExtResource("5_fo5ed")
 show_distance = 1.0
 
-[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="Quadron 3/Character_13/TextNote" unique_id=697498043]
-transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 1.0907145, 0)
-aabb = AABB(-0.38574788, -0.3838327, -0.2595128, 0.77149576, 0.7676654, 0.5190256)
-
-[node name="Name" type="Node3D" parent="Quadron 3/Character_13" unique_id=1469068768]
+[node name="Name" type="Node3D" parent="Quadron 3/Felix" unique_id=1469068768]
 transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 2.0394464, 0)
 
-[node name="Background" type="MeshInstance3D" parent="Quadron 3/Character_13/Name" unique_id=1728211687]
+[node name="Background" type="MeshInstance3D" parent="Quadron 3/Felix/Name" unique_id=1728211687]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.099999905, 0)
 material_override = SubResource("mat_note")
 mesh = SubResource("QuadMesh_0fj1v")
 
-[node name="Label" type="Label3D" parent="Quadron 3/Character_13/Name" unique_id=1094507942]
+[node name="Label" type="Label3D" parent="Quadron 3/Felix/Name" unique_id=1094507942]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.099999905, -0.01)
 billboard = 1
 no_depth_test = true
 modulate = Color(1, 1, 0, 1)
-text = "Character Seq 2"
+text = "Felix"
 font_size = 24
 outline_size = 6
 autowrap_mode = 3
 width = 466.0
 
-[node name="ShowDistanceController" type="Node" parent="Quadron 3/Character_13/Name" unique_id=1370069409]
+[node name="ShowDistanceController" type="Node" parent="Quadron 3/Felix/Name" unique_id=1370069409]
 script = ExtResource("5_fo5ed")
 show_distance = 1.0
 
-[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="Quadron 3/Character_13/Name" unique_id=414983190]
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="Quadron 3/Felix/Name" unique_id=414983190]
 transform = Transform3D(1.0000002, 0, 0, 0, 0.9999999, 0, 0, 0, 1.0000002, 4.7683716e-07, 1.1907144, -0.010002136)
 aabb = AABB(-0.38574788, -0.3838327, -0.2595128, 0.77149576, 0.7676654, 0.5190256)
 
-[node name="CodeListener2" type="Node" parent="Quadron 3/Character_13" unique_id=1975940629]
+[node name="CodeListener2" type="Node" parent="Quadron 3/Felix" unique_id=1975940629]
 script = ExtResource("9_ikia7")
 needed_code = "9812"
 
-[node name="PathWalker" type="Node" parent="Quadron 3/Character_13" unique_id=331502918 node_paths=PackedStringArray("path")]
+[node name="PathWalker" type="Node" parent="Quadron 3/Felix" unique_id=331502918 node_paths=PackedStringArray("path")]
 script = ExtResource("9_walker")
 path = NodePath("../../Step2Walk")
 speed = 0.365
+
+[node name="Code Step 2" type="Node3D" parent="Quadron 3" unique_id=1551548311]
+transform = Transform3D(-1.64, 0, -1.4337336e-07, 0, 1.64, 0, 1.4337336e-07, 0, -1.64, -2.408082, 0.2980852, -2.6608405)
+
+[node name="Background" type="MeshInstance3D" parent="Quadron 3/Code Step 2" unique_id=238896301]
+transform = Transform3D(0.34466356, 0, 0, 0, 0.8433689, 0, 0, 0, 1, 0, 0.099999905, 0)
+material_override = SubResource("StandardMaterial3D_fo5ed")
+mesh = SubResource("QuadMesh_note")
+
+[node name="Label" type="Label3D" parent="Quadron 3/Code Step 2" unique_id=1759167192]
+transform = Transform3D(0.245, 0, 0, 0, 0.245, 0, 0, 0, 0.245, 0, 0.1, 0.007)
+text = "1572"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 3/Code Step 2" unique_id=1152369170]
+script = ExtResource("5_fo5ed")
+show_distance = 20.0
+
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="Quadron 3/Code Step 2" unique_id=1443532799]
+transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 0.099217616, 0)
+aabb = AABB(-0.05651346, -0.020770429, -0.001, 0.11302692, 0.041540857, 0.002)
+
+[node name="RevealController" type="Node" parent="Quadron 3/Code Step 2" unique_id=2048193577 node_paths=PackedStringArray("source", "target")]
+script = ExtResource("11_reveal")
+source = NodePath("../../Felix/PathWalker")
+target = NodePath("../ShowDistanceController")
+unlock_code = "1572"
 
 [node name="Quadron 4" type="Node3D" parent="." unique_id=1903751537]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.900001, 0, -12)
@@ -426,6 +448,154 @@ modulate = Color(1, 1, 0, 1)
 text = "Quadron 5"
 font_size = 48
 outline_size = 8
+
+[node name="Mia" parent="Quadron 5" unique_id=1517359090 instance=ExtResource("12_e0ngr")]
+transform = Transform3D(0.1993336, 0, 0.016313193, 0, 0.2, 0, -0.016313193, 0, 0.1993336, 2.664793, 0.30349603, 1.2036018)
+
+[node name="TextNote" type="Node3D" parent="Quadron 5/Mia" unique_id=1010101011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.021995544, 1.9984629, -0.2687683)
+
+[node name="Label" type="Node3D" parent="Quadron 5/Mia/TextNote" unique_id=1010101013 node_paths=PackedStringArray("camera")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05148697, 0, 0.22009277)
+script = ExtResource("14_face")
+camera = NodePath("../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="Quadron 5/Mia/TextNote/Label" unique_id=1010101031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0)
+no_depth_test = true
+text = "I think the dancing guy"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Line2" type="Label3D" parent="Quadron 5/Mia/TextNote/Label" unique_id=1010101032]
+no_depth_test = true
+text = "knows something about a"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Word1" type="Label3D" parent="Quadron 5/Mia/TextNote/Label" unique_id=1010101035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2625, -0.17, 0)
+no_depth_test = true
+modulate = Color(1, 1, 0, 1)
+text = "code"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Word2" type="Label3D" parent="Quadron 5/Mia/TextNote/Label" unique_id=1010101036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04, -0.17, 0)
+no_depth_test = true
+text = " in "
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Word3" type="Label3D" parent="Quadron 5/Mia/TextNote/Label" unique_id=1010101037]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2225, -0.17, 0)
+no_depth_test = true
+modulate = Color(1, 0, 0, 1)
+text = "Step 2"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 5/Mia/TextNote" unique_id=1010101014]
+script = ExtResource("5_fo5ed")
+show_distance = 1.0
+
+[node name="Name" type="Node3D" parent="Quadron 5/Mia" unique_id=1010101016]
+transform = Transform3D(0.9999999, 0, 2.2351742e-08, 0, 0.9999999, 0, -2.2351742e-08, 0, 0.9999999, -0.053424835, 0.7363913, -0.0043792725)
+
+[node name="Background" type="MeshInstance3D" parent="Quadron 5/Mia/Name" unique_id=1010101017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.099999905, 0)
+material_override = SubResource("mat_note")
+mesh = SubResource("QuadMesh_8j60k")
+
+[node name="Label" type="Label3D" parent="Quadron 5/Mia/Name" unique_id=1010101018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.099999905, -0.01)
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 1, 0, 1)
+text = "Mia"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 5/Mia/Name" unique_id=1010101019]
+script = ExtResource("5_fo5ed")
+show_distance = 1.0
+
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="Quadron 5/Mia/Name" unique_id=1010101020]
+transform = Transform3D(1.0000002, 0, 0, 0, 0.9999999, 0, 0, 0, 1.0000002, 4.7683716e-07, 1.1907144, -0.010002136)
+aabb = AABB(-0.38574788, -0.3838327, -0.2595128, 0.77149576, 0.7676654, 0.5190256)
+
+[node name="Nora" parent="Quadron 5" unique_id=555005386 instance=ExtResource("13_kn0ld")]
+transform = Transform3D(-0.19467978, 0, -0.045823395, 0, 0.2, 0, 0.045823395, 0, -0.19467978, 2.6735835, 0.30440894, 1.4494057)
+
+[node name="TextNote" type="Node3D" parent="Quadron 5/Nora" unique_id=1010101021]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0.09526825, 1.8968629, -0.404747)
+
+[node name="Label" type="Node3D" parent="Quadron 5/Nora/TextNote" unique_id=1010101023 node_paths=PackedStringArray("camera")]
+transform = Transform3D(1, 0, 0, 0, 0.9999998, 0, 0, 0, 1, -0.14313889, 0, 0.41880798)
+script = ExtResource("14_face")
+camera = NodePath("../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="Quadron 5/Nora/TextNote/Label" unique_id=1010101033]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.085, 0)
+no_depth_test = true
+text = "Yeah, I heard"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Line2" type="Label3D" parent="Quadron 5/Nora/TextNote/Label" unique_id=1010101034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.085, 0)
+no_depth_test = true
+text = "something like that too"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 5/Nora/TextNote" unique_id=1010101024]
+script = ExtResource("5_fo5ed")
+show_distance = 1.0
+
+[node name="Name" type="Node3D" parent="Quadron 5/Nora" unique_id=1010101026]
+transform = Transform3D(0.9999998, 0, 4.4703484e-08, 0, 0.9999997, 0, -4.4703484e-08, 0, 0.9999998, 0, 0.5093132, 0)
+
+[node name="Background" type="MeshInstance3D" parent="Quadron 5/Nora/Name" unique_id=1010101027]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.099999905, 0)
+material_override = SubResource("mat_note")
+mesh = SubResource("QuadMesh_8j60k")
+
+[node name="Label" type="Label3D" parent="Quadron 5/Nora/Name" unique_id=1010101028]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.099999905, -0.01)
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 1, 0, 1)
+text = "Nora"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 5/Nora/Name" unique_id=1010101029]
+script = ExtResource("5_fo5ed")
+show_distance = 1.0
+
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="Quadron 5/Nora/Name" unique_id=1010101030]
+transform = Transform3D(1.0000002, 0, 0, 0, 0.9999999, 0, 0, 0, 1.0000002, 4.7683716e-07, 1.1907144, -0.010002136)
+aabb = AABB(-0.38574788, -0.3838327, -0.2595128, 0.77149576, 0.7676654, 0.5190256)
 
 [node name="Quadron 6" type="Node3D" parent="." unique_id=1044888513]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9000006, 0, 4)
@@ -487,6 +657,118 @@ text = "Quadron 10"
 font_size = 48
 outline_size = 8
 
+[node name="Ben" parent="Quadron 10" unique_id=-2094967295 instance=ExtResource("15_ben")]
+transform = Transform3D(0.022006713, 0, 0.19878556, 0, 0.2, 0, -0.19878556, 0, 0.022006713, 0.54999995, 0.3, 0.5)
+anim_name = "excited"
+
+[node name="TextNote" type="Node3D" parent="Quadron 10/Ben" unique_id=-2094967294]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, 0)
+
+[node name="Label" type="Node3D" parent="Quadron 10/Ben/TextNote" unique_id=-2094967293 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="Quadron 10/Ben/TextNote/Label" unique_id=-2094967292]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.085, 0)
+no_depth_test = true
+text = "The step 2 code is"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Line2" type="Label3D" parent="Quadron 10/Ben/TextNote/Label" unique_id=-2094967291]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.085, 0)
+no_depth_test = true
+text = "in Quadron 14"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 10/Ben/TextNote" unique_id=-2094967290]
+script = ExtResource("5_fo5ed")
+show_distance = 1.0
+
+[node name="Name" type="Node3D" parent="Quadron 10/Ben" unique_id=-2094967289]
+transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 2.3649259, 0)
+
+[node name="Background" type="MeshInstance3D" parent="Quadron 10/Ben/Name" unique_id=-2094967288]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.099999905, 0)
+material_override = SubResource("mat_note")
+mesh = SubResource("QuadMesh_8j60k")
+
+[node name="Label" type="Label3D" parent="Quadron 10/Ben/Name" unique_id=-2094967287]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.099999905, -0.01)
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 1, 0, 1)
+text = "Ben"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 10/Ben/Name" unique_id=-2094967286]
+script = ExtResource("5_fo5ed")
+show_distance = 1.0
+
+[node name="Carl" parent="Quadron 10" unique_id=-2094967285 instance=ExtResource("16_carl")]
+transform = Transform3D(-0.0043253526, 0, -0.19995323, 0, 0.19999999, 0, 0.19995323, 0, -0.0043253526, 1.05, 0.3, 0.5500002)
+anim_name = "thinking"
+
+[node name="TextNote" type="Node3D" parent="Quadron 10/Carl" unique_id=-2094967284]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, 0)
+
+[node name="Label" type="Node3D" parent="Quadron 10/Carl/TextNote" unique_id=-2094967283 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="Quadron 10/Carl/TextNote/Label" unique_id=-2094967282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.085, 0)
+no_depth_test = true
+text = "You're drunk, that's not true"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Line2" type="Label3D" parent="Quadron 10/Carl/TextNote/Label" unique_id=-2094967281]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.085, 0)
+no_depth_test = true
+text = "you're talking nonsense"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 10/Carl/TextNote" unique_id=-2094967280]
+script = ExtResource("5_fo5ed")
+show_distance = 1.0
+
+[node name="Name" type="Node3D" parent="Quadron 10/Carl" unique_id=-2094967279]
+transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 2.3649259, 0)
+
+[node name="Background" type="MeshInstance3D" parent="Quadron 10/Carl/Name" unique_id=-2094967278]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.099999905, 0)
+material_override = SubResource("mat_note")
+mesh = SubResource("QuadMesh_8j60k")
+
+[node name="Label" type="Label3D" parent="Quadron 10/Carl/Name" unique_id=-2094967277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.099999905, -0.01)
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 1, 0, 1)
+text = "Carl"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 10/Carl/Name" unique_id=-2094967276]
+script = ExtResource("5_fo5ed")
+show_distance = 1.0
+
 [node name="Quadron 11" type="Node3D" parent="." unique_id=2092483109]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0999994, 0, -4)
 
@@ -499,41 +781,41 @@ text = "Quadron 11"
 font_size = 48
 outline_size = 8
 
-[node name="Character_13" parent="Quadron 11" unique_id=812896078 instance=ExtResource("8_k7acu")]
+[node name="Lena" parent="Quadron 11" unique_id=812896078 instance=ExtResource("8_k7acu")]
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -2.781928, 0.25993007, 1.4849286)
 anim_name = "walking"
 
-[node name="PathWalker" type="Node" parent="Quadron 11/Character_13" unique_id=990011001 node_paths=PackedStringArray("path")]
+[node name="PathWalker" type="Node" parent="Quadron 11/Lena" unique_id=990011001 node_paths=PackedStringArray("path")]
 script = ExtResource("9_walker")
 path = NodePath("../../Around the park")
 speed = 0.365
 looping = true
 can_move = true
 
-[node name="Name" type="Node3D" parent="Quadron 11/Character_13" unique_id=316206305]
+[node name="Name" type="Node3D" parent="Quadron 11/Lena" unique_id=316206305]
 transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 2.1, 0)
 
-[node name="Background" type="MeshInstance3D" parent="Quadron 11/Character_13/Name" unique_id=691551628]
+[node name="Background" type="MeshInstance3D" parent="Quadron 11/Lena/Name" unique_id=691551628]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.099999905, 0)
 material_override = SubResource("mat_note")
 mesh = SubResource("QuadMesh_5v1tr")
 
-[node name="Label" type="Label3D" parent="Quadron 11/Character_13/Name" unique_id=1930693584]
+[node name="Label" type="Label3D" parent="Quadron 11/Lena/Name" unique_id=1930693584]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.099999905, -0.01)
 billboard = 1
 no_depth_test = true
 modulate = Color(1, 1, 0, 1)
-text = "Person Name 1"
+text = "Lena"
 font_size = 24
 outline_size = 6
 autowrap_mode = 3
 width = 466.0
 
-[node name="ShowDistanceController" type="Node" parent="Quadron 11/Character_13/Name" unique_id=1747982036]
+[node name="ShowDistanceController" type="Node" parent="Quadron 11/Lena/Name" unique_id=1747982036]
 script = ExtResource("5_fo5ed")
 show_distance = 1.0
 
-[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="Quadron 11/Character_13/Name" unique_id=1780582309]
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="Quadron 11/Lena/Name" unique_id=1780582309]
 transform = Transform3D(1.0000002, 0, 0, 0, 0.9999999, 0, 0, 0, 1.0000002, 4.7683716e-07, 1.1907144, -0.010002136)
 aabb = AABB(-0.38574788, -0.3838327, -0.2595128, 0.77149576, 0.7676654, 0.5190256)
 

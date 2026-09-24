@@ -8,6 +8,9 @@ class_name PathWalker
 # - allow_movement() -> старт движения, играет move_animation (например "walking")
 # - достиг конца пути -> останавливается на месте, играет idle_animation (например "dance")
 # Всё настраивается в инспекторе.
+# Сигнал arrived — для других компонентов (например RevealOnEvent).
+
+signal arrived
 
 @export var path: Path3D
 @export var speed: float = 1.0
@@ -70,6 +73,7 @@ func _physics_process(delta: float) -> void:
 func _on_arrived() -> void:
 	_arrived = true
 	_play(idle_animation)
+	arrived.emit()
 
 func _play(anim_name: String) -> void:
 	var character: Node3D = get_parent()

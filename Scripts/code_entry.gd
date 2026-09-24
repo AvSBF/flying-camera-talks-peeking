@@ -1,11 +1,10 @@
 extends Control
 class_name CodeEntry
 # Экран ввода кода: одна строка (4 цифры). Открытие/закрытие по G (KEY_G).
-# Успешные коды: CODES. Результат: зелёный "Code received" или красный "Code is not received".
+# Код принимается, только если он сейчас доступен в GameState (прогресс).
+# Результат: зелёный "Code received" или красный "Code is not received".
 
 signal code_submit(code:String)
-
-const CODES := ["9812", "1234", "0000", "1111", "2222", "3333", "4444", "5555", "6666", "7777", "8888", "9999"]
 
 func _init() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -68,10 +67,11 @@ func _check_code() -> void:
 	var code := input.text
 	if code.length() != 4:
 		return
-	var ok := code in CODES
+	var ok := GameState.is_available(code)
 	if ok:
 		result_label.text = "Code received\nNext step available"
 		result_label.modulate = Color(0.15, 0.6, 0.2, 1)
+		GameState.accept(code)
 		code_submit.emit(code)
 	else:
 		result_label.text = "Code is not received"
