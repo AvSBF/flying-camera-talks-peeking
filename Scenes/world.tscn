@@ -4,7 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://6adl3n6air77" path="res://Prefabs/player.tscn" id="2_go701"]
 [ext_resource type="PackedScene" uid="uid://b1xaprbwou3wt" path="res://Scenes/city.tscn" id="3_5a7ea"]
 [ext_resource type="PackedScene" path="res://Prefabs/Characters/Character_01.tscn" id="4_8j60k"]
+[ext_resource type="PackedScene" path="res://Prefabs/Cars/__SportsCar2.tscn" id="4_pyn1s"]
 [ext_resource type="Script" uid="uid://dqge8tmdtp7jk" path="res://Scripts/text_note_visibility.gd" id="5_fo5ed"]
+[ext_resource type="PackedScene" path="res://Prefabs/Cars/_NormalCar1.tscn" id="5_no8kt"]
 [ext_resource type="PackedScene" path="res://Prefabs/Characters/Character_22_Police.tscn" id="6_5ukr8"]
 [ext_resource type="PackedScene" path="res://Prefabs/Characters/Character_24_Female_Doctor.tscn" id="7_o06y3"]
 [ext_resource type="PackedScene" uid="uid://rr17ypl32t2l" path="res://Prefabs/Characters/Character_13.tscn" id="8_k7acu"]
@@ -17,6 +19,11 @@
 [ext_resource type="Script" uid="uid://bsqcpw2pgra41" path="res://Scripts/face_camera.gd" id="14_face"]
 [ext_resource type="PackedScene" path="res://Prefabs/Characters/Character_Male_33.tscn" id="15_ben"]
 [ext_resource type="PackedScene" path="res://Prefabs/Characters/Character_Male_34.tscn" id="16_carl"]
+[ext_resource type="PackedScene" path="res://Prefabs/Cars/Cop.tscn" id="18_0pcbe"]
+[ext_resource type="PackedScene" path="res://Prefabs/Cars/SUV.tscn" id="19_axeuq"]
+[ext_resource type="PackedScene" path="res://Prefabs/Cars/Taxi.tscn" id="20_1cojt"]
+[ext_resource type="PackedScene" path="res://Prefabs/Cars/SportsCar.tscn" id="21_yq1aw"]
+[ext_resource type="PackedScene" path="res://Prefabs/Cars/_NormalCar2.tscn" id="24_xbk3s"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_night"]
 sky_top_color = Color(0.008, 0.014, 0.045, 1)
@@ -50,7 +57,6 @@ size = Vector2(0.125, 0.055)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fo5ed"]
 transparency = 1
-no_depth_test = true
 shading_mode = 0
 albedo_color = Color(0.05, 0.06, 0.08, 0.85)
 
@@ -112,7 +118,6 @@ script = ExtResource("14_face")
 camera = NodePath("../../../Player/Camera3D")
 
 [node name="Line1" type="Label3D" parent="Park Digger/TextNote/Label" unique_id=2100000001]
-no_depth_test = true
 text = "Digging something here"
 font_size = 24
 outline_size = 6
@@ -200,7 +205,6 @@ camera = NodePath("../../../../Player/Camera3D")
 
 [node name="Line1" type="Label3D" parent="Quadron 1/Gared/TextNote/Label" unique_id=2100000002]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0)
-no_depth_test = true
 text = "Wonder what"
 font_size = 24
 outline_size = 6
@@ -208,7 +212,6 @@ autowrap_mode = 3
 width = 466.0
 
 [node name="Line2" type="Label3D" parent="Quadron 1/Gared/TextNote/Label" unique_id=2100000003]
-no_depth_test = true
 text = "that numbers"
 font_size = 24
 outline_size = 6
@@ -217,7 +220,6 @@ width = 466.0
 
 [node name="Line3" type="Label3D" parent="Quadron 1/Gared/TextNote/Label" unique_id=2100000004]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.17, 0)
-no_depth_test = true
 text = "mean"
 font_size = 24
 outline_size = 6
@@ -268,7 +270,6 @@ script = ExtResource("14_face")
 camera = NodePath("../../../../Player/Camera3D")
 
 [node name="Line1" type="Label3D" parent="Quadron 1/Sophie/TextNote/Label" unique_id=2100000005]
-no_depth_test = true
 text = "Yeah, beats me"
 font_size = 24
 outline_size = 6
@@ -348,7 +349,6 @@ script = ExtResource("14_face")
 camera = NodePath("../../../../Player/Camera3D")
 
 [node name="Line1" type="Label3D" parent="Quadron 3/Felix/TextNote/Label" unique_id=2100000006]
-no_depth_test = true
 text = "Digging something here"
 font_size = 24
 outline_size = 6
@@ -451,6 +451,7 @@ outline_size = 8
 
 [node name="Mia" parent="Quadron 5" unique_id=1517359090 instance=ExtResource("12_e0ngr")]
 transform = Transform3D(0.1993336, 0, 0.016313193, 0, 0.2, 0, -0.016313193, 0, 0.1993336, 2.664793, 0.30349603, 1.2036018)
+anim_name = "thinking"
 
 [node name="TextNote" type="Node3D" parent="Quadron 5/Mia" unique_id=1010101011]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.021995544, 1.9984629, -0.2687683)
@@ -462,7 +463,6 @@ camera = NodePath("../../../../Player/Camera3D")
 
 [node name="Line1" type="Label3D" parent="Quadron 5/Mia/TextNote/Label" unique_id=1010101031]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0)
-no_depth_test = true
 text = "I think the dancing guy"
 font_size = 24
 outline_size = 6
@@ -470,7 +470,6 @@ autowrap_mode = 3
 width = 466.0
 
 [node name="Line2" type="Label3D" parent="Quadron 5/Mia/TextNote/Label" unique_id=1010101032]
-no_depth_test = true
 text = "knows something about a"
 font_size = 24
 outline_size = 6
@@ -539,6 +538,7 @@ aabb = AABB(-0.38574788, -0.3838327, -0.2595128, 0.77149576, 0.7676654, 0.519025
 
 [node name="Nora" parent="Quadron 5" unique_id=555005386 instance=ExtResource("13_kn0ld")]
 transform = Transform3D(-0.19467978, 0, -0.045823395, 0, 0.2, 0, 0.045823395, 0, -0.19467978, 2.6735835, 0.30440894, 1.4494057)
+anim_name = "thinking"
 
 [node name="TextNote" type="Node3D" parent="Quadron 5/Nora" unique_id=1010101021]
 transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0.09526825, 1.8968629, -0.404747)
@@ -550,7 +550,6 @@ camera = NodePath("../../../../Player/Camera3D")
 
 [node name="Line1" type="Label3D" parent="Quadron 5/Nora/TextNote/Label" unique_id=1010101033]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.085, 0)
-no_depth_test = true
 text = "Yeah, I heard"
 font_size = 24
 outline_size = 6
@@ -559,7 +558,6 @@ width = 466.0
 
 [node name="Line2" type="Label3D" parent="Quadron 5/Nora/TextNote/Label" unique_id=1010101034]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.085, 0)
-no_depth_test = true
 text = "something like that too"
 font_size = 24
 outline_size = 6
@@ -670,7 +668,6 @@ camera = NodePath("../../../../Player/Camera3D")
 
 [node name="Line1" type="Label3D" parent="Quadron 10/Ben/TextNote/Label" unique_id=-2094967292]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.085, 0)
-no_depth_test = true
 text = "The step 2 code is"
 font_size = 24
 outline_size = 6
@@ -679,7 +676,6 @@ width = 466.0
 
 [node name="Line2" type="Label3D" parent="Quadron 10/Ben/TextNote/Label" unique_id=-2094967291]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.085, 0)
-no_depth_test = true
 text = "in Quadron 14"
 font_size = 24
 outline_size = 6
@@ -726,7 +722,6 @@ camera = NodePath("../../../../Player/Camera3D")
 
 [node name="Line1" type="Label3D" parent="Quadron 10/Carl/TextNote/Label" unique_id=-2094967282]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.085, 0)
-no_depth_test = true
 text = "You're drunk, that's not true"
 font_size = 24
 outline_size = 6
@@ -735,7 +730,6 @@ width = 466.0
 
 [node name="Line2" type="Label3D" parent="Quadron 10/Carl/TextNote/Label" unique_id=-2094967281]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.085, 0)
-no_depth_test = true
 text = "you're talking nonsense"
 font_size = 24
 outline_size = 6
@@ -871,6 +865,89 @@ text = "Quadron 15"
 font_size = 48
 outline_size = 8
 
+[node name="Code Hint Step 3" type="Node3D" parent="Quadron 15" unique_id=1229562954]
+transform = Transform3D(-7.168668e-08, 0, 1.64, 0, 1.64, 0, -1.64, 0, -7.168668e-08, -0.37138748, 0.24630666, 0.3391595)
+
+[node name="Label" type="Node3D" parent="Quadron 15/Code Hint Step 3" unique_id=1016428460 node_paths=PackedStringArray("camera")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.60524535, 0.3561975, 0.15362185)
+script = ExtResource("14_face")
+camera = NodePath("../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="Quadron 15/Code Hint Step 3/Label" unique_id=1856069289]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 1, -5.551115e-17, 0.512723, -0.0060859243)
+text = "Code for step 3 is simple:"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Line2" type="Label3D" parent="Quadron 15/Code Hint Step 3/Label" unique_id=434616409]
+transform = Transform3D(0.22749996, 0, 0, 0, 0.22749996, 0, 0, 0, 1, 0.008073717, 0.4605, 0)
+text = "count cars and place 4-digit code in the given order"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Line3" type="Label3D" parent="Quadron 15/Code Hint Step 3/Label" unique_id=1062969800]
+transform = Transform3D(0.22749996, 0, 0, 0, 0.22749996, 0, 0, 0, 1, -0.023240648, 0.39125213, -9.6458335e-09)
+modulate = Color(0.17431292, 0.4595191, 1, 1)
+text = "Police"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Line7" type="Label3D" parent="Quadron 15/Code Hint Step 3/Label" unique_id=1428453073]
+transform = Transform3D(0.22749996, 0, 0, 0, 0.22749996, 0, 0, 0, 1, 0.05199845, 0.39125213, -9.6458335e-09)
+modulate = Color(0.92082953, 0, 0.34449264, 1)
+text = "cars"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Line4" type="Label3D" parent="Quadron 15/Code Hint Step 3/Label" unique_id=160355458]
+transform = Transform3D(0.22749996, 0, 0, 0, 0.22749996, 0, 0, 0, 1, 0.011488222, 0.34575215, -9.6458335e-09)
+modulate = Color(0.78111225, 0, 0.18010086, 1)
+text = "SUVs"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Line5" type="Label3D" parent="Quadron 15/Code Hint Step 3/Label" unique_id=1027228353]
+transform = Transform3D(0.22749996, 0, 0, 0, 0.22749996, 0, 0, 0, 1, 0.011488222, 0.30025217, -9.6458335e-09)
+modulate = Color(0.2676634, 0.26072878, 1, 1)
+text = "Taxi cars"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Line6" type="Label3D" parent="Quadron 15/Code Hint Step 3/Label" unique_id=184481392]
+transform = Transform3D(0.22749996, 0, 0, 0, 0.22749996, 0, 0, 0, 1, 0.011488222, 0.2547522, -9.6458335e-09)
+modulate = Color(0.60588676, 0.32816547, 0.22215608, 1)
+text = "Brown Cars"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 15/Code Hint Step 3" unique_id=148634815]
+script = ExtResource("5_fo5ed")
+show_distance = 20.0
+
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="Quadron 15/Code Hint Step 3" unique_id=1090224489]
+transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 0.099217616, 0)
+aabb = AABB(-0.05651346, -0.020770429, -0.001, 0.11302692, 0.041540857, 0.002)
+
+[node name="RevealController" type="Node" parent="Quadron 15/Code Hint Step 3" unique_id=1278050675 node_paths=PackedStringArray("target")]
+script = ExtResource("11_reveal")
+trigger_code = "1572"
+target = NodePath("../ShowDistanceController")
+unlock_code = "3759"
+
 [node name="Quadron 16" type="Node3D" parent="." unique_id=1256496258]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.099999, 0, -12)
 
@@ -885,3 +962,200 @@ outline_size = 8
 
 [node name="CodeEntry" parent="." unique_id=1245595116 instance=ExtResource("10_code")]
 unique_name_in_owner = true
+
+[node name="Cars" type="Node3D" parent="." unique_id=875496855]
+
+[node name="SportsCar10" parent="Cars" unique_id=253023805 instance=ExtResource("4_pyn1s")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -0.90000004, 0.3, 2.1000001)
+
+[node name="SportsCar11" parent="Cars" unique_id=771997587 instance=ExtResource("4_pyn1s")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -0.90000004, 0.3, 12.1)
+
+[node name="SportsCar12" parent="Cars" unique_id=854104795 instance=ExtResource("4_pyn1s")]
+transform = Transform3D(-0.2, 0, 1.7484556e-08, 0, 0.2, 0, -1.7484556e-08, 0, -0.2, -7.34317, 0.30832338, 13.913251)
+
+[node name="SportsCar13" parent="Cars" unique_id=417771614 instance=ExtResource("4_pyn1s")]
+transform = Transform3D(-0.2, 0, 1.7484556e-08, 0, 0.2, 0, -1.7484556e-08, 0, -0.2, -15.34317, 0.30832338, 14.113252)
+
+[node name="SportsCar14" parent="Cars" unique_id=1478620181 instance=ExtResource("4_pyn1s")]
+transform = Transform3D(1.7881394e-08, 0, 0.2, 0, 0.2, 0, -0.2, 0, 1.7881394e-08, -11.94317, 0.30832338, 8.713251)
+
+[node name="SportsCar15" parent="Cars" unique_id=801811919 instance=ExtResource("4_pyn1s")]
+transform = Transform3D(-3.9683812e-10, 0, -0.2, 0, 0.2, 0, 0.2, 0, -3.9683812e-10, -11.383836, 0.30832338, 7.209262)
+
+[node name="SportsCar16" parent="Cars" unique_id=1106402602 instance=ExtResource("4_pyn1s")]
+transform = Transform3D(-1.7087718e-08, 0, 0.2, 0, 0.2, 0, -0.2, 0, -1.7087718e-08, -4.602344, 0.30832338, 0.7163342)
+
+[node name="SportsCar17" parent="Cars" unique_id=344809223 instance=ExtResource("4_pyn1s")]
+transform = Transform3D(-1.7087718e-08, 0, 0.2, 0, 0.2, 0, -0.2, 0, -1.7087718e-08, -6.273432, 0.30832338, -7.2656603)
+
+[node name="SportsCar18" parent="Cars" unique_id=1726704430 instance=ExtResource("4_pyn1s")]
+transform = Transform3D(0.2, 0, 8.34544e-09, 0, 0.2, 0, -8.34544e-09, 0, 0.2, -8.873431, 0.30832338, -5.66566)
+
+[node name="SportsCar19" parent="Cars" unique_id=647079892 instance=ExtResource("4_pyn1s")]
+transform = Transform3D(0.2, 0, 8.34544e-09, 0, 0.2, 0, -8.34544e-09, 0, 0.2, 7.0978165, 0.30832338, -2.0402434)
+
+[node name="SportsCar20" parent="Cars" unique_id=444060745 instance=ExtResource("4_pyn1s")]
+transform = Transform3D(-0.2, 0, -2.5829996e-08, 0, 0.2, 0, 2.5829996e-08, 0, -0.2, 8.652654, 0.30832338, -2.9583375)
+
+[node name="SportsCar21" parent="Cars" unique_id=2016907575 instance=ExtResource("4_pyn1s")]
+transform = Transform3D(-1.708772e-08, 0, 0.2, 0, 0.2, 0, -0.2, 0, -1.708772e-08, 11.131631, 0.30832338, 0.75025403)
+
+[node name="SportsCar22" parent="Cars" unique_id=2041806598 instance=ExtResource("4_pyn1s")]
+transform = Transform3D(-1.708772e-08, 0, 0.2, 0, 0.2, 0, -0.2, 0, -1.708772e-08, 11.637773, 0.30832338, 8.710489)
+
+[node name="SportsCar23" parent="Cars" unique_id=495199323 instance=ExtResource("4_pyn1s")]
+transform = Transform3D(0.2, 0, 8.345441e-09, 0, 0.2, 0, -8.345441e-09, 0, 0.2, 15.119419, 0.30832338, 9.425471)
+
+[node name="NormalCar1" parent="Cars" unique_id=761541025 instance=ExtResource("5_no8kt")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 15.1, 0.29999998, 5.8999996)
+
+[node name="NormalCar2" parent="Cars" unique_id=145599379 instance=ExtResource("5_no8kt")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 15.080001, 0.29999998, 4.8599997)
+
+[node name="NormalCar3" parent="Cars" unique_id=781681215 instance=ExtResource("5_no8kt")]
+transform = Transform3D(-8.742278e-09, 0, 0.2, 0, 0.2, 0, -0.2, 0, -8.742278e-09, 12.160001, 0.29999998, 0.7199992)
+
+[node name="NormalCar4" parent="Cars" unique_id=714555468 instance=ExtResource("5_no8kt")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 7.0800004, 0.29999998, -3.9000008)
+
+[node name="NormalCar5" parent="Cars" unique_id=1720488557 instance=ExtResource("5_no8kt")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -0.8982297, 0.29999998, -10.112742)
+
+[node name="NormalCar6" parent="Cars" unique_id=749174001 instance=ExtResource("5_no8kt")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -0.8982297, 0.29999998, -10.992744)
+
+[node name="NormalCar7" parent="Cars" unique_id=345313275 instance=ExtResource("5_no8kt")]
+transform = Transform3D(-8.742278e-09, 0, 0.2, 0, 0.2, 0, -0.2, 0, -8.742278e-09, -5.3982315, 0.29999998, -15.252743)
+
+[node name="NormalCar8" parent="Cars" unique_id=2058893176 instance=ExtResource("5_no8kt")]
+transform = Transform3D(-8.742278e-09, 0, 0.2, 0, 0.2, 0, -0.2, 0, -8.742278e-09, -10.487025, 0.29999998, -7.2353563)
+
+[node name="NormalCar9" parent="Cars" unique_id=407035873 instance=ExtResource("5_no8kt")]
+transform = Transform3D(2.6226834e-08, 0, -0.2, 0, 0.2, 0, 0.2, 0, 2.6226834e-08, -11.002456, 0.29999998, -0.79475796)
+
+[node name="NormalCar10" parent="Cars" unique_id=1059981293 instance=ExtResource("5_no8kt")]
+transform = Transform3D(0.2, 0, 3.4969112e-08, 0, 0.2, 0, -3.4969112e-08, 0, 0.2, -15.342455, 0.29999998, 1.9452425)
+
+[node name="NormalCar11" parent="Cars" unique_id=1046529996 instance=ExtResource("5_no8kt")]
+transform = Transform3D(0.2, 0, 3.4969112e-08, 0, 0.2, 0, -3.4969112e-08, 0, 0.2, -15.356953, 0.29999998, 13.210185)
+
+[node name="NormalCar12" parent="Cars" unique_id=49550014 instance=ExtResource("5_no8kt")]
+transform = Transform3D(-0.2, 0, -5.2453668e-08, 0, 0.2, 0, 5.2453668e-08, 0, -0.2, -8.919842, 0.29999998, 13.703117)
+
+[node name="Cop" parent="Cars" unique_id=1192015203 instance=ExtResource("18_0pcbe")]
+transform = Transform3D(-8.742278e-09, 0, -0.2, 0, 0.2, 0, 0.2, 0, -8.742278e-09, -6.3005843, 0.3082526, -8.814509)
+
+[node name="Cop2" parent="Cars" unique_id=1710459822 instance=ExtResource("18_0pcbe")]
+transform = Transform3D(-0.2, 0, 1.7484556e-08, 0, 0.2, 0, -1.7484556e-08, 0, -0.2, -15.34321, 0.3082526, -4.835823)
+
+[node name="Cop3" parent="Cars" unique_id=592961267 instance=ExtResource("18_0pcbe")]
+transform = Transform3D(-0.2, 0, 1.7484556e-08, 0, 0.2, 0, -1.7484556e-08, 0, -0.2, 0.6394163, 0.3082526, -6.4345093)
+
+[node name="SUV" parent="Cars" unique_id=441020568 instance=ExtResource("19_axeuq")]
+transform = Transform3D(-8.742278e-09, 0, -0.2, 0, 0.2, 0, 0.2, 0, -8.742278e-09, -3.8439536, 0.308618, -8.792397)
+
+[node name="SUV2" parent="Cars" unique_id=53562724 instance=ExtResource("19_axeuq")]
+transform = Transform3D(-8.742278e-09, 0, 0.2, 0, 0.2, 0, -0.2, 0, -8.742278e-09, -6.316241, 0.308618, -15.260838)
+
+[node name="SUV3" parent="Cars" unique_id=1140849176 instance=ExtResource("19_axeuq")]
+transform = Transform3D(-8.742278e-09, 0, 0.2, 0, 0.2, 0, -0.2, 0, -8.742278e-09, -14.916241, 0.308618, -15.260838)
+
+[node name="SUV4" parent="Cars" unique_id=1496278926 instance=ExtResource("19_axeuq")]
+transform = Transform3D(-0.2, 0, -1.7484556e-08, 0, 0.2, 0, 1.7484556e-08, 0, -0.2, 0.69259787, 0.308618, -2.498795)
+
+[node name="SUV5" parent="Cars" unique_id=1388560076 instance=ExtResource("19_axeuq")]
+transform = Transform3D(-0.2, 0, -1.7484556e-08, 0, 0.2, 0, 1.7484556e-08, 0, -0.2, -7.3074017, 0.308618, -2.6987944)
+
+[node name="SUV6" parent="Cars" unique_id=1552046233 instance=ExtResource("19_axeuq")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -8.907401, 0.308618, 5.901206)
+
+[node name="SUV7" parent="Cars" unique_id=973316866 instance=ExtResource("19_axeuq")]
+transform = Transform3D(-0.2, 0, 1.7484556e-08, 0, 0.2, 0, -1.7484556e-08, 0, -0.2, 0.66489124, 0.308618, 13.174697)
+
+[node name="Taxi" parent="Cars" unique_id=885332160 instance=ExtResource("20_1cojt")]
+transform = Transform3D(-8.742278e-09, 0, -0.2, 0, 0.2, 0, 0.2, 0, -8.742278e-09, -2.9449604, 0.30717757, -8.796693)
+
+[node name="Taxi3" parent="Cars" unique_id=482360137 instance=ExtResource("20_1cojt")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 7.0550394, 0.30717757, -2.9966922)
+
+[node name="Taxi4" parent="Cars" unique_id=1681396121 instance=ExtResource("20_1cojt")]
+transform = Transform3D(-0.2, 0, 1.7484556e-08, 0, 0.2, 0, -1.7484556e-08, 0, -0.2, 8.65504, 0.30717757, -3.9966922)
+
+[node name="Taxi5" parent="Cars" unique_id=1088564102 instance=ExtResource("20_1cojt")]
+transform = Transform3D(-0.2, 0, 1.7484556e-08, 0, 0.2, 0, -1.7484556e-08, 0, -0.2, 8.655041, 0.30717757, -10.396692)
+
+[node name="Taxi2" parent="Cars" unique_id=30617885 instance=ExtResource("20_1cojt")]
+transform = Transform3D(-8.742278e-09, 0, 0.2, 0, 0.2, 0, -0.2, 0, -8.742278e-09, -2.861606, 0.30717745, 0.70713913)
+
+[node name="SportsCar" parent="Cars" unique_id=1920120367 instance=ExtResource("21_yq1aw")]
+transform = Transform3D(-8.742278e-09, 0, 0.2, 0, 0.2, 0, -0.2, 0, -8.742278e-09, -1.9550663, 0.307057, 0.7172597)
+
+[node name="SportsCar2" parent="Cars" unique_id=1370017996 instance=ExtResource("21_yq1aw")]
+transform = Transform3D(-8.742278e-09, 0, 0.2, 0, 0.2, 0, -0.2, 0, -8.742278e-09, -3.7550664, 0.307057, 0.71725976)
+
+[node name="SportsCar3" parent="Cars" unique_id=246471789 instance=ExtResource("21_yq1aw")]
+transform = Transform3D(-8.742278e-09, 0, 0.2, 0, 0.2, 0, -0.2, 0, -8.742278e-09, 5.644934, 0.307057, 0.71725935)
+
+[node name="SportsCar4" parent="Cars" unique_id=169684404 instance=ExtResource("21_yq1aw")]
+transform = Transform3D(2.6226834e-08, 0, -0.2, 0, 0.2, 0, 0.2, 0, 2.6226834e-08, 11.836471, 0.307057, 7.176504)
+
+[node name="SportsCar5" parent="Cars" unique_id=1650055352 instance=ExtResource("21_yq1aw")]
+transform = Transform3D(2.6226834e-08, 0, -0.2, 0, 0.2, 0, 0.2, 0, 2.6226834e-08, 11.836472, 0.307057, 15.176504)
+
+[node name="SportsCar6" parent="Cars" unique_id=971427541 instance=ExtResource("21_yq1aw")]
+transform = Transform3D(0.2, 0, 3.4969112e-08, 0, 0.2, 0, -3.4969112e-08, 0, 0.2, 7.0861897, 0.307057, 12.413794)
+
+[node name="SportsCar7" parent="Cars" unique_id=231750197 instance=ExtResource("21_yq1aw")]
+transform = Transform3D(2.6226834e-08, 0, -0.2, 0, 0.2, 0, 0.2, 0, 2.6226834e-08, -12.313812, 0.307057, 7.213797)
+
+[node name="SportsCar8" parent="Cars" unique_id=2134415827 instance=ExtResource("21_yq1aw")]
+transform = Transform3D(2.6226834e-08, 0, -0.2, 0, 0.2, 0, 0.2, 0, 2.6226834e-08, -11.913814, 0.307057, -0.7862029)
+
+[node name="SportsCar9" parent="Cars" unique_id=656961569 instance=ExtResource("21_yq1aw")]
+transform = Transform3D(2.6226834e-08, 0, -0.2, 0, 0.2, 0, 0.2, 0, 2.6226834e-08, 1.7141805, 0.307057, -7.2577467)
+
+[node name="NormalCar13" parent="Cars" unique_id=799507330 instance=ExtResource("24_xbk3s")]
+transform = Transform3D(-8.742278e-09, 0, 0.2, 0, 0.2, 0, -0.2, 0, -8.742278e-09, -13.827033, 0.3108443, 15.1536665)
+
+[node name="NormalCar14" parent="Cars" unique_id=1375437606 instance=ExtResource("24_xbk3s")]
+transform = Transform3D(-8.742278e-09, 0, 0.2, 0, 0.2, 0, -0.2, 0, -8.742278e-09, -6.6270328, 0.3108443, 15.1536665)
+
+[node name="NormalCar15" parent="Cars" unique_id=356278753 instance=ExtResource("24_xbk3s")]
+transform = Transform3D(-8.742278e-09, 0, 0.2, 0, 0.2, 0, -0.2, 0, -8.742278e-09, -6.427033, 0.3108443, 8.753666)
+
+[node name="NormalCar16" parent="Cars" unique_id=630186521 instance=ExtResource("24_xbk3s")]
+transform = Transform3D(-0.2, 0, -1.7484556e-08, 0, 0.2, 0, 1.7484556e-08, 0, -0.2, -7.3524375, 0.3108443, 6.164322)
+
+[node name="NormalCar17" parent="Cars" unique_id=413432032 instance=ExtResource("24_xbk3s")]
+transform = Transform3D(-8.742278e-09, 0, 0.2, 0, 0.2, 0, -0.2, 0, -8.742278e-09, -12.227034, 0.3108443, 0.7003834)
+
+[node name="NormalCar18" parent="Cars" unique_id=2105057272 instance=ExtResource("24_xbk3s")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -8.870249, 0.3108443, -2.1129215)
+
+[node name="NormalCar19" parent="Cars" unique_id=511267183 instance=ExtResource("24_xbk3s")]
+transform = Transform3D(-0.2, 0, -1.7484556e-08, 0, 0.2, 0, 1.7484556e-08, 0, -0.2, -15.317408, 0.3108443, -3.7859855)
+
+[node name="NormalCar20" parent="Cars" unique_id=808122045 instance=ExtResource("24_xbk3s")]
+transform = Transform3D(-8.742278e-09, 0, 0.2, 0, 0.2, 0, -0.2, 0, -8.742278e-09, -12.621324, 0.3108443, -7.2280216)
+
+[node name="NormalCar21" parent="Cars" unique_id=1392095597 instance=ExtResource("24_xbk3s")]
+transform = Transform3D(-0.2, 0, -1.7484556e-08, 0, 0.2, 0, 1.7484556e-08, 0, -0.2, -15.349379, 0.3108443, -9.689663)
+
+[node name="NormalCar22" parent="Cars" unique_id=1275816752 instance=ExtResource("24_xbk3s")]
+transform = Transform3D(2.6226834e-08, 0, -0.2, 0, 0.2, 0, 0.2, 0, 2.6226834e-08, -12.173754, 0.3108443, -8.815833)
+
+[node name="NormalCar23" parent="Cars" unique_id=1253389429 instance=ExtResource("24_xbk3s")]
+transform = Transform3D(-8.742278e-09, 0, 0.2, 0, 0.2, 0, -0.2, 0, -8.742278e-09, -12.376226, 0.3108443, -15.273649)
+
+[node name="NormalCar24" parent="Cars" unique_id=653353692 instance=ExtResource("24_xbk3s")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -0.87790585, 0.3108443, -13.515333)
+
+[node name="NormalCar25" parent="Cars" unique_id=1268876373 instance=ExtResource("24_xbk3s")]
+transform = Transform3D(-0.2, 0, 1.7484556e-08, 0, 0.2, 0, -1.7484556e-08, 0, -0.2, -7.357035, 0.3108443, -11.586514)
+
+[node name="NormalCar26" parent="Cars" unique_id=76524087 instance=ExtResource("24_xbk3s")]
+transform = Transform3D(-8.742278e-09, 0, -0.2, 0, 0.2, 0, 0.2, 0, -8.742278e-09, -4.7570367, 0.3108443, 7.213486)
+
+[node name="NormalCar27" parent="Cars" unique_id=1157836804 instance=ExtResource("24_xbk3s")]
+transform = Transform3D(3.7252903e-09, 0, 0.19999999, 0, 0.2, 0, -0.19999999, 0, 3.7252903e-09, -1.8902259, 0.3108443, 8.709555)

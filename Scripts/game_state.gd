@@ -9,7 +9,7 @@ extends Node
 signal code_accepted(code: String)
 signal code_unlocked(code: String)
 
-var available_codes: Array[String] = ["9812","1572"]
+var available_codes: Array[String] = ["9812"]
 var accepted_codes: Array[String] = []
 
 func is_available(code: String) -> bool:

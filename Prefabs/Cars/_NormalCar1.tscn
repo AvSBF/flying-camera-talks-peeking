@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://barjdv1323qpu" path="res://Models/Cars/NormalCar1.fbx" id="1_car"]
+
+[node name="NormalCar1" instance=ExtResource("1_car")]
+scale = Vector3(0.2, 0.2, 0.2)

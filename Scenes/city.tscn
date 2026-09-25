@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://hwk60bj17hkg" path="res://Models/KayKit/CityBuilder/box_A.gltf" id="m_box_A"]
 [ext_resource type="PackedScene" uid="uid://c702brcul7r5j" path="res://Models/KayKit/CityBuilder/box_B.gltf" id="m_box_B"]
-[ext_resource type="PackedScene" uid="uid://lsrvqy52s5dk" path="res://Models/KayKit/CityBuilder/bush.gltf" id="m_bush"]
 [ext_resource type="PackedScene" uid="uid://o42hnpm8ydrr" path="res://Models/KayKit/CityBuilder/road_junction.gltf" id="m_road_junction"]
 [ext_resource type="PackedScene" uid="uid://cctg8dlo0fhmw" path="res://Models/KayKit/CityBuilder/road_straight.gltf" id="m_road_straight"]
 [ext_resource type="PackedScene" uid="uid://83iwn7dulb04" path="res://Models/KayKit/CityBuilder/trash_A.gltf" id="m_trash_A"]
@@ -551,9 +550,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6, 0, 2.4)
 
 [node name="Prop_trash_B_10" parent="Props" unique_id=700000439 instance=ExtResource("m_trash_B")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.9, 0, 2)
-
-[node name="Prop_bush_11" parent="Props" unique_id=700000440 instance=ExtResource("m_bush")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, -2.5)
 
 [node name="Col_Prop_watertower_6" type="StaticBody3D" parent="." unique_id=7300573]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 7)
