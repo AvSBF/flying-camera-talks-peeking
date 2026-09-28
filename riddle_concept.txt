@@ -33,6 +33,14 @@ Carl: "You're drunk, that's not true / you're talking nonsense"
 Police / Hazmat / Firefighters / Doctors.
 по моделям: 2 полицейских, 9 хазматов, 8 пожарных, 9 докторов -> код 2989.
 
+фейковые подсказки шага 4 (появляются вместе с вечеринкой, группа party_signs):
+- "The Count sign is upside down - read it bottom to top" + "No, it's not.
+  Read it as written." — сбивает порядок счёта (перевёрнутый дал бы 9892).
+- "Party moved to Quadron 9 - road blocked" + "Somebody's been drinking again." —
+  ложный маршрут (на дороге у Quadron 6).
+- афиша "Counted at 21:40: Police 5 / Hazmat 3 / Firefighters 9 / Doctors 8 = 5398"
+  + "They counted before everyone came. Recount yourself." — ложные цифры.
+
 шаг 5 (не начат):
 после ввода 2989 ничего не происходит.
 следующий шаг цепляется так же: RevealController c trigger_code = "2989",
