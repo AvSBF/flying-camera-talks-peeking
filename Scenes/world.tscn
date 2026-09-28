@@ -24,6 +24,17 @@
 [ext_resource type="PackedScene" path="res://Prefabs/Cars/Taxi.tscn" id="20_1cojt"]
 [ext_resource type="PackedScene" path="res://Prefabs/Cars/SportsCar.tscn" id="21_yq1aw"]
 [ext_resource type="PackedScene" path="res://Prefabs/Cars/_NormalCar2.tscn" id="24_xbk3s"]
+[ext_resource type="PackedScene" path="res://Prefabs/Characters/Character_29.tscn" id="30_guide"]
+[ext_resource type="PackedScene" path="res://Prefabs/Characters/Character_17_Police.tscn" id="31_pol17"]
+[ext_resource type="PackedScene" path="res://Prefabs/Characters/Character_18_Police.tscn" id="32_pol18"]
+[ext_resource type="PackedScene" path="res://Prefabs/Characters/Character_23_Firefighter.tscn" id="33_fire23"]
+[ext_resource type="PackedScene" path="res://Prefabs/Characters/Character_24_Firefighter.tscn" id="34_fire24"]
+[ext_resource type="PackedScene" path="res://Prefabs/Characters/Character_25_Doctor.tscn" id="35_doc25"]
+[ext_resource type="PackedScene" path="res://Prefabs/Characters/Character_26_Doctor.tscn" id="36_doc26"]
+[ext_resource type="PackedScene" path="res://Prefabs/Characters/Character_27_HM.tscn" id="37_hm27"]
+[ext_resource type="PackedScene" path="res://Prefabs/Characters/Character_28_HM.tscn" id="38_hm28"]
+[ext_resource type="PackedScene" path="res://Prefabs/Characters/Character_27_Female_HM.tscn" id="39_hm27f"]
+[ext_resource type="PackedScene" path="res://Prefabs/Characters/Character_28_Female_HM.tscn" id="40_hm28f"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_night"]
 sky_top_color = Color(0.008, 0.014, 0.045, 1)
@@ -84,6 +95,13 @@ _data = {
 }
 point_count = 4
 
+[sub_resource type="Curve3D" id="Curve3D_follow"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -1.7, 0, -2.45, 0, 0, 0, 0, 0, 0, 0, 0, -2.5, 0, 0, 0, 0, 0, 0, 1.7, 0, -2.45, 0, 0, 0, 0, 0, 0, 2.2, 0, -1.5, 0, 0, 0, 0, 0, 0, 2.2414641, 0.27514648, 2.7377687, 0, 0, 0, 0, 0, 0, 5.0203075, 0.30517578, 2.8288784, 0, 0, 0, 0, 0, 0, 5.306096, 0.30517578, 3.0415978, 0, 0, 0, 0, 0, 0, 7.4528675, 0.30517578, 3.0359032, 0, 0, 0, 0, 0, 0, 10.771177, 0.3050537, 3.0252535, 0, 0, 0, 0, 0, 0, 14.7452, 0.3050537, 3.0000846, 0, 0, 0, 0, 0, 0, 14.738559, 0.3050537, 0.30347562, 0, 0, 0, 0, 0, 0, 14.710607, 0.3050537, -3.0837235, 0, 0, 0, 0, 0, 0, 13.382228, 0.3050537, -3.063798, 0, 0, 0, 0, 0, 0, 13.116552, 0.3050537, -2.8246899, 0, 0, 0, 0, 0, 0, 10.785248, 0.3050537, -2.8047643, 0, 0, 0, 0, 0, 0, 10.519572, 0.3050537, -2.984095, 0, 0, 0, 0, 0, 0, 8.892308, 0.3050537, -2.9641695, 0, 0, 0, 0, 0, 0, 5.1949644, 0.3050537, -2.9540381, 0, 0, 0, 0, 0, 0, 5.1703568, 0.3050537, -4.98625, 0, 0, 0, 0, 0, 0, 2.7825227, 0.3050537, -5.0414066, 0, 0, 0, 0, 0, 0, -1.1428366, 0.3050537, -5.067974, 0, 0, 0, 0, 0, 0, -1.1895542, 0.3050537, -6.943017, 0, 0, 0, 0, 0, 0, 0.5107708, 0.3050537, -7.567355, 0, 0, 0, 0, 0, 0, -0.007296562, 0.3050537, -8.118632, 0, 0, 0, 0, 0, 0, -1.003581, 0.3050537, -8.098706),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 25
+
 [node name="World" type="Node3D" unique_id=1859424905]
 
 [node name="Floor" parent="." unique_id=1654059541 instance=ExtResource("1_a02cp")]
@@ -91,7 +109,7 @@ transform = Transform3D(15.1, 0, 0, 0, 15.1, 0, 0, 0, 15.1, -0.001, -0.75, 0.002
 
 [node name="Player" parent="." unique_id=660651051 instance=ExtResource("2_go701")]
 unique_name_in_owner = true
-transform = Transform3D(-0.013041766, 0, 0.99991494, 0, 1, 0, -0.99991494, 0, -0.013041766, 7.7107267, 0.81059825, 13.060835)
+transform = Transform3D(-0.013041766, 0, 0.99991494, 0, 1, 0, -0.99991494, 0, -0.013041766, 0.01036787, 0.81059825, -0.5615711)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1480149869]
 environment = SubResource("Environment_night")
@@ -607,6 +625,706 @@ text = "Quadron 6"
 font_size = 48
 outline_size = 8
 
+[node name="Party" type="Node3D" parent="Quadron 6" unique_id=-1694967276]
+
+[node name="Dancer_01" parent="Quadron 6/Party" unique_id=-1694967195 instance=ExtResource("31_pol17")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0.226274, 0.26, 0)
+anim_name = "excited"
+
+[node name="Profession" type="Node3D" parent="Quadron 6/Party/Dancer_01" unique_id=-1694967194]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, 0)
+
+[node name="Label" type="Node3D" parent="Quadron 6/Party/Dancer_01/Profession" unique_id=-1694967193 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="Quadron 6/Party/Dancer_01/Profession/Label" unique_id=-1694967192]
+text = "I'm a cop"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 6/Party/Dancer_01/Profession" unique_id=-1694967191 groups=["party_signs"]]
+script = ExtResource("5_fo5ed")
+show_distance = 1.5
+active = false
+
+[node name="Dancer_02" parent="Quadron 6/Party" unique_id=-1694967190 instance=ExtResource("37_hm27")]
+transform = Transform3D(-0.147474, 0, -0.135098, 0, 0.2, 0, 0.135098, 0, -0.147474, 0.044234, 0.26, -0.504027)
+anim_name = "dance"
+
+[node name="Profession" type="Node3D" parent="Quadron 6/Party/Dancer_02" unique_id=-1694967189]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, 0)
+
+[node name="Label" type="Node3D" parent="Quadron 6/Party/Dancer_02/Profession" unique_id=-1694967188 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="Quadron 6/Party/Dancer_02/Profession/Label" unique_id=-1694967187]
+text = "I'm with hazmat"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 6/Party/Dancer_02/Profession" unique_id=-1694967186 groups=["party_signs"]]
+script = ExtResource("5_fo5ed")
+show_distance = 1.5
+active = false
+
+[node name="Dancer_03" parent="Quadron 6/Party" unique_id=-1694967185 instance=ExtResource("33_fire23")]
+transform = Transform3D(0.017485, 0, 0.199234, 0, 0.2, 0, -0.199234, 0, 0.017485, 0.876342, 0.26, 0.320039)
+anim_name = "dance"
+
+[node name="Profession" type="Node3D" parent="Quadron 6/Party/Dancer_03" unique_id=-1694967184]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, 0)
+
+[node name="Label" type="Node3D" parent="Quadron 6/Party/Dancer_03/Profession" unique_id=-1694967183 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="Quadron 6/Party/Dancer_03/Profession/Label" unique_id=-1694967182]
+text = "I'm a firefighter"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 6/Party/Dancer_03/Profession" unique_id=-1694967181 groups=["party_signs"]]
+script = ExtResource("5_fo5ed")
+show_distance = 1.5
+active = false
+
+[node name="Dancer_04" parent="Quadron 6/Party" unique_id=-1694967180 instance=ExtResource("35_doc25")]
+transform = Transform3D(0.121688, 0, -0.15872, 0, 0.2, 0, 0.15872, 0, 0.121688, 1.148331, 0.26, -0.252457)
+anim_name = "dance"
+
+[node name="Profession" type="Node3D" parent="Quadron 6/Party/Dancer_04" unique_id=-1694967179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, 0)
+
+[node name="Label" type="Node3D" parent="Quadron 6/Party/Dancer_04/Profession" unique_id=-1694967178 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="Quadron 6/Party/Dancer_04/Profession/Label" unique_id=-1694967177]
+text = "I'm a cop"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 6/Party/Dancer_04/Profession" unique_id=-1694967176 groups=["party_signs"]]
+script = ExtResource("5_fo5ed")
+show_distance = 1.5
+active = false
+
+[node name="Dancer_05" parent="Quadron 6/Party" unique_id=-1694967175 instance=ExtResource("32_pol18")]
+transform = Transform3D(-0.196943, 0, 0.034836, 0, 0.2, 0, -0.034836, 0, -0.196943, -0.161903, 0.26, -1.249395)
+anim_name = "excited"
+
+[node name="Profession" type="Node3D" parent="Quadron 6/Party/Dancer_05" unique_id=-1694967174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, 0)
+
+[node name="Label" type="Node3D" parent="Quadron 6/Party/Dancer_05/Profession" unique_id=-1694967173 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="Quadron 6/Party/Dancer_05/Profession/Label" unique_id=-1694967172]
+text = "I'm a cop"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 6/Party/Dancer_05/Profession" unique_id=-1694967171 groups=["party_signs"]]
+script = ExtResource("5_fo5ed")
+show_distance = 1.5
+active = false
+
+[node name="Dancer_06" parent="Quadron 6/Party" unique_id=-1694967170 instance=ExtResource("38_hm28")]
+transform = Transform3D(0.168751, 0, 0.107346, 0, 0.2, 0, -0.107346, 0, 0.168751, -1.337513, 0.26, 0.05531)
+anim_name = "dance"
+
+[node name="Profession" type="Node3D" parent="Quadron 6/Party/Dancer_06" unique_id=-1694967169]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, 0)
+
+[node name="Label" type="Node3D" parent="Quadron 6/Party/Dancer_06/Profession" unique_id=-1694967168 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="Quadron 6/Party/Dancer_06/Profession/Label" unique_id=-1694967167]
+text = "I'm a doctor"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 6/Party/Dancer_06/Profession" unique_id=-1694967166 groups=["party_signs"]]
+script = ExtResource("5_fo5ed")
+show_distance = 1.5
+active = false
+
+[node name="Dancer_07" parent="Quadron 6/Party" unique_id=-1694967165 instance=ExtResource("34_fire24")]
+transform = Transform3D(-0.051921, 0, -0.193143, 0, 0.2, 0, 0.193143, 0, -0.051921, -0.065272, 0.26, 1.411573)
+anim_name = "dance"
+
+[node name="Profession" type="Node3D" parent="Quadron 6/Party/Dancer_07" unique_id=-1694967164]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, 0)
+
+[node name="Label" type="Node3D" parent="Quadron 6/Party/Dancer_07/Profession" unique_id=-1694967163 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="Quadron 6/Party/Dancer_07/Profession/Label" unique_id=-1694967162]
+text = "I'm a firefighter"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 6/Party/Dancer_07/Profession" unique_id=-1694967161 groups=["party_signs"]]
+script = ExtResource("5_fo5ed")
+show_distance = 1.5
+active = false
+
+[node name="Dancer_08" parent="Quadron 6/Party" unique_id=-1694967160 instance=ExtResource("36_doc26")]
+transform = Transform3D(-0.092181, 0, 0.17749, 0, 0.2, 0, -0.17749, 0, -0.092181, 1.470528, 0.26, 0.197857)
+anim_name = "dance"
+
+[node name="Profession" type="Node3D" parent="Quadron 6/Party/Dancer_08" unique_id=-1694967159]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, 0)
+
+[node name="Label" type="Node3D" parent="Quadron 6/Party/Dancer_08/Profession" unique_id=-1694967158 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="Quadron 6/Party/Dancer_08/Profession/Label" unique_id=-1694967157]
+text = "I'm a doctor"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 6/Party/Dancer_08/Profession" unique_id=-1694967156 groups=["party_signs"]]
+script = ExtResource("5_fo5ed")
+show_distance = 1.5
+active = false
+
+[node name="Dancer_09" parent="Quadron 6/Party" unique_id=-1694967155 instance=ExtResource("39_hm27f")]
+transform = Transform3D(0.187864, 0, -0.068608, 0, 0.2, 0, 0.068608, 0, 0.187864, -1.245975, 0.26, 0.866917)
+anim_name = "excited"
+
+[node name="Profession" type="Node3D" parent="Quadron 6/Party/Dancer_09" unique_id=-1694967154]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, 0)
+
+[node name="Label" type="Node3D" parent="Quadron 6/Party/Dancer_09/Profession" unique_id=-1694967153 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="Quadron 6/Party/Dancer_09/Profession/Label" unique_id=-1694967152]
+text = "I'm with hazmat"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 6/Party/Dancer_09/Profession" unique_id=-1694967151 groups=["party_signs"]]
+script = ExtResource("5_fo5ed")
+show_distance = 1.5
+active = false
+
+[node name="Dancer_10" parent="Quadron 6/Party" unique_id=-1694967150 instance=ExtResource("33_fire23")]
+transform = Transform3D(-0.184869, 0, -0.076311, 0, 0.2, 0, 0.076311, 0, -0.184869, 0.340472, 0.26, -1.513433)
+anim_name = "dance"
+
+[node name="Profession" type="Node3D" parent="Quadron 6/Party/Dancer_10" unique_id=-1694967149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, 0)
+
+[node name="Label" type="Node3D" parent="Quadron 6/Party/Dancer_10/Profession" unique_id=-1694967148 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="Quadron 6/Party/Dancer_10/Profession/Label" unique_id=-1694967147]
+text = "I'm with hazmat"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 6/Party/Dancer_10/Profession" unique_id=-1694967146 groups=["party_signs"]]
+script = ExtResource("5_fo5ed")
+show_distance = 1.5
+active = false
+
+[node name="Dancer_11" parent="Quadron 6/Party" unique_id=-1694967145 instance=ExtResource("35_doc25")]
+transform = Transform3D(0.084769, 0, 0.181147, 0, 0.2, 0, -0.181147, 0, 0.084769, 0.787494, 0.26, 1.374283)
+anim_name = "dance"
+
+[node name="Profession" type="Node3D" parent="Quadron 6/Party/Dancer_11" unique_id=-1694967144]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, 0)
+
+[node name="Label" type="Node3D" parent="Quadron 6/Party/Dancer_11/Profession" unique_id=-1694967143 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="Quadron 6/Party/Dancer_11/Profession/Label" unique_id=-1694967142]
+text = "I'm a doctor"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 6/Party/Dancer_11/Profession" unique_id=-1694967141 groups=["party_signs"]]
+script = ExtResource("5_fo5ed")
+show_distance = 1.5
+active = false
+
+[node name="Dancer_12" parent="Quadron 6/Party" unique_id=-1694967140 instance=ExtResource("40_hm28f")]
+transform = Transform3D(0.059857, 0, -0.190833, 0, 0.2, 0, 0.190833, 0, 0.059857, -1.539476, 0.26, -0.491135)
+anim_name = "dance"
+
+[node name="Profession" type="Node3D" parent="Quadron 6/Party/Dancer_12" unique_id=-1694967139]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, 0)
+
+[node name="Label" type="Node3D" parent="Quadron 6/Party/Dancer_12/Profession" unique_id=-1694967138 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="Quadron 6/Party/Dancer_12/Profession/Label" unique_id=-1694967137]
+text = "I'm with hazmat"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 6/Party/Dancer_12/Profession" unique_id=-1694967136 groups=["party_signs"]]
+script = ExtResource("5_fo5ed")
+show_distance = 1.5
+active = false
+
+[node name="Dancer_13" parent="Quadron 6/Party" unique_id=-1694967135 instance=ExtResource("34_fire24")]
+transform = Transform3D(-0.173042, 0, 0.100282, 0, 0.2, 0, -0.100282, 0, -0.173042, 1.495405, 0.26, -0.690915)
+anim_name = "excited"
+
+[node name="Profession" type="Node3D" parent="Quadron 6/Party/Dancer_13" unique_id=-1694967134]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, 0)
+
+[node name="Label" type="Node3D" parent="Quadron 6/Party/Dancer_13/Profession" unique_id=-1694967133 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="Quadron 6/Party/Dancer_13/Profession/Label" unique_id=-1694967132]
+text = "I'm a firefighter"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 6/Party/Dancer_13/Profession" unique_id=-1694967131 groups=["party_signs"]]
+script = ExtResource("5_fo5ed")
+show_distance = 1.5
+active = false
+
+[node name="Dancer_14" parent="Quadron 6/Party" unique_id=-1694967130 instance=ExtResource("36_doc26")]
+transform = Transform3D(0.195335, 0, 0.042944, 0, 0.2, 0, -0.042944, 0, 0.195335, -0.647847, 0.26, 1.547997)
+anim_name = "dance"
+
+[node name="Profession" type="Node3D" parent="Quadron 6/Party/Dancer_14" unique_id=-1694967129]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, 0)
+
+[node name="Label" type="Node3D" parent="Quadron 6/Party/Dancer_14/Profession" unique_id=-1694967128 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="Quadron 6/Party/Dancer_14/Profession/Label" unique_id=-1694967127]
+text = "I'm a firefighter"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 6/Party/Dancer_14/Profession" unique_id=-1694967126 groups=["party_signs"]]
+script = ExtResource("5_fo5ed")
+show_distance = 1.5
+active = false
+
+[node name="Dancer_15" parent="Quadron 6/Party" unique_id=-1694967125 instance=ExtResource("37_hm27")]
+transform = Transform3D(-0.115026, 0, -0.163612, 0, 0.2, 0, 0.163612, 0, -0.115026, -0.578189, 0.26, -1.607513)
+anim_name = "dance"
+
+[node name="Profession" type="Node3D" parent="Quadron 6/Party/Dancer_15" unique_id=-1694967124]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, 0)
+
+[node name="Label" type="Node3D" parent="Quadron 6/Party/Dancer_15/Profession" unique_id=-1694967123 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="Quadron 6/Party/Dancer_15/Profession/Label" unique_id=-1694967122]
+text = "I'm with hazmat"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 6/Party/Dancer_15/Profession" unique_id=-1694967121 groups=["party_signs"]]
+script = ExtResource("5_fo5ed")
+show_distance = 1.5
+active = false
+
+[node name="Dancer_16" parent="Quadron 6/Party" unique_id=-1694967120 instance=ExtResource("33_fire23")]
+transform = Transform3D(-0.025702, 0, 0.198342, 0, 0.2, 0, -0.198342, 0, -0.025702, 1.538499, 0.26, 0.808592)
+anim_name = "dance"
+
+[node name="Profession" type="Node3D" parent="Quadron 6/Party/Dancer_16" unique_id=-1694967119]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, 0)
+
+[node name="Label" type="Node3D" parent="Quadron 6/Party/Dancer_16/Profession" unique_id=-1694967118 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="Quadron 6/Party/Dancer_16/Profession/Label" unique_id=-1694967117]
+text = "I'm a firefighter"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 6/Party/Dancer_16/Profession" unique_id=-1694967116 groups=["party_signs"]]
+script = ExtResource("5_fo5ed")
+show_distance = 1.5
+active = false
+
+[node name="Dancer_17" parent="Quadron 6/Party" unique_id=-1694967115 instance=ExtResource("35_doc25")]
+transform = Transform3D(0.15293, 0, -0.128889, 0, 0.2, 0, 0.128889, 0, 0.15293, -1.708885, 0.26, 0.450457)
+anim_name = "excited"
+
+[node name="Profession" type="Node3D" parent="Quadron 6/Party/Dancer_17" unique_id=-1694967114]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, 0)
+
+[node name="Label" type="Node3D" parent="Quadron 6/Party/Dancer_17/Profession" unique_id=-1694967113 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="Quadron 6/Party/Dancer_17/Profession/Label" unique_id=-1694967112]
+text = "I'm a doctor"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 6/Party/Dancer_17/Profession" unique_id=-1694967111 groups=["party_signs"]]
+script = ExtResource("5_fo5ed")
+show_distance = 1.5
+active = false
+
+[node name="Dancer_18" parent="Quadron 6/Party" unique_id=-1694967110 instance=ExtResource("38_hm28")]
+transform = Transform3D(-0.199829, 0, -0.008264, 0, 0.2, 0, 0.008264, 0, -0.199829, 0.971342, 0.26, -1.51066)
+anim_name = "dance"
+
+[node name="Profession" type="Node3D" parent="Quadron 6/Party/Dancer_18" unique_id=-1694967109]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, 0)
+
+[node name="Label" type="Node3D" parent="Quadron 6/Party/Dancer_18/Profession" unique_id=-1694967108 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="Quadron 6/Party/Dancer_18/Profession/Label" unique_id=-1694967107]
+text = "I'm a doctor"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 6/Party/Dancer_18/Profession" unique_id=-1694967106 groups=["party_signs"]]
+script = ExtResource("5_fo5ed")
+show_distance = 1.5
+active = false
+
+[node name="Dancer_19" parent="Quadron 6/Party" unique_id=-1694967105 instance=ExtResource("34_fire24")]
+transform = Transform3D(0.141766, 0, 0.141076, 0, 0.2, 0, -0.141076, 0, 0.141766, -1.46434, 0.26, -1.134067)
+anim_name = "dance"
+
+[node name="Profession" type="Node3D" parent="Quadron 6/Party/Dancer_19" unique_id=-1694967104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, 0)
+
+[node name="Label" type="Node3D" parent="Quadron 6/Party/Dancer_19/Profession" unique_id=-1694967103 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="Quadron 6/Party/Dancer_19/Profession/Label" unique_id=-1694967102]
+text = "I'm a firefighter"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 6/Party/Dancer_19/Profession" unique_id=-1694967101 groups=["party_signs"]]
+script = ExtResource("5_fo5ed")
+show_distance = 1.5
+active = false
+
+[node name="Dancer_20" parent="Quadron 6/Party" unique_id=-1694967100 instance=ExtResource("36_doc26")]
+transform = Transform3D(-0.009238, 0, -0.199787, 0, 0.2, 0, 0.199787, 0, -0.009238, -1.294746, 0.26, 1.399583)
+anim_name = "dance"
+
+[node name="Profession" type="Node3D" parent="Quadron 6/Party/Dancer_20" unique_id=-1694967099]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, 0)
+
+[node name="Label" type="Node3D" parent="Quadron 6/Party/Dancer_20/Profession" unique_id=-1694967098 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="Quadron 6/Party/Dancer_20/Profession/Label" unique_id=-1694967097]
+text = "I'm a doctor"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 6/Party/Dancer_20/Profession" unique_id=-1694967096 groups=["party_signs"]]
+script = ExtResource("5_fo5ed")
+show_distance = 1.5
+active = false
+
+[node name="Dancer_21" parent="Quadron 6/Party" unique_id=-1694967095 instance=ExtResource("39_hm27f")]
+transform = Transform3D(-0.128142, 0, 0.153557, 0, 0.2, 0, -0.153557, 0, -0.128142, 1.316621, 0.26, 1.451382)
+anim_name = "excited"
+
+[node name="Profession" type="Node3D" parent="Quadron 6/Party/Dancer_21" unique_id=-1694967094]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, 0)
+
+[node name="Label" type="Node3D" parent="Quadron 6/Party/Dancer_21/Profession" unique_id=-1694967093 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="Quadron 6/Party/Dancer_21/Profession/Label" unique_id=-1694967092]
+text = "I'm with hazmat"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 6/Party/Dancer_21/Profession" unique_id=-1694967091 groups=["party_signs"]]
+script = ExtResource("5_fo5ed")
+show_distance = 1.5
+active = false
+
+[node name="Dancer_22" parent="Quadron 6/Party" unique_id=-1694967090 instance=ExtResource("33_fire23")]
+transform = Transform3D(0.198214, 0, -0.026669, 0, 0.2, 0, 0.026669, 0, 0.198214, 1.602016, 0.26, -1.215873)
+anim_name = "dance"
+
+[node name="Profession" type="Node3D" parent="Quadron 6/Party/Dancer_22" unique_id=-1694967089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, 0)
+
+[node name="Label" type="Node3D" parent="Quadron 6/Party/Dancer_22/Profession" unique_id=-1694967088 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="Quadron 6/Party/Dancer_22/Profession/Label" unique_id=-1694967087]
+text = "I'm a firefighter"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 6/Party/Dancer_22/Profession" unique_id=-1694967086 groups=["party_signs"]]
+script = ExtResource("5_fo5ed")
+show_distance = 1.5
+active = false
+
+[node name="Dancer_23" parent="Quadron 6/Party" unique_id=-1694967085 instance=ExtResource("35_doc25")]
+transform = Transform3D(-0.164172, 0, -0.114226, 0, 0.2, 0, 0.114226, 0, -0.164172, -1.097943, 0.26, -1.744741)
+anim_name = "dance"
+
+[node name="Profession" type="Node3D" parent="Quadron 6/Party/Dancer_23" unique_id=-1694967084]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, 0)
+
+[node name="Label" type="Node3D" parent="Quadron 6/Party/Dancer_23/Profession" unique_id=-1694967083 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="Quadron 6/Party/Dancer_23/Profession/Label" unique_id=-1694967082]
+text = "I'm a doctor"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 6/Party/Dancer_23/Profession" unique_id=-1694967081 groups=["party_signs"]]
+script = ExtResource("5_fo5ed")
+show_distance = 1.5
+active = false
+
+[node name="Dancer_24" parent="Quadron 6/Party" unique_id=-1694967080 instance=ExtResource("40_hm28f")]
+transform = Transform3D(0.043896, 0, 0.195123, 0, 0.2, 0, -0.195123, 0, 0.043896, 2.011956, 0.26, 0.551394)
+anim_name = "dance"
+
+[node name="Profession" type="Node3D" parent="Quadron 6/Party/Dancer_24" unique_id=-1694967079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, 0)
+
+[node name="Label" type="Node3D" parent="Quadron 6/Party/Dancer_24/Profession" unique_id=-1694967078 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="Quadron 6/Party/Dancer_24/Profession/Label" unique_id=-1694967077]
+text = "I'm with hazmat"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 6/Party/Dancer_24/Profession" unique_id=-1694967076 groups=["party_signs"]]
+script = ExtResource("5_fo5ed")
+show_distance = 1.5
+active = false
+
+[node name="Dancer_25" parent="Quadron 6/Party" unique_id=-1694967075 instance=ExtResource("34_fire24")]
+transform = Transform3D(0.099436, 0, -0.173529, 0, 0.2, 0, 0.173529, 0, 0.099436, -1.877723, 0.26, 0.963616)
+anim_name = "excited"
+
+[node name="Profession" type="Node3D" parent="Quadron 6/Party/Dancer_25" unique_id=-1694967074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, 0)
+
+[node name="Label" type="Node3D" parent="Quadron 6/Party/Dancer_25/Profession" unique_id=-1694967073 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="Quadron 6/Party/Dancer_25/Profession/Label" unique_id=-1694967072]
+text = "I'm a firefighter"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 6/Party/Dancer_25/Profession" unique_id=-1694967071 groups=["party_signs"]]
+script = ExtResource("5_fo5ed")
+show_distance = 1.5
+active = false
+
+[node name="Dancer_26" parent="Quadron 6/Party" unique_id=-1694967070 instance=ExtResource("36_doc26")]
+transform = Transform3D(-0.190539, 0, 0.060787, 0, 0.2, 0, -0.060787, 0, -0.190539, 0.742046, 0.26, -2.001541)
+anim_name = "dance"
+
+[node name="Profession" type="Node3D" parent="Quadron 6/Party/Dancer_26" unique_id=-1694967069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, 0)
+
+[node name="Label" type="Node3D" parent="Quadron 6/Party/Dancer_26/Profession" unique_id=-1694967068 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="Quadron 6/Party/Dancer_26/Profession/Label" unique_id=-1694967067]
+text = "I'm a doctor"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 6/Party/Dancer_26/Profession" unique_id=-1694967066 groups=["party_signs"]]
+script = ExtResource("5_fo5ed")
+show_distance = 1.5
+active = false
+
+[node name="Dancer_27" parent="Quadron 6/Party" unique_id=-1694967065 instance=ExtResource("37_hm27")]
+transform = Transform3D(0.181558, 0, 0.083885, 0, 0.2, 0, -0.083885, 0, 0.181558, 0.813853, 0.26, 1.999211)
+anim_name = "dance"
+
+[node name="Profession" type="Node3D" parent="Quadron 6/Party/Dancer_27" unique_id=-1694967064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, 0)
+
+[node name="Label" type="Node3D" parent="Quadron 6/Party/Dancer_27/Profession" unique_id=-1694967063 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="Quadron 6/Party/Dancer_27/Profession/Label" unique_id=-1694967062]
+text = "I'm with hazmat"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 6/Party/Dancer_27/Profession" unique_id=-1694967061 groups=["party_signs"]]
+script = ExtResource("5_fo5ed")
+show_distance = 1.5
+active = false
+
+[node name="Dancer_28" parent="Quadron 6/Party" unique_id=-1694967060 instance=ExtResource("35_doc25")]
+transform = Transform3D(-0.077212, 0, -0.184495, 0, 0.2, 0, 0.184495, 0, -0.077212, -1.971876, 0.26, -0.934509)
+anim_name = "dance"
+
+[node name="Profession" type="Node3D" parent="Quadron 6/Party/Dancer_28" unique_id=-1694967059]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, 0)
+
+[node name="Label" type="Node3D" parent="Quadron 6/Party/Dancer_28/Profession" unique_id=-1694967058 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="Quadron 6/Party/Dancer_28/Profession/Label" unique_id=-1694967057]
+text = "I'm a doctor"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 6/Party/Dancer_28/Profession" unique_id=-1694967056 groups=["party_signs"]]
+script = ExtResource("5_fo5ed")
+show_distance = 1.5
+active = false
+
+[node name="Count" type="Node3D" parent="Quadron 6" unique_id=-1694967275]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -2.9)
+
+[node name="Label" type="Node3D" parent="Quadron 6/Count" unique_id=-1694967274 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="Quadron 6/Count/Label" unique_id=-1694967273]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 0)
+text = "Count in this order:"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Line2" type="Label3D" parent="Quadron 6/Count/Label" unique_id=-1694967272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0)
+modulate = Color(0.35, 0.55, 1, 1)
+text = "Police"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Line3" type="Label3D" parent="Quadron 6/Count/Label" unique_id=-1694967271]
+modulate = Color(1, 0.8, 0.15, 1)
+text = "Hazmat"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Line4" type="Label3D" parent="Quadron 6/Count/Label" unique_id=-1694967270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.17, 0)
+modulate = Color(1, 0.25, 0.2, 1)
+text = "Firefighters"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Line5" type="Label3D" parent="Quadron 6/Count/Label" unique_id=-1694967269]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.34, 0)
+text = "Doctors"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 6/Count" unique_id=-1694967268 groups=["party_signs"]]
+script = ExtResource("5_fo5ed")
+show_distance = 3.0
+active = false
+
 [node name="Quadron 7" type="Node3D" parent="." unique_id=373449395]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9000006, 0, -4)
 
@@ -816,6 +1534,93 @@ aabb = AABB(-0.38574788, -0.3838327, -0.2595128, 0.77149576, 0.7676654, 0.519025
 [node name="Around the park" type="Path3D" parent="Quadron 11" unique_id=1940201109]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.491747, 0.44642267, -2.4727678)
 curve = SubResource("Curve3D_k7acu")
+
+[node name="Guide" parent="Quadron 11" unique_id=-1694967295 instance=ExtResource("30_guide")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -1.7, 0.26, -2.45)
+anim_name = "thinking"
+
+[node name="FollowMe" type="Node3D" parent="Quadron 11/Guide" unique_id=-1694967294]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, 0)
+
+[node name="Label" type="Node3D" parent="Quadron 11/Guide/FollowMe" unique_id=-1694967293 node_paths=PackedStringArray("camera")]
+transform = Transform3D(3.2500002, 0, 0, 0, 3.2500002, 0, 0, 0, 1, 0, 0.50000024, 0)
+script = ExtResource("14_face")
+camera = NodePath("../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="Quadron 11/Guide/FollowMe/Label" unique_id=-1694967292]
+text = "Follow Me"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 11/Guide/FollowMe" unique_id=-1694967291]
+script = ExtResource("5_fo5ed")
+show_distance = 100.0
+active = false
+
+[node name="PathWalker" type="Node" parent="Quadron 11/Guide" unique_id=-1694967290 node_paths=PackedStringArray("path")]
+script = ExtResource("9_walker")
+path = NodePath("../../FollowPath")
+speed = 0.315
+
+[node name="CodeListener" type="Node" parent="Quadron 11/Guide" unique_id=-1694967289]
+script = ExtResource("9_ikia7")
+needed_code = "3759"
+
+[node name="Name" type="Node3D" parent="Quadron 11/Guide" unique_id=-1694967267]
+transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 0.7511624, 0)
+
+[node name="Background" type="MeshInstance3D" parent="Quadron 11/Guide/Name" unique_id=-1694967266]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.099999905, 0)
+material_override = SubResource("mat_note")
+mesh = SubResource("QuadMesh_8j60k")
+
+[node name="Label" type="Label3D" parent="Quadron 11/Guide/Name" unique_id=-1694967265]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.099999905, -0.01)
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 1, 0, 1)
+text = "Oscar"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 11/Guide/Name" unique_id=-1694967264]
+script = ExtResource("5_fo5ed")
+show_distance = 5.0
+
+[node name="FollowPath" type="Path3D" parent="Quadron 11" unique_id=-1694967288]
+curve = SubResource("Curve3D_follow")
+
+[node name="PartySign" type="Node3D" parent="Quadron 11" unique_id=-1694967287]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.421134, 0.9, -8)
+
+[node name="Label" type="Node3D" parent="Quadron 11/PartySign" unique_id=-1694967286]
+
+[node name="Line1" type="Label3D" parent="Quadron 11/PartySign/Label" unique_id=-1694967285]
+text = "Party At Quadron 6 tonight"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 11/PartySign" unique_id=-1694967284 groups=["party_signs"]]
+script = ExtResource("5_fo5ed")
+show_distance = 4.0
+active = false
+
+[node name="FollowMeReveal" type="Node" parent="Quadron 11" unique_id=-1694967283 node_paths=PackedStringArray("target")]
+script = ExtResource("11_reveal")
+trigger_code = "3759"
+target = NodePath("../Guide/FollowMe/ShowDistanceController")
+
+[node name="PartyReveal" type="Node" parent="Quadron 11" unique_id=-1694967282 node_paths=PackedStringArray("source")]
+script = ExtResource("11_reveal")
+source = NodePath("../Guide/PathWalker")
+target_group = &"party_signs"
+unlock_code = "2989"
 
 [node name="Quadron 12" type="Node3D" parent="." unique_id=675397242]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0999994, 0, -12)

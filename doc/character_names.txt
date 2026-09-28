@@ -14,5 +14,8 @@ Nora   | Quadron 5/Nora      | Character_Female_12         | поддакива�
 Lena   | Quadron 11/Lena     | Character_13                | ходит по кругу в парке (Quadron 11)
 Ben    | Quadron 10/Ben      | Character_Male_33           | пьяный, врёт про код в Quadron 14
 Carl   | Quadron 10/Carl     | Character_Male_34           | не верит Ben, "ты говоришь бред"
+Oscar  | Quadron 11/Guide    | Character_29                | "Follow Me": после кода 3759 ведёт к вечеринке в Quadron 6
 
-ЗАНЯТЫЕ ИМЕНА: Jimmy, Gared, Sophie, Felix, Mia, Nora, Lena, Ben, Carl
+Примечание: 28 танцующих на вечеринке в Quadron 6/Party — без имён (только таблички "I'm ...").
+
+ЗАНЯТЫЕ ИМЕНА: Jimmy, Gared, Sophie, Felix, Mia, Nora, Lena, Ben, Carl, Oscar
