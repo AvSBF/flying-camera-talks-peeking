@@ -13,7 +13,7 @@ signal code_accepted(code: String)
 signal code_unlocked(code: String)
 
 # Все коды игры — для тестового режима и как шпаргалка.
-const ALL_CODES := ["9812", "1572", "3759", "2989"]
+const ALL_CODES := ["9812", "1572", "3759", "2989", "6143"]
 
 var available_codes: Array[String] = ["9812"]
 var accepted_codes: Array[String] = []

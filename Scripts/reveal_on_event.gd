@@ -22,6 +22,8 @@ class_name RevealOnEvent
 @export var start_hidden: bool = true
 # Код, который станет доступным для ввода после события ("" — ничего не открывать).
 @export var unlock_code: String = ""
+# Кого отправить в путь после события ("" — никого не запускать).
+@export var start_walker: PathWalker
 
 var _done := false
 
@@ -48,6 +50,8 @@ func _on_trigger() -> void:
 	_set_revealed(true)
 	for n in get_tree().get_nodes_in_group(target_group):
 		_reveal_node(n, true)
+	if start_walker:
+		start_walker.allow_movement()
 	if unlock_code != "":
 		GameState.unlock_code(unlock_code)
 

@@ -35,6 +35,7 @@
 [ext_resource type="PackedScene" path="res://Prefabs/Characters/Character_28_HM.tscn" id="38_hm28"]
 [ext_resource type="PackedScene" path="res://Prefabs/Characters/Character_27_Female_HM.tscn" id="39_hm27f"]
 [ext_resource type="PackedScene" path="res://Prefabs/Characters/Character_28_Female_HM.tscn" id="40_hm28f"]
+[ext_resource type="PackedScene" path="res://Prefabs/Characters/Character_Male_35.tscn" id="41_pass"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_night"]
 sky_top_color = Color(0.008, 0.014, 0.045, 1)
@@ -101,6 +102,20 @@ _data = {
 "tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 }
 point_count = 25
+
+[sub_resource type="Curve3D" id="Curve3D_taxi"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 7.88, 0.305, 5.96, 0, 0, 0, 0, 0, 0, 7.7889833, 0.305, -8.313057, 0, 0, 0, 0, 0, 0, -0.734378, 0.305, -8.290302, 0, 0, 0, 0, 0, 0, -0.6433612, 0.305, 8.346829, 0, 0, 0, 0, 0, 0, 6.221322, 0.305, 8.301321),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[sub_resource type="Curve3D" id="Curve3D_passenger"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 6.55, 0.305, 8.72, 0, 0, 0, 0, 0, 0, 8.674894, 0.305, 8.771968, 0, 0, 0, 0, 0, 0, 8.692966, 0.305, 12.165338, 0, 0, 0, 0, 0, 0, 8.702017, 0.305, 15.123795, 0, 0, 0, 0, 0, 0, 2.6905317, 0.305, 15.151505, 0, 0, 0, 0, 0, 0, 2.7025902, 0.305, 13.15752, 0, 0, 0, 0, 0, 0, 4.121864, 0.3050537, 12.28683),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 7
 
 [node name="World" type="Node3D" unique_id=1859424905]
 
@@ -1500,6 +1515,34 @@ script = ExtResource("5_fo5ed")
 show_distance = 2.5
 active = false
 
+[node name="TaxiHint" type="Node3D" parent="Quadron 6" unique_id=-1694966988]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 1, -3.2)
+
+[node name="Label" type="Node3D" parent="Quadron 6/TaxiHint" unique_id=-1694966987 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="Quadron 6/TaxiHint/Label" unique_id=-1694966986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.085, 0)
+text = "The code just left on the night taxi."
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Line2" type="Label3D" parent="Quadron 6/TaxiHint/Label" unique_id=-1694966985]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.085, 0)
+text = "Follow the moving one!"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 6/TaxiHint" unique_id=-1694966984]
+script = ExtResource("5_fo5ed")
+show_distance = 3.0
+active = false
+
 [node name="Quadron 7" type="Node3D" parent="." unique_id=373449395]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9000006, 0, -4)
 
@@ -2139,3 +2182,86 @@ transform = Transform3D(-8.742278e-09, 0, -0.2, 0, 0.2, 0, 0.2, 0, -8.742278e-09
 
 [node name="NormalCar27" parent="Cars" unique_id=1157836804 instance=ExtResource("24_xbk3s")]
 transform = Transform3D(3.7252903e-09, 0, 0.19999999, 0, 0.2, 0, -0.19999999, 0, 3.7252903e-09, -1.8902259, 0.3108443, 8.709555)
+
+[node name="NightTaxi" parent="." unique_id=-1694966996 instance=ExtResource("20_1cojt")]
+transform = Transform3D(-0.2, 0, 0, 0, 0.2, 0, 0, 0, -0.2, 8.244075, 0.305, 6.096528)
+
+[node name="PathWalker" type="Node" parent="NightTaxi" unique_id=-1694966995 node_paths=PackedStringArray("path")]
+script = ExtResource("9_walker")
+path = NodePath("../../NightTaxiPath")
+speed = 1.6
+follow_height = true
+
+[node name="CodeListener" type="Node" parent="NightTaxi" unique_id=-1694966994]
+script = ExtResource("9_ikia7")
+needed_code = "2989"
+
+[node name="TaxiSign" type="Node3D" parent="NightTaxi" unique_id=-1694966993]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+
+[node name="Label" type="Node3D" parent="NightTaxi/TaxiSign" unique_id=-1694966992 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="NightTaxi/TaxiSign/Label" unique_id=-1694966991]
+text = "Night Taxi"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="NightTaxi/TaxiSign" unique_id=-1694966990]
+script = ExtResource("5_fo5ed")
+show_distance = 3.0
+
+[node name="NightTaxiPath" type="Path3D" parent="." unique_id=-1694966989]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.31856728, 0, 0)
+curve = SubResource("Curve3D_taxi")
+
+[node name="CodeStep5" type="Node3D" parent="." unique_id=-1694966983]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8773, 0.85, 11.9557)
+
+[node name="Label" type="Node3D" parent="CodeStep5" unique_id=-1694966982 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="CodeStep5/Label" unique_id=-1694966981]
+text = "Step 5 code: 6143"
+font_size = 48
+outline_size = 8
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="CodeStep5" unique_id=-1694966980]
+script = ExtResource("5_fo5ed")
+show_distance = 4.0
+active = false
+
+[node name="TaxiHintReveal" type="Node" parent="." unique_id=-1694966979 node_paths=PackedStringArray("target")]
+script = ExtResource("11_reveal")
+trigger_code = "2989"
+target = NodePath("../Quadron 6/TaxiHint/ShowDistanceController")
+
+[node name="Passenger" parent="." unique_id=-1694966976 instance=ExtResource("41_pass")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 6.55, 0.305, 8.72)
+anim_name = "thinking"
+
+[node name="PathWalker" type="Node" parent="Passenger" unique_id=-1694966975 node_paths=PackedStringArray("path")]
+script = ExtResource("9_walker")
+path = NodePath("../../PassengerPath")
+speed = 0.7
+
+[node name="PassengerPath" type="Path3D" parent="." unique_id=-1694966974]
+curve = SubResource("Curve3D_passenger")
+
+[node name="TaxiDropoffReveal" type="Node" parent="." unique_id=-1694966978 node_paths=PackedStringArray("source", "target", "start_walker")]
+script = ExtResource("11_reveal")
+source = NodePath("../NightTaxi/PathWalker")
+target = NodePath("../Passenger")
+start_walker = NodePath("../Passenger/PathWalker")
+
+[node name="PassengerReveal" type="Node" parent="." unique_id=-1694966973 node_paths=PackedStringArray("source", "target")]
+script = ExtResource("11_reveal")
+source = NodePath("../Passenger/PathWalker")
+target = NodePath("../CodeStep5/ShowDistanceController")
+unlock_code = "6143"
