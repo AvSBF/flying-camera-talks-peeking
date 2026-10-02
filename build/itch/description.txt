@@ -1,0 +1,49 @@
+FLYING CAMERA TALKS PEEKING
+===========================
+
+A short night-time puzzle walk. You fly a tiny camera over a miniature city,
+peek at its people, collect 4-digit codes and follow the chain to the end.
+
+Genre:  puzzle / exploration
+Length: ~15-25 minutes
+Made with: Godot 4.7 (Web build)
+
+CONTROLS
+--------
+W A S D / Q E - fly
+Shift         - sprint
+Mouse         - look around
+Mouse wheel   - zoom
+G             - open code entry (Enter to submit)
+
+BUILD
+-----
+Windows build:    build/windows/FlyingCameraTalksPeeking.exe  (single file)
+Distribution zip: build/FlyingCameraTalksPeeking_Windows.zip
+For itch.io: upload the zip as a downloadable file (Windows).
+Optional web build: build/web/ - zip the CONTENTS and upload as an HTML game,
+then check "This file will be played in the browser".
+
+SCREENSHOTS (build/itch/screenshots/)
+-------------------------------------
+01_menu.png      - main menu
+02_city.png      - the city at night
+03_party.png     - the park party (step 4)
+04_windows.png   - blinking windows puzzle (step 6)
+05_finale.png    - the finale crowd on the road (step 8)
+06_scare.png     - the finale scare
+
+DESCRIPTION FOR THE PAGE (copy this)
+------------------------------------
+A tiny night city, some locked doors and a flying camera that sees too much.
+
+Fly through the streets, follow the people you meet, solve small puzzles
+(counting cars, watching windows, peeking at strangers) and type in the
+4-digit codes you find. The last one is... not what you expect.
+
+- A short atmospheric code-hunt in a miniature neon city.
+- No dialogue trees, no combat - just observation and curiosity.
+- Mouse + WASD controls. Windows build (browser version also available).
+
+Made in Godot. Feedback is very welcome - if something feels boring or too
+hard, tell me!

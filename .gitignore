@@ -1,3 +1,9 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# build outputs (раздаются отдельно, exe > 100 MB не влезает в GitHub)
+build/web/
+build/windows/
+build/*.zip
+build/*.exe

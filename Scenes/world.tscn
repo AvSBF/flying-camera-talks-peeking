@@ -36,6 +36,15 @@
 [ext_resource type="PackedScene" path="res://Prefabs/Characters/Character_27_Female_HM.tscn" id="39_hm27f"]
 [ext_resource type="PackedScene" path="res://Prefabs/Characters/Character_28_Female_HM.tscn" id="40_hm28f"]
 [ext_resource type="PackedScene" path="res://Prefabs/Characters/Character_Male_35.tscn" id="41_pass"]
+[ext_resource type="Script" uid="uid://c23xv51pb6xjq" path="res://Scripts/blink_window.gd" id="42_blink"]
+[ext_resource type="Script" uid="uid://c6oro6tkue2bt" path="res://Scripts/peek_watch.gd" id="43_peek"]
+[ext_resource type="PackedScene" path="res://Prefabs/Characters/Character_30.tscn" id="44_act1"]
+[ext_resource type="PackedScene" path="res://Prefabs/Characters/Character_31.tscn" id="45_act2"]
+[ext_resource type="PackedScene" path="res://Prefabs/Characters/Character_32.tscn" id="46_act3"]
+[ext_resource type="PackedScene" path="res://Prefabs/Characters/Character_33_Female.tscn" id="47_act4"]
+[ext_resource type="PackedScene" path="res://Prefabs/Characters/Character_Female_02.tscn" id="48_act5"]
+[ext_resource type="Script" path="res://Scripts/finale_sequence.gd" id="49_finale"]
+[ext_resource type="Script" path="res://Scripts/screen_fade.gd" id="50_fade"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_night"]
 sky_top_color = Color(0.008, 0.014, 0.045, 1)
@@ -117,6 +126,52 @@ _data = {
 }
 point_count = 7
 
+[sub_resource type="QuadMesh" id="QuadMesh_window"]
+size = Vector2(0.22, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="mat_win_green"]
+shading_mode = 0
+albedo_color = Color(0.1, 0.9, 0.25, 1)
+
+[sub_resource type="StandardMaterial3D" id="mat_win_off"]
+shading_mode = 0
+albedo_color = Color(0.04, 0.05, 0.07, 1)
+
+[sub_resource type="StandardMaterial3D" id="mat_win_yellow"]
+shading_mode = 0
+albedo_color = Color(1, 0.85, 0.1, 1)
+
+[sub_resource type="StandardMaterial3D" id="mat_win_blue"]
+shading_mode = 0
+albedo_color = Color(0.25, 0.5, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="mat_win_red"]
+shading_mode = 0
+albedo_color = Color(1, 0.2, 0.15, 1)
+
+[sub_resource type="Gradient" id="Gradient_glow"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_glow"]
+gradient = SubResource("Gradient_glow")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="QuadMesh" id="QuadMesh_glow"]
+size = Vector2(0.5, 0.6)
+
+[sub_resource type="StandardMaterial3D" id="mat_glow"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+albedo_texture = SubResource("GradientTexture2D_glow")
+albedo_color = Color(1, 0.85, 0.5, 0.22)
+billboard_mode = 1
+
 [node name="World" type="Node3D" unique_id=1859424905]
 
 [node name="Floor" parent="." unique_id=1654059541 instance=ExtResource("1_a02cp")]
@@ -124,7 +179,7 @@ transform = Transform3D(15.1, 0, 0, 0, 15.1, 0, 0, 0, 15.1, -0.001, -0.75, 0.002
 
 [node name="Player" parent="." unique_id=660651051 instance=ExtResource("2_go701")]
 unique_name_in_owner = true
-transform = Transform3D(-0.013041766, 0, 0.99991494, 0, 1, 0, -0.99991494, 0, -0.013041766, 0.01036787, 0.81059825, -0.5615711)
+transform = Transform3D(-0.013041766, 0, 0.99991494, 0, 1, 0, -0.99991494, 0, -0.013041766, -8.063875, 0.81059825, -8.012722)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1480149869]
 environment = SubResource("Environment_night")
@@ -1864,6 +1919,61 @@ text = "Quadron 13"
 font_size = 48
 outline_size = 8
 
+[node name="BlinkHint" type="Node3D" parent="Quadron 13" unique_id=-1694966950]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 1.2, -0.04)
+
+[node name="Label" type="Node3D" parent="Quadron 13/BlinkHint" unique_id=-1694966949 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="Quadron 13/BlinkHint/Label" unique_id=-1694966948]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 0)
+text = "Count the blinking windows:"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Line2" type="Label3D" parent="Quadron 13/BlinkHint/Label" unique_id=-1694966947]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0)
+modulate = Color(0.2, 1, 0.3, 1)
+text = "Green"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Line3" type="Label3D" parent="Quadron 13/BlinkHint/Label" unique_id=-1694966946]
+modulate = Color(1, 0.85, 0.15, 1)
+text = "Yellow"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Line4" type="Label3D" parent="Quadron 13/BlinkHint/Label" unique_id=-1694966945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.17, 0)
+modulate = Color(0.3, 0.55, 1, 1)
+text = "Blue"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Line5" type="Label3D" parent="Quadron 13/BlinkHint/Label" unique_id=-1694966944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.34, 0)
+modulate = Color(1, 0.3, 0.2, 1)
+text = "Red"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 13/BlinkHint" unique_id=-1694966943 groups=["blink_step6"]]
+script = ExtResource("5_fo5ed")
+show_distance = 5.0
+active = false
+
 [node name="Quadron 14" type="Node3D" parent="." unique_id=786015106]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.099999, 0, 4)
 
@@ -1982,6 +2092,53 @@ modulate = Color(1, 1, 0, 1)
 text = "Quadron 16"
 font_size = 48
 outline_size = 8
+
+[node name="PeekHint" type="Node3D" parent="Quadron 16" unique_id=-1694966936]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 1.9, -0.04)
+
+[node name="Label" type="Node3D" parent="Quadron 16/PeekHint" unique_id=-1694966935 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="Quadron 16/PeekHint/Label" unique_id=-1694966934]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.085, 0)
+text = "Someone is watching you from these windows."
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Line2" type="Label3D" parent="Quadron 16/PeekHint/Label" unique_id=-1694966933]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.085, 0)
+text = "Hold him in your camera!"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 16/PeekHint" unique_id=-1694966932]
+script = ExtResource("5_fo5ed")
+show_distance = 5.0
+active = false
+
+[node name="CodeStep7" type="Node3D" parent="Quadron 16" unique_id=-1694966931]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 1, -0.04)
+
+[node name="Label" type="Node3D" parent="Quadron 16/CodeStep7" unique_id=-1694966930 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="Quadron 16/CodeStep7/Label" unique_id=-1694966929]
+text = "Step 7 code: 7831"
+font_size = 48
+outline_size = 8
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 16/CodeStep7" unique_id=-1694966928]
+script = ExtResource("5_fo5ed")
+show_distance = 5.0
+active = false
 
 [node name="CodeEntry" parent="." unique_id=1245595116 instance=ExtResource("10_code")]
 unique_name_in_owner = true
@@ -2265,3 +2422,589 @@ script = ExtResource("11_reveal")
 source = NodePath("../Passenger/PathWalker")
 target = NodePath("../CodeStep5/ShowDistanceController")
 unlock_code = "6143"
+
+[node name="BlinkWindows" type="Node3D" parent="." unique_id=-1694966966]
+visible = false
+
+[node name="Win_01" type="MeshInstance3D" parent="BlinkWindows" unique_id=-1694966965]
+transform = Transform3D(-5.2154064e-08, 0, -1, 0, 1, 0, 1, 0, -5.2154064e-08, -14.715961, 1.4640259, 11.373585)
+mesh = SubResource("QuadMesh_window")
+script = ExtResource("42_blink")
+on_material = SubResource("mat_win_green")
+off_material = SubResource("mat_win_off")
+
+[node name="Win_02" type="MeshInstance3D" parent="BlinkWindows" unique_id=-1694966964]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -14.727352, 2.1346133, 11.772853)
+mesh = SubResource("QuadMesh_window")
+script = ExtResource("42_blink")
+on_material = SubResource("mat_win_green")
+off_material = SubResource("mat_win_off")
+phase = 0.55
+
+[node name="Win_03" type="MeshInstance3D" parent="BlinkWindows" unique_id=-1694966963]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -11.916157, 1.4427441, 9.348619)
+mesh = SubResource("QuadMesh_window")
+script = ExtResource("42_blink")
+on_material = SubResource("mat_win_green")
+off_material = SubResource("mat_win_off")
+phase = 1.1
+
+[node name="Win_04" type="MeshInstance3D" parent="BlinkWindows" unique_id=-1694966962]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -12.315571, 1.4522656, 9.36278)
+mesh = SubResource("QuadMesh_window")
+script = ExtResource("42_blink")
+on_material = SubResource("mat_win_yellow")
+off_material = SubResource("mat_win_off")
+phase = 1.65
+
+[node name="Win_05" type="MeshInstance3D" parent="BlinkWindows" unique_id=-1694966961]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9.515732, 0.6490185, 9.550391)
+mesh = SubResource("QuadMesh_window")
+script = ExtResource("42_blink")
+on_material = SubResource("mat_win_green")
+off_material = SubResource("mat_win_off")
+phase = 2.2
+
+[node name="Win_06" type="MeshInstance3D" parent="BlinkWindows" unique_id=-1694966960]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9.5342865, 1.4550977, 10.358008)
+mesh = SubResource("QuadMesh_window")
+script = ExtResource("42_blink")
+on_material = SubResource("mat_win_yellow")
+off_material = SubResource("mat_win_off")
+phase = 2.75
+
+[node name="Win_07" type="MeshInstance3D" parent="BlinkWindows" unique_id=-1694966959]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -14.718306, 1.4471387, 12.15971)
+mesh = SubResource("QuadMesh_window")
+script = ExtResource("42_blink")
+on_material = SubResource("mat_win_yellow")
+off_material = SubResource("mat_win_off")
+phase = 3.3
+
+[node name="Win_08" type="MeshInstance3D" parent="BlinkWindows" unique_id=-1694966958]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -14.717085, 1.4342237, 13.155468)
+mesh = SubResource("QuadMesh_window")
+script = ExtResource("42_blink")
+on_material = SubResource("mat_win_blue")
+off_material = SubResource("mat_win_off")
+phase = 3.85
+
+[node name="Win_09" type="MeshInstance3D" parent="BlinkWindows" unique_id=-1694966957]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9.5433855, 1.4413037, 12.3484)
+mesh = SubResource("QuadMesh_window")
+script = ExtResource("42_blink")
+on_material = SubResource("mat_win_yellow")
+off_material = SubResource("mat_win_off")
+phase = 4.4
+
+[node name="Win_10" type="MeshInstance3D" parent="BlinkWindows" unique_id=-1694966956]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9.538869, 1.4618115, 11.553877)
+mesh = SubResource("QuadMesh_window")
+script = ExtResource("42_blink")
+on_material = SubResource("mat_win_blue")
+off_material = SubResource("mat_win_off")
+phase = 4.95
+
+[node name="Win_11" type="MeshInstance3D" parent="BlinkWindows" unique_id=-1694966955]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -14.694502, 1.4384717, 14.747107)
+mesh = SubResource("QuadMesh_window")
+script = ExtResource("42_blink")
+on_material = SubResource("mat_win_blue")
+off_material = SubResource("mat_win_off")
+phase = 5.5
+
+[node name="Win_12" type="MeshInstance3D" parent="BlinkWindows" unique_id=-1694966954]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -14.715864, 1.4459424, 14.355505)
+mesh = SubResource("QuadMesh_window")
+script = ExtResource("42_blink")
+on_material = SubResource("mat_win_red")
+off_material = SubResource("mat_win_off")
+phase = 6.05
+
+[node name="Win_13" type="MeshInstance3D" parent="BlinkWindows" unique_id=-1694966953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.922886, 1.4468701, 14.542883)
+mesh = SubResource("QuadMesh_window")
+script = ExtResource("42_blink")
+on_material = SubResource("mat_win_red")
+off_material = SubResource("mat_win_off")
+phase = 6.6
+
+[node name="Win_14" type="MeshInstance3D" parent="BlinkWindows" unique_id=-1694966952]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.127033, 2.122798, 14.521643)
+mesh = SubResource("QuadMesh_window")
+script = ExtResource("42_blink")
+on_material = SubResource("mat_win_red")
+off_material = SubResource("mat_win_off")
+phase = 7.15
+
+[node name="Win_15" type="MeshInstance3D" parent="BlinkWindows" unique_id=-1694966951]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9.545761, 1.432295, 14.753042)
+mesh = SubResource("QuadMesh_window")
+script = ExtResource("42_blink")
+on_material = SubResource("mat_win_green")
+off_material = SubResource("mat_win_off")
+phase = 7.7
+
+[node name="BlinkReveal" type="Node" parent="." unique_id=-1694966942 node_paths=PackedStringArray("target")]
+script = ExtResource("11_reveal")
+trigger_code = "6143"
+target = NodePath("../BlinkWindows")
+target_group = &"blink_step6"
+unlock_code = "5433"
+
+[node name="PeekHintReveal" type="Node" parent="." unique_id=-1694966927 node_paths=PackedStringArray("target")]
+script = ExtResource("11_reveal")
+trigger_code = "5433"
+target = NodePath("../Quadron 16/PeekHint/ShowDistanceController")
+
+[node name="Watcher" type="Node3D" parent="." unique_id=-1694966926 node_paths=PackedStringArray("camera", "target")]
+script = ExtResource("43_peek")
+camera = NodePath("../Player/Camera3D")
+targets_group = &"peek_windows"
+trigger_code = "5433"
+target = NodePath("../Quadron 16/CodeStep7/ShowDistanceController")
+unlock_code = "7831"
+
+[node name="PeekWindows" type="Node3D" parent="." unique_id=-1694966924]
+
+[node name="Peek_01" type="Node3D" parent="PeekWindows" unique_id=-1694966923 groups=["peek_windows"]]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -11.916157, 1.4427441, -14.651381)
+
+[node name="Actor" parent="PeekWindows/Peek_01" unique_id=-1694966916 instance=ExtResource("44_act1")]
+transform = Transform3D(0.10607, 0, -0.10607, 0, 0.15, 0, 0.10607, 0, 0.10607, 0, -0.06, 0.05)
+anim_name = "thinking"
+
+[node name="Glow" type="MeshInstance3D" parent="PeekWindows/Peek_01/Actor" unique_id=2600000390]
+transform = Transform3D(6.6667, 0, 0, 0, 6.6667, 0, 0, 0, 6.6667, 0, 0.9, -0.25)
+mesh = SubResource("QuadMesh_glow")
+material_override = SubResource("mat_glow")
+
+[node name="Peek_02" type="Node3D" parent="PeekWindows" unique_id=-1694966922 groups=["peek_windows"]]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9.515732, 0.6490185, -14.449609)
+
+[node name="Actor" parent="PeekWindows/Peek_02" unique_id=-1694966915 instance=ExtResource("45_act2")]
+transform = Transform3D(0.10607, 0, -0.10607, 0, 0.15, 0, 0.10607, 0, 0.10607, 0, -0.06, 0.05)
+anim_name = "thinking"
+
+[node name="Glow" type="MeshInstance3D" parent="PeekWindows/Peek_02/Actor" unique_id=2600000391]
+transform = Transform3D(6.6667, 0, 0, 0, 6.6667, 0, 0, 0, 6.6667, 0, 0.9, -0.25)
+mesh = SubResource("QuadMesh_glow")
+material_override = SubResource("mat_glow")
+
+[node name="Peek_03" type="Node3D" parent="PeekWindows" unique_id=-1694966921 groups=["peek_windows"]]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9.538869, 1.4618115, -12.446123)
+
+[node name="Actor" parent="PeekWindows/Peek_03" unique_id=-1694966914 instance=ExtResource("46_act3")]
+transform = Transform3D(0.10607, 0, -0.10607, 0, 0.15, 0, 0.10607, 0, 0.10607, 0, -0.06, 0.05)
+anim_name = "thinking"
+
+[node name="Glow" type="MeshInstance3D" parent="PeekWindows/Peek_03/Actor" unique_id=2600000392]
+transform = Transform3D(6.6667, 0, 0, 0, 6.6667, 0, 0, 0, 6.6667, 0, 0.9, -0.25)
+mesh = SubResource("QuadMesh_glow")
+material_override = SubResource("mat_glow")
+
+[node name="Peek_04" type="Node3D" parent="PeekWindows" unique_id=-1694966920 groups=["peek_windows"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.922886, 1.4468701, -9.457117)
+
+[node name="Actor" parent="PeekWindows/Peek_04" unique_id=-1694966913 instance=ExtResource("47_act4")]
+transform = Transform3D(0.10607, 0, -0.10607, 0, 0.15, 0, 0.10607, 0, 0.10607, 0, -0.06, 0.05)
+anim_name = "thinking"
+
+[node name="Glow" type="MeshInstance3D" parent="PeekWindows/Peek_04/Actor" unique_id=2600000393]
+transform = Transform3D(6.6667, 0, 0, 0, 6.6667, 0, 0, 0, 6.6667, 0, 0.9, -0.25)
+mesh = SubResource("QuadMesh_glow")
+material_override = SubResource("mat_glow")
+
+[node name="Peek_05" type="Node3D" parent="PeekWindows" unique_id=-1694966919 groups=["peek_windows"]]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9.545761, 1.432295, -9.246958)
+
+[node name="Actor" parent="PeekWindows/Peek_05" unique_id=-1694966912 instance=ExtResource("48_act5")]
+transform = Transform3D(0.10607, 0, -0.10607, 0, 0.15, 0, 0.10607, 0, 0.10607, 0, -0.06, 0.05)
+anim_name = "thinking"
+
+[node name="Glow" type="MeshInstance3D" parent="PeekWindows/Peek_05/Actor" unique_id=2600000394]
+transform = Transform3D(6.6667, 0, 0, 0, 6.6667, 0, 0, 0, 6.6667, 0, 0.9, -0.25)
+mesh = SubResource("QuadMesh_glow")
+material_override = SubResource("mat_glow")
+[node name="FinaleCast" type="Node3D" parent="." unique_id=2600000400]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.12, 0.3, -8.04)
+visible = false
+
+[node name="Speaker_01" type="Node3D" parent="FinaleCast" unique_id=2600000401 groups=["finale_speakers"] node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../Player/Camera3D")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.005, 0)
+
+[node name="Body" parent="FinaleCast/Speaker_01" unique_id=2600000410 instance=ExtResource("4_8j60k")]
+anim_name = "thinking"
+
+[node name="Note" type="Node3D" parent="FinaleCast/Speaker_01/Body" unique_id=2600000419]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, 0)
+visible = false
+
+[node name="Label" type="Node3D" parent="FinaleCast/Speaker_01/Body/Note" unique_id=2600000428 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="FinaleCast/Speaker_01/Body/Note/Label" unique_id=2600000437]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.085, 0)
+text = "This game was originally planned"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Line2" type="Label3D" parent="FinaleCast/Speaker_01/Body/Note/Label" unique_id=2600000438]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.085, 0)
+text = "with a different mechanic."
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Speaker_02" type="Node3D" parent="FinaleCast" unique_id=2600000402 groups=["finale_speakers"] node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../Player/Camera3D")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.625, 0.005, 0)
+
+[node name="Body" parent="FinaleCast/Speaker_02" unique_id=2600000411 instance=ExtResource("6_5ukr8")]
+anim_name = "thinking"
+
+[node name="Note" type="Node3D" parent="FinaleCast/Speaker_02/Body" unique_id=2600000420]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, 0)
+visible = false
+
+[node name="Label" type="Node3D" parent="FinaleCast/Speaker_02/Body/Note" unique_id=2600000429 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="FinaleCast/Speaker_02/Body/Note/Label" unique_id=2600000439]
+text = "I haven't given up on that idea."
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Speaker_03" type="Node3D" parent="FinaleCast" unique_id=2600000403 groups=["finale_speakers"] node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../Player/Camera3D")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 0.005, 0)
+
+[node name="Body" parent="FinaleCast/Speaker_03" unique_id=2600000412 instance=ExtResource("7_o06y3")]
+anim_name = "thinking"
+
+[node name="Note" type="Node3D" parent="FinaleCast/Speaker_03/Body" unique_id=2600000421]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, 0)
+visible = false
+
+[node name="Label" type="Node3D" parent="FinaleCast/Speaker_03/Body/Note" unique_id=2600000430 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="FinaleCast/Speaker_03/Body/Note/Label" unique_id=2600000440]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.085, 0)
+text = "I want to make it"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Line2" type="Label3D" parent="FinaleCast/Speaker_03/Body/Note/Label" unique_id=2600000441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.085, 0)
+text = "in my next project."
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Speaker_04" type="Node3D" parent="FinaleCast" unique_id=2600000404 groups=["finale_speakers"] node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../Player/Camera3D")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.875, 0.005, 0)
+
+[node name="Body" parent="FinaleCast/Speaker_04" unique_id=2600000413 instance=ExtResource("8_k7acu")]
+anim_name = "dance"
+
+[node name="Note" type="Node3D" parent="FinaleCast/Speaker_04/Body" unique_id=2600000422]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, 0)
+visible = false
+
+[node name="Label" type="Node3D" parent="FinaleCast/Speaker_04/Body/Note" unique_id=2600000431 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="FinaleCast/Speaker_04/Body/Note/Label" unique_id=2600000442]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0)
+text = "Sadly, I don't have experience,"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Line2" type="Label3D" parent="FinaleCast/Speaker_04/Body/Note/Label" unique_id=2600000443]
+text = "making games that take"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Line3" type="Label3D" parent="FinaleCast/Speaker_04/Body/Note/Label" unique_id=2600000444]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.17, 0)
+text = "two hours to finish."
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Speaker_05" type="Node3D" parent="FinaleCast" unique_id=2600000405 groups=["finale_speakers"] node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../Player/Camera3D")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, 0)
+
+[node name="Body" parent="FinaleCast/Speaker_05" unique_id=2600000414 instance=ExtResource("12_e0ngr")]
+anim_name = "thinking"
+
+[node name="Note" type="Node3D" parent="FinaleCast/Speaker_05/Body" unique_id=2600000423]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, 0)
+visible = false
+
+[node name="Label" type="Node3D" parent="FinaleCast/Speaker_05/Body/Note" unique_id=2600000432 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="FinaleCast/Speaker_05/Body/Note/Label" unique_id=2600000445]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.085, 0)
+text = "I will keep growing"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Line2" type="Label3D" parent="FinaleCast/Speaker_05/Body/Note/Label" unique_id=2600000446]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.085, 0)
+text = "as a developer."
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Speaker_06" type="Node3D" parent="FinaleCast" unique_id=2600000406 groups=["finale_speakers"] node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../Player/Camera3D")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.875, 0.005, 0)
+
+[node name="Body" parent="FinaleCast/Speaker_06" unique_id=2600000415 instance=ExtResource("13_kn0ld")]
+anim_name = "thinking"
+
+[node name="Note" type="Node3D" parent="FinaleCast/Speaker_06/Body" unique_id=2600000424]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, 0)
+visible = false
+
+[node name="Label" type="Node3D" parent="FinaleCast/Speaker_06/Body/Note" unique_id=2600000433 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="FinaleCast/Speaker_06/Body/Note/Label" unique_id=2600000447]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0)
+text = "Also, Godot is a new"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Line2" type="Label3D" parent="FinaleCast/Speaker_06/Body/Note/Label" unique_id=2600000448]
+text = "environment for me -"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Line3" type="Label3D" parent="FinaleCast/Speaker_06/Body/Note/Label" unique_id=2600000449]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.17, 0)
+text = "I used to make games in Unity."
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Speaker_07" type="Node3D" parent="FinaleCast" unique_id=2600000407 groups=["finale_speakers"] node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../Player/Camera3D")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0.005, 0)
+
+[node name="Body" parent="FinaleCast/Speaker_07" unique_id=2600000416 instance=ExtResource("15_ben")]
+anim_name = "excited"
+
+[node name="Note" type="Node3D" parent="FinaleCast/Speaker_07/Body" unique_id=2600000425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, 0)
+visible = false
+
+[node name="Label" type="Node3D" parent="FinaleCast/Speaker_07/Body/Note" unique_id=2600000434 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="FinaleCast/Speaker_07/Body/Note/Label" unique_id=2600000450]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.255, 0)
+text = "For my next project I'd like"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Line2" type="Label3D" parent="FinaleCast/Speaker_07/Body/Note/Label" unique_id=2600000451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.085, 0)
+text = "to use the original mechanic,"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Line3" type="Label3D" parent="FinaleCast/Speaker_07/Body/Note/Label" unique_id=2600000452]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.085, 0)
+text = "but level modeling takes time"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Line4" type="Label3D" parent="FinaleCast/Speaker_07/Body/Note/Label" unique_id=2600000453]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.255, 0)
+text = "unless I find suitable assets."
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Speaker_08" type="Node3D" parent="FinaleCast" unique_id=2600000408 groups=["finale_speakers"] node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../Player/Camera3D")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.625, 0.005, 0)
+
+[node name="Body" parent="FinaleCast/Speaker_08" unique_id=2600000417 instance=ExtResource("16_carl")]
+anim_name = "thinking"
+
+[node name="Note" type="Node3D" parent="FinaleCast/Speaker_08/Body" unique_id=2600000426]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, 0)
+visible = false
+
+[node name="Label" type="Node3D" parent="FinaleCast/Speaker_08/Body/Note" unique_id=2600000435 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="FinaleCast/Speaker_08/Body/Note/Label" unique_id=2600000454]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0)
+text = "I welcome any criticism."
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Line2" type="Label3D" parent="FinaleCast/Speaker_08/Body/Note/Label" unique_id=2600000455]
+text = "Sorry in advance if the game"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Line3" type="Label3D" parent="FinaleCast/Speaker_08/Body/Note/Label" unique_id=2600000456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.17, 0)
+text = "feels boring or hard in places."
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Speaker_09" type="Node3D" parent="FinaleCast" unique_id=2600000409 groups=["finale_speakers"] node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../Player/Camera3D")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0.005, 0)
+
+[node name="Body" parent="FinaleCast/Speaker_09" unique_id=2600000418 instance=ExtResource("8_k7acu")]
+anim_name = "thinking"
+
+[node name="Note" type="Node3D" parent="FinaleCast/Speaker_09/Body" unique_id=2600000427]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.94, 0)
+visible = false
+
+[node name="Label" type="Node3D" parent="FinaleCast/Speaker_09/Body/Note" unique_id=2600000436 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="FinaleCast/Speaker_09/Body/Note/Label" unique_id=2600000457]
+text = "Thank you for your time."
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="FinaleHint" type="Node3D" parent="Quadron 16" unique_id=2600000460]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 1.55, -0.04)
+
+[node name="Label" type="Node3D" parent="Quadron 16/FinaleHint" unique_id=2600000461 node_paths=PackedStringArray("camera")]
+script = ExtResource("14_face")
+camera = NodePath("../../../Player/Camera3D")
+
+[node name="Line1" type="Label3D" parent="Quadron 16/FinaleHint/Label" unique_id=2600000462]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.085, 0)
+text = "Everyone is waiting for you"
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="Line2" type="Label3D" parent="Quadron 16/FinaleHint/Label" unique_id=2600000463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.085, 0)
+text = "at Quadron 11."
+font_size = 24
+outline_size = 6
+autowrap_mode = 3
+width = 466.0
+
+[node name="ShowDistanceController" type="Node" parent="Quadron 16/FinaleHint" unique_id=2600000464]
+script = ExtResource("5_fo5ed")
+show_distance = 6.0
+active = false
+
+[node name="FinaleHintReveal" type="Node" parent="." unique_id=2600000465 node_paths=PackedStringArray("target")]
+script = ExtResource("11_reveal")
+trigger_code = "7831"
+target = NodePath("../Quadron 16/FinaleHint/ShowDistanceController")
+
+[node name="Finale" type="Node3D" parent="." unique_id=2600000466 node_paths=PackedStringArray("camera", "player", "cast", "camera_anchor", "fade", "creepy_label")]
+script = ExtResource("49_finale")
+camera = NodePath("../Player/Camera3D")
+player = NodePath("../Player")
+cast = NodePath("../FinaleCast")
+camera_anchor = NodePath("../CameraAnchor")
+fade = NodePath("../FadeLayer/Fade")
+creepy_label = NodePath("../Player/Camera3D/FinalCreep")
+trigger_code = "7831"
+start_distance = 5.0
+
+[node name="FadeLayer" type="CanvasLayer" parent="." unique_id=2600000470]
+layer = 10
+
+[node name="Fade" type="ColorRect" parent="FadeLayer" unique_id=2600000471]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+script = ExtResource("50_fade")
+
+[node name="CameraAnchor" type="Node3D" parent="." unique_id=2600000472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.12, 1.4, -3.54)
+
+[node name="FinalCreep" type="Label3D" parent="Player/Camera3D" unique_id=2600000467]
+transform = Transform3D(0.16, 0, 0, 0, 0.16, 0, 0, 0, 0.16, 0, 0.03, -0.32)
+visible = false
+modulate = Color(1, 0.25, 0.25, 1)
+text = "The people of this city
+don't like being watched"
+font_size = 24
+outline_size = 8
+autowrap_mode = 3
+width = 466.0
